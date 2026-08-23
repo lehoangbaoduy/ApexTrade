@@ -1,0 +1,29 @@
+:80 {
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle /ws/* {
+		reverse_proxy api:8000
+	}
+
+	handle /healthz {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv/frontend
+		file_server
+		try_files {path} /index.html
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# NOTE: strict CSP deferred to Phase 6 (esbuild migration removes the
+		# Babel-standalone unsafe-eval requirement) — see
+		# docs/IMPLEMENTATION_PLAN.md design-decision log, dated 2026-08-23.
+	}
+}

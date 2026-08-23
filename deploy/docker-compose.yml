@@ -1,0 +1,87 @@
+name: apextrade
+
+# Architecture per PRD §27.1: only caddy is host/LAN-exposed. Postgres, Redis,
+# and Ollama stay on the internal Docker network only (§25.2). The
+# worker/scheduler container joins in Phase 1 once the scheduler it exists to
+# run is implemented — see docs/IMPLEMENTATION_PLAN.md design-decision log.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../frontend:/srv/frontend:ro
+      - caddy-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ../backend
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://apextrade:apextrade@postgres:5432/apextrade
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  postgres:
+    image: timescale/timescaledb-ha:pg16-all-oss
+    environment:
+      POSTGRES_USER: apextrade
+      POSTGRES_PASSWORD: apextrade
+      POSTGRES_DB: apextrade
+    ports:
+      # Loopback-only, for host-side Alembic/pytest during development — not a
+      # LAN exposure (§25.2: still not reachable from outside this machine).
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apextrade -d apextrade"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: valkey/valkey:8-alpine
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  caddy-data:
+  postgres-data:
+  redis-data:
+  ollama-data:

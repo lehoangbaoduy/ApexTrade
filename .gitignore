@@ -1,0 +1,26 @@
+*:Zone.Identifier
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Frontend visual-reference-only assets (handoff §1.3) — not part of the working tree
+frontend/screenshots/
+frontend/uploads/
+frontend/.thumbnail
+
+# Local data/state
+*.db
+postgres-data/
+redis-data/
+ollama-data/
