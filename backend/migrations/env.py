@@ -11,6 +11,7 @@ from app.db.base import Base
 # autogenerate compares it against the live database.
 from app.auth import models as _auth_models  # noqa: F401,E402
 from app.config_ import models as _config_models  # noqa: F401,E402
+from app.market import models as _market_models  # noqa: F401,E402
 
 config = context.config
 

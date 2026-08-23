@@ -26,7 +26,7 @@ instruction to note design choices as we go.
 | M1 — Docker Compose + Caddy + Postgres/Timescale/pgvector + Redis + Ollama + FastAPI skeleton | Done |
 | M2 — Auth | Done |
 | M3 — Org config / user preferences split | Done |
-| M4 — Market data provider adapters | Not started |
+| M4 — Market data provider adapters | Done |
 | M5 — Cost ledger / hard-cap plumbing | Not started |
 | M6 — Anti-fabrication static test gate | Not started |
 | M7 — Frontend truthfulness pass (Phase-0-scoped) | Not started |
@@ -293,3 +293,120 @@ Verified end-to-end through the real running stack: `GET`/`PUT /api/config`
 (revision 1→2 on a real scheduler-interval change), `GET`/`PUT
 /api/me/preferences` (two different users' `focus_symbol` confirmed
 independent).
+
+### 2026-08-23 — M4: Market data provider adapters
+
+Before writing any code, re-verified every provider's actual current API
+contract via live web search/fetch rather than trusting training data (PRD
+§34 explicitly requires this): Alpaca has **two different base URLs** for
+different purposes — Market Data (`https://data.alpaca.markets/v2`) and
+Trading/asset-lookup (`https://paper-api.alpaca.markets`, paper-only per the
+locked no-live-trading decision) — sharing the same `APCA-API-KEY-ID`/
+`APCA-API-SECRET-KEY` headers; FRED (`https://api.stlouisfed.org/fred/series/
+observations`, `api_key` query param, `file_type=json`); SEC EDGAR
+(`https://data.sec.gov`, no key but a **mandatory** descriptive `User-Agent`
+contact header or 403, 10 req/s rate limit); Alpha Vantage
+(`EARNINGS_CALENDAR`, **CSV** response — the odd one out among these four,
+which otherwise all return JSON).
+
+Split into two harness workflows on advisor's recommendation rather than one
+large one, so a broad RED/review didn't block on unrelated concerns:
+
+**M4a (`APEXTR-DOM-003`, domain spec, run_id 57)** — pure logic, no I/O:
+- `app/market/health.py`: provider connection lifecycle
+  `HEALTHY → DEGRADED → UNAVAILABLE`, escalating one step per failed probe,
+  recovering straight to `HEALTHY` only after **3 consecutive** successful
+  probes (PRD §13.8/D59, verified against the literal PRD text, not assumed)
+  — a single failure mid-streak always resets the counter to zero, tested
+  explicitly since `generate_tests`' mechanical state-transition enumeration
+  doesn't cover counter semantics.
+- `app/market/eligibility.py`: FR-1301 asset eligibility — rejects
+  non-`us_equity` asset classes, non-tradable symbols, and known
+  volatility-index products (a `"VIX"` substring check plus an explicit
+  denylist for tickers that don't literally contain it, e.g. `UVXY`/`SVXY` —
+  caught by the test suite itself: an initial substring-only implementation
+  passed `VIXY`/`^VIX` but failed `UVXY`, a real bug the tests found before
+  code review did). Critically, **fails closed**: when `asset_class`/
+  `tradable` are `None` (asset-lookup provider unavailable), the symbol is
+  rejected, never passed through as eligible by default — this is the
+  specific NFR-0001 failure mode that would let crypto/VIX leak into the
+  watchlist the moment a provider degrades, so it has a named regression
+  test (`test_eligibility_rejects_when_provider_unavailable`) plus a
+  code-review-suggested follow-up covering *partial* degradation (only one
+  of the two fields `None`).
+- `assess_risk` classified this **medium** (gated-path only, no
+  security/financial keyword match) — `code-reviewer` approved with one
+  MEDIUM (test coverage gap on partial-degradation, fixed).
+
+**M4b (`APEXTR-INFRA-002`, infra spec, depends on `APEXTR-DOM-003`, run_id
+58)** — adapters, persistence, endpoint:
+- Four provider adapters (`app/market/providers/{alpaca,fred,sec_edgar,
+  alpha_vantage}.py`), each returning a frozen dataclass result (`ok`,
+  data-or-`None`, `degraded_reason`) instead of raising — mirrors the
+  existing `app/notifications/resend.py` pattern exactly, including its test
+  style (`monkeypatch.setattr(httpx.AsyncClient, "get", fake_get)` rather
+  than a mocking library — no new test dependency introduced).
+- `provider_health` table + `record_probe_result`/`get_all_provider_health`
+  (`app/market/service.py`) — DB persistence wrapping M4a's pure
+  `evaluate_probe` policy. A never-probed provider defaults to
+  `UNAVAILABLE` (never a fabricated `HEALTHY`), matching the same
+  never-fabricate-a-good-default posture as the eligibility check.
+- `GET /api/providers/health` (authenticated): the 5 Phase-0 providers show
+  their real recorded state; `news`/`options_chain`/`anthropic_directors`
+  (no adapter until Phase 1/4) show an honest `NOT_IMPLEMENTED` status
+  rather than a fabricated health check.
+- `assess_risk` classified this **medium** too. Ran `code-reviewer` and
+  `security-reviewer` in parallel (external-API-call code, both agents'
+  standing trigger). code-reviewer: 2 HIGH — (1) all four adapters called
+  `.json()`/CSV-parsed outside their `except httpx.HTTPError` block, so a
+  malformed 200 response (HTML error page, JSON array instead of object)
+  could raise uncaught instead of degrading gracefully; (2) Alpha Vantage's
+  rate-limit detection was exclusion-based (`if body.startswith("{")`) —
+  anything else, including a plain-text throttle notice or garbled body,
+  fell through to `csv.DictReader` and could come back `ok=True` with
+  garbage/empty data, a genuine **silent-fabrication risk under NFR-0001**,
+  not just a code-quality nit. security-reviewer: no CRITICAL/HIGH; 2
+  MEDIUM — raw exception text interpolated into `degraded_reason` (which
+  reaches the authenticated health endpoint) could leak request/URL detail,
+  and `symbol`/`cik` path segments aren't URL-encoded (low risk today since
+  nothing calls these adapters with user input yet, but real once an
+  endpoint does). Fixed all of it: added a shared `_parse_json_object`
+  guard (catches invalid JSON and non-dict bodies) used by three of the four
+  adapters; Alpha Vantage now positively validates the CSV header contains
+  the expected columns before accepting any rows, with a regression test
+  proving a plain-text throttle notice is rejected while a legitimately
+  empty-but-correctly-shaped calendar still returns `ok=True`; all
+  `httpx.HTTPError` messages now use `type(exc).__name__` instead of the raw
+  exception string; `last_error` column widened 500→1000 chars and
+  defensively truncated in the service layer (an overlong error message had
+  been about to crash the write with a `DataError`, another bug the tests
+  found empirically); router now calls `get_all_provider_health` once
+  instead of 5 sequential `session.get` calls. **Deferred, not fixed**:
+  URL-encoding `symbol`/`cik` — no endpoint passes user input to these
+  adapters yet in Phase 0 (M4 wires `MarketService` only into the
+  eligibility check with server-controlled symbols), so this is noted here
+  as a must-fix before any future endpoint accepts a raw user-supplied
+  symbol/CIK, not silently dropped.
+
+Migration `b57b6d2a552a` (`provider_health`) applied — `migrations/env.py`
+needed `app.market.models` added to its import list *before* autogenerate,
+same empty-migration failure mode as M2/M3 (avoided this time by doing the
+import first).
+
+150 passed, 0 failed. Verified end-to-end through the real running Docker
+Compose stack (rebuilt the `api` image, bootstrapped a fresh user,
+authenticated through Caddy): `GET /api/providers/health` returns the 5
+implemented providers as `UNAVAILABLE`/`"not yet probed"` (correct — no live
+provider keys are configured yet, per the session's locked "scaffold now,
+keys later" decision) and the 3 unimplemented providers as
+`NOT_IMPLEMENTED`, with no fabricated data anywhere in the response.
+
+**Known deviation, flagged now rather than at M8**: the Phase 0 exit
+criterion's literal text is "sees real stock/ETF data." With no live
+provider keys yet in this environment, M4/M8 can only demonstrate the
+honest-`Unavailable` path end-to-end, not an actual live Alpaca bar. This is
+a defensible reading given the session's explicit "scaffold now, keys
+later" decision — the adapters are real and will show real data the moment
+keys are configured, with no code change — but it is a deviation from the
+criterion's literal wording, and will be called out again in the M9 summary
+rather than discovered there for the first time.
