@@ -13,6 +13,7 @@ from app.db.base import Base
 # Import every model module so its tables register on Base.metadata before
 # create_all runs below.
 from app.auth import models as auth_models  # noqa: F401
+from app.config_ import models as config_models  # noqa: F401
 
 
 def _test_database_url() -> str:
