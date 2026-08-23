@@ -1,8 +1,7 @@
 {
   "specPrefix": "APEXTR",
   "gatedGlobs": [
-    "src/**/*.ts",
-    "src/**/*.tsx"
+    "backend/**/*.py"
   ],
   "exemptGlobs": [
     "**/*.md",
@@ -11,22 +10,12 @@
     "**/*.json"
   ],
   "testGlobs": [
-    "**/*.test.ts",
-    "**/*.spec.ts"
+    "backend/tests/**/*.py"
   ],
   "testCommands": [
     {
-      "globs": [
-        "**/*.py"
-      ],
+      "globs": ["backend/**/*.py"],
       "command": "pytest"
-    },
-    {
-      "globs": [
-        "**/*.ts",
-        "**/*.tsx"
-      ],
-      "command": "npm test"
     }
   ]
 }
