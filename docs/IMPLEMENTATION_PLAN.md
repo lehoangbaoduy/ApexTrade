@@ -27,7 +27,7 @@ instruction to note design choices as we go.
 | M2 — Auth | Done |
 | M3 — Org config / user preferences split | Done |
 | M4 — Market data provider adapters | Done |
-| M5 — Cost ledger / hard-cap plumbing | Not started |
+| M5 — Cost ledger / hard-cap plumbing | Done |
 | M6 — Anti-fabrication static test gate | Not started |
 | M7 — Frontend truthfulness pass (Phase-0-scoped) | Not started |
 | M8 — End-to-end Phase 0 exit-criterion verification (Playwright) | Not started |
@@ -410,3 +410,105 @@ later" decision — the adapters are real and will show real data the moment
 keys are configured, with no code change — but it is a deviation from the
 criterion's literal wording, and will be called out again in the M9 summary
 rather than discovered there for the first time.
+
+### 2026-08-23 — M5: Cost ledger / hard-cap plumbing
+
+Grounded the design in the PRD's exact text rather than assumption: §22.5
+("each Anthropic call records pre-call estimate/reservation and post-call
+actual tokens/cost... monthly spend is reconstructed from Postgres, not
+trusted only to Redis counters"), §15.5-15.9 (NFR-1500 $10.00/month hard
+cap, counts every Claude call type, budget-exhaustion behavior), and
+handoff §15 ("Budget preflight: estimate request cost; compare monthly hard
+cap; reserve; call; record actual; release adjustment" — the literal
+5-step sequence this milestone implements). Verified Sonnet 5's actual
+current price (not assumed) via the `claude-api` skill and a web search:
+$3/$15 sticker, $2/$10 introductory through 2026-08-31 (8 days from this
+session's date) — confirms the earlier note about this exact pricing change
+being imminent.
+
+`APEXTR-DOM-004` (domain spec: `LlmSpend` entity + `llm_spend_lifecycle`
+state machine, `reserved → completed`/`reserved → released`, both
+terminal), one workflow (run_id 59) — smaller surface than M4, didn't need
+splitting. `assess_risk` classified this **critical** immediately (the
+"ledger" keyword, CONST-ARCH-001) — accepted as accurate, not reworded:
+this genuinely tracks real-dollar Anthropic spend against a hard cap.
+Required gates included `review:security`, so ran `code-reviewer` and
+`security-reviewer` in parallel per the M4b precedent.
+
+Design: `app/cost/pricing.py` holds a per-model `Decimal` price table as
+data separate from `CostService`'s logic (NFR-3400 — "provider prices are
+configuration/operational documentation, not finance-logic constants"), not
+a full DB-configurable system, since zero real Anthropic calls exist until
+Phase 1 and building admin-editable pricing now would be ahead of any real
+need. `CostService.reserve_spend` counts both `reserved` and `completed`
+rows toward the current month's spend (not just settled `completed` spend)
+so an in-flight reservation can't be double-spent past the cap by a second
+concurrent reservation. A reservation that's never completed or released
+(e.g. a crashed call) stays counted against the cap forever — a deliberate
+fail-safe direction (under-spend, never silently over-spend); an
+auto-release job for stale reservations is left as a Phase 1+ concern since
+nothing reserves anything yet.
+
+**Two real bugs found by the security-reviewer's CRITICAL findings, both
+fixed rather than deferred** (the reviewer judged deferral to Phase 1
+acceptable since no caller exists yet, but the fixes were cheap so did them
+now instead of leaving a landmine in money-tracking code):
+1. A TOCTOU race in `reserve_spend`'s check-then-insert cap enforcement —
+   two concurrent reservations could each read a stale under-cap total and
+   both commit, jointly exceeding the hard cap. Fixed with a
+   `pg_advisory_xact_lock` scoped to the reserving transaction, plus
+   `SELECT ... FOR UPDATE` row locks in `record_actual`/
+   `release_reservation` so two concurrent transitions on the same row
+   can't race either.
+2. **The fix itself had a bug**, caught by writing an actual two-independent-
+   session concurrency test (not the shared, rolled-back `db_session`
+   fixture every other test uses — a real regression test for a
+   concurrency bug needs real concurrent transactions) rather than trusting
+   the advisory-lock reasoning alone: `get_or_create_org_config`'s own
+   internal `commit()` on the very first-ever call was releasing the
+   advisory lock early (Postgres advisory *transaction* locks release on
+   commit), before the actual reservation insert. Fixed by ensuring org
+   config exists *before* acquiring the lock; verified by running the
+   concurrency test 5x clean in isolation, confirming it wasn't a fluke.
+
+**code-reviewer's two "CRITICAL" findings, one accepted one rejected**:
+accepted — `cache_tokens` was recorded but never priced into
+`actual_cost_usd`; not a simple fix, since Anthropic prices cache writes
+(~1.25-2x base) and cache reads (~0.1x base) very differently and PRD
+§11.1's `LLMResult.cache_tokens` is a single combined figure with no
+write/read split, so guessing a split now would itself be fabricated data —
+documented as a deliberate Phase 0 limitation with an explicit comment and
+a regression test asserting the current honest (unpriced) behavior, to be
+resolved in Phase 1 when real Claude calls can read
+`cache_creation_input_tokens`/`cache_read_input_tokens` directly from the
+SDK. **Rejected** — `claude-fable-5` flagged as a "fabricated model" (the
+reviewer's stated reasoning: "only Haiku, Sonnet, and Opus exist"); this is
+incorrect — Fable 5 is a real, current Claude API model, confirmed against
+this environment's own system context and the bundled `claude-api` skill's
+model listing (`claude-fable-5`, Active). Not changed — correcting a
+correct entry would have introduced an error, and this is now the second
+time in this project a reviewer finding was verified against a primary
+source and explicitly declined (after M2's CSRF-on-Bearer-only false
+positive) rather than applied by default.
+
+Other fixes applied: unbounded month-query upper bound (`get_monthly_spend_usd`
+would have summed past a target month's end for any non-default `as_of`);
+an expiring-price guard (`StalePricingError` raised instead of silently
+under-billing once `claude-sonnet-5`'s 2026-08-31 introductory-price expiry
+passes — this is a real deadline, 8 days out); `Decimal` quantization to 4
+places applied consistently to match the DB's `Numeric(10,4)` columns.
+
+Per CONST-ARCH-001, the finalize decision was recorded `pending_approval`
+(never self-`"approved"`) and the user ran a real
+`harness approve 1063` — verified via a direct `decisions` table query
+(row 1064, `actor='human:unknown-human'`, `action='approve_decision'`,
+`related_decision_id=1063`) rather than trusting the user's "I just ran it"
+at face value, per the standing lesson from M3.
+
+Migration `cba08cd827b3` (`llm_spend`) applied — remembered to add
+`app.cost.models` to `migrations/env.py` *before* autogenerate this time,
+avoiding the empty-migration bug for the third milestone in a row. 177
+passed, 0 failed. Verified end-to-end through the real running stack:
+`GET /api/budget/status` returns the real state ($0.00 spent / $10.00 cap /
+$10.00 remaining / not exhausted) — honest, not fabricated, since nothing
+has spent anything yet.

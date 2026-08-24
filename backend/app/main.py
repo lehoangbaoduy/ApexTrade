@@ -5,6 +5,7 @@ from fastapi import FastAPI
 
 from app.auth.router import router as auth_router
 from app.config_.router import router as config_router
+from app.cost.router import router as cost_router
 from app.db.base import create_engine_and_sessionmaker
 from app.market.router import router as market_router
 
@@ -30,6 +31,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(config_router)
     app.include_router(market_router)
+    app.include_router(cost_router)
 
     return app
 
