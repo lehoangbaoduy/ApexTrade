@@ -1,38 +1,76 @@
 /* ============================================================
-   ApexTrade — Authentication (Sign in / Sign up)
-   Gates the app shell. Same neon-quant theme.
+   ApexTrade — Authentication (Sign in / Forgot password / Reset)
+   Gates the app shell. Same neon-quant theme. Talks to the real
+   backend session (see js/api.jsx) — no local/demo auth path.
    ============================================================ */
 
 function AuthScreen({ onAuth }) {
-  const [mode, setMode] = useState("signin"); // signin | signup
-  const [email, setEmail] = useState("jordan.donovan@apexcapital.ai");
+  const initialToken = new URLSearchParams(window.location.search).get("token");
+  const [view, setView] = useState(initialToken ? "reset" : "signin"); // signin | forgot | reset
+  const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
-  const [name, setName] = useState("");
-  const [firm, setFirm] = useState("");
-  const [remember, setRemember] = useState(true);
+  const [pw2, setPw2] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [notice, setNotice] = useState("");
 
-  const submit = (e) => {
+  const goto = (next) => { setView(next); setErr(""); setNotice(""); };
+
+  const submitSignIn = async (e) => {
     e && e.preventDefault();
     setErr("");
-    if (mode === "signup" && !name.trim()) { setErr("Enter your name to create an account."); return; }
-    if (!email.trim() || !email.includes("@")) { setErr("Enter a valid work email."); return; }
-    if (pw.length < 4) { setErr("Password must be at least 4 characters."); return; }
+    if (!email.trim() || !email.includes("@")) { setErr("Enter a valid email."); return; }
+    if (!pw) { setErr("Enter your password."); return; }
     setBusy(true);
-    setTimeout(() => {
-      const user = { name: mode === "signup" ? name.trim() : "J. Donovan", email: email.trim(), firm: firm.trim() || "Apex Capital", initials: (mode === "signup" ? name.trim() : "J Donovan").split(/\s+/).map(s => s[0]).slice(0, 2).join("").toUpperCase() };
-      try { if (remember) localStorage.setItem("apex_user", JSON.stringify(user)); } catch {}
+    try {
+      const user = await ApexAuth.login(email.trim(), pw);
+      if (!user) { setErr("Invalid email or password."); return; }
       onAuth(user);
-    }, 750);
+    } catch (e2) {
+      setErr(e2.message || "Invalid email or password.");
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const MARKET = [["NVDA", 184.42, 3.18], ["BTCUSD", 96420, 1.42], ["TSLA", 251.07, -1.42], ["COIN", 312.78, 4.61], ["SPY", 548.21, 0.62]];
+  const submitForgot = async (e) => {
+    e && e.preventDefault();
+    setErr("");
+    if (!email.trim() || !email.includes("@")) { setErr("Enter a valid email."); return; }
+    setBusy(true);
+    try {
+      await ApexAuth.forgotPassword(email.trim());
+      setNotice("If that email has an account, a reset link has been sent.");
+    } catch (e2) {
+      setErr(e2.message || "Could not submit reset request.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submitReset = async (e) => {
+    e && e.preventDefault();
+    setErr("");
+    if (pw.length < 12) { setErr("Password must be at least 12 characters."); return; }
+    if (pw !== pw2) { setErr("Passwords do not match."); return; }
+    setBusy(true);
+    try {
+      await ApexAuth.resetPassword(initialToken, pw);
+      window.history.replaceState({}, "", window.location.pathname);
+      setPw(""); setPw2("");
+      goto("signin");
+      setNotice("Password updated. Sign in with your new password.");
+    } catch (e2) {
+      setErr(e2.message || "Could not reset password.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <div style={{ position: "fixed", inset: 0, display: "grid", gridTemplateColumns: "1.05fr 0.95fr", background: "var(--bg-0)", overflow: "hidden" }}>
       <div className="app-bg" />
-      {/* LEFT — brand / proof */}
+      {/* LEFT — brand */}
       <div style={{ position: "relative", padding: "48px 56px", display: "flex", flexDirection: "column", justifyContent: "space-between", borderRight: "1px solid var(--line)", background: "linear-gradient(155deg, rgba(47,230,230,0.06), transparent 46%)", minWidth: 0 }}>
         <div className="brand" style={{ padding: 0, border: "none" }}>
           <div className="brand-mark">
@@ -54,9 +92,9 @@ function AuthScreen({ onAuth }) {
           <h1 style={{ fontSize: 34, lineHeight: 1.15, margin: "0 0 16px", fontWeight: 600, letterSpacing: "-0.02em" }}>
             Institutional options intelligence,<br /><span style={{ color: "var(--cyan-2)" }}>synthesized in real time.</span>
           </h1>
-          <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>News, technicals, options flow and macro — four specialist AIs feed a single Chief Investment Officer that sizes, hedges and routes every trade. No backend or model is connected yet in this preview.</p>
+          <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>Real equity and ETF data, paper-trading execution only — no crypto, no live capital at risk.</p>
           <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 28, maxWidth: 380 }}>
-            {[(typeof ALL_AGENTS !== "undefined" ? ALL_AGENTS.length : 23) + " specialist agents", "4 divisions", "Simulated paper trading", "Not yet connected to a model"].map(l => (
+            {[(typeof ALL_AGENTS !== "undefined" ? ALL_AGENTS.length : 23) + " specialist agents", "4 divisions", "Paper trading only", "US equities & ETFs only"].map(l => (
               <div key={l} className="panel" style={{ padding: "12px 14px", background: "var(--bg-2)" }}>
                 <div className="faint" style={{ fontSize: 11.5 }}>{l}</div>
               </div>
@@ -64,63 +102,65 @@ function AuthScreen({ onAuth }) {
           </div>
         </div>
 
-        <div className="panel solid" style={{ padding: "10px 14px", display: "flex", gap: 18, alignItems: "center", maxWidth: 440 }}>
-          <span className="mono" style={{ fontSize: 8.5, color: "var(--tx-2)", letterSpacing: "0.14em", flex: "none" }}>SIMULATED</span>
-          <div className="row" style={{ gap: 16, overflow: "hidden" }}>
-            {MARKET.map(([s, p, c]) => (
-              <span key={s} className="row gap6" style={{ flex: "none" }}>
-                <span className="mono" style={{ fontSize: 10.5, color: "var(--tx-1)" }}>{s.replace("USD", "")}</span>
-                <span className={"mono " + (c >= 0 ? "up-c" : "down-c")} style={{ fontSize: 10 }}>{c >= 0 ? "▲" : "▼"}{Math.abs(c)}%</span>
-              </span>
-            ))}
-          </div>
+        <div className="panel solid" style={{ padding: "10px 14px" }}>
+          <span className="mono" style={{ fontSize: 8.5, color: "var(--tx-2)", letterSpacing: "0.14em" }}>PAPER TRADING · NO LIVE CAPITAL</span>
         </div>
       </div>
 
       {/* RIGHT — form */}
       <div style={{ display: "grid", placeItems: "center", padding: 40, position: "relative", minWidth: 0 }}>
-        <form onSubmit={submit} className="panel solid enter" style={{ width: "100%", maxWidth: 392, padding: 30 }}>
-          <div className="seg" style={{ width: "100%", marginBottom: 22 }}>
-            <button type="button" className={mode === "signin" ? "on" : ""} style={{ flex: 1, padding: "7px 0" }} onClick={() => { setMode("signin"); setErr(""); }}>Sign in</button>
-            <button type="button" className={mode === "signup" ? "on" : ""} style={{ flex: 1, padding: "7px 0" }} onClick={() => { setMode("signup"); setErr(""); }}>Create account</button>
-          </div>
+        {view === "signin" && (
+          <form onSubmit={submitSignIn} className="panel solid enter" style={{ width: "100%", maxWidth: 392, padding: 30 }}>
+            <h2 style={{ fontSize: 19, margin: "0 0 4px", fontWeight: 600 }}>Welcome back</h2>
+            <p className="muted" style={{ fontSize: 12, margin: "0 0 20px" }}>Sign in to your trading desk.</p>
 
-          <h2 style={{ fontSize: 19, margin: "0 0 4px", fontWeight: 600 }}>{mode === "signin" ? "Welcome back" : "Request desk access"}</h2>
-          <p className="muted" style={{ fontSize: 12, margin: "0 0 20px" }}>{mode === "signin" ? "Sign in to your trading desk." : "Spin up a simulated fund in seconds."}</p>
-
-          {mode === "signup" && (
-            <div className="row gap10" style={{ marginBottom: 12 }}>
-              <Field label="Full name" value={name} onChange={setName} placeholder="Alex Rivera" autoFocus />
-              <Field label="Firm" value={firm} onChange={setFirm} placeholder="Optional" />
+            <div style={{ marginBottom: 12 }}><Field label="Email" value={email} onChange={setEmail} placeholder="you@fund.com" type="email" autoFocus /></div>
+            <div style={{ marginBottom: 14 }}>
+              <Field label="Password" value={pw} onChange={setPw} placeholder="••••••••" type="password"
+                hint={<a href="#" onClick={e => { e.preventDefault(); goto("forgot"); }} style={{ color: "var(--cyan-2)", fontSize: 10.5, textDecoration: "none" }}>Forgot?</a>} />
             </div>
-          )}
-          <div style={{ marginBottom: 12 }}><Field label="Work email" value={email} onChange={setEmail} placeholder="you@fund.com" type="email" autoFocus={mode === "signin"} /></div>
-          <div style={{ marginBottom: 14 }}>
-            <Field label="Password" value={pw} onChange={setPw} placeholder="••••••••" type="password"
-              hint={mode === "signin" ? <a href="#" onClick={e => { e.preventDefault(); }} style={{ color: "var(--cyan-2)", fontSize: 10.5, textDecoration: "none" }}>Forgot?</a> : null} />
-          </div>
 
-          <div className="row between" style={{ marginBottom: 16 }}>
-            <label className="row gap8" style={{ cursor: "pointer", fontSize: 11.5, color: "var(--tx-1)" }}>
-              <span className={"sw" + (remember ? " on" : "")} onClick={() => setRemember(r => !r)} />Keep me signed in
-            </label>
-            <span className="mono faint" style={{ fontSize: 9.5 }}>SOC 2 · 2FA</span>
-          </div>
+            {notice && <div style={{ marginBottom: 14, padding: "8px 11px", borderRadius: 8, background: "rgba(47,230,230,0.08)", border: "1px solid rgba(47,230,230,0.25)", color: "var(--cyan-2)", fontSize: 11.5 }}>{notice}</div>}
+            {err && <div className="row gap8" style={{ marginBottom: 14, padding: "8px 11px", borderRadius: 8, background: "rgba(255,90,82,0.08)", border: "1px solid rgba(255,90,82,0.25)", color: "var(--down)", fontSize: 11.5 }}><Icon name="alert" size={13} />{err}</div>}
 
-          {err && <div className="row gap8" style={{ marginBottom: 14, padding: "8px 11px", borderRadius: 8, background: "rgba(255,90,82,0.08)", border: "1px solid rgba(255,90,82,0.25)", color: "var(--down)", fontSize: 11.5 }}><Icon name="alert" size={13} />{err}</div>}
+            <button type="submit" className="btn primary" disabled={busy} style={{ width: "100%", justifyContent: "center", padding: "10px 0", opacity: busy ? 0.7 : 1 }}>
+              {busy ? <span className="row gap8"><span className="spin" />Signing in…</span> : <><Icon name="bolt" size={14} />Sign in to desk</>}
+            </button>
+          </form>
+        )}
 
-          <button type="submit" className="btn primary" disabled={busy} style={{ width: "100%", justifyContent: "center", padding: "10px 0", opacity: busy ? 0.7 : 1 }}>
-            {busy ? <span className="row gap8"><span className="spin" />Authenticating…</span> : <><Icon name="bolt" size={14} />{mode === "signin" ? "Sign in to desk" : "Create account"}</>}
-          </button>
+        {view === "forgot" && (
+          <form onSubmit={submitForgot} className="panel solid enter" style={{ width: "100%", maxWidth: 392, padding: 30 }}>
+            <h2 style={{ fontSize: 19, margin: "0 0 4px", fontWeight: 600 }}>Reset password</h2>
+            <p className="muted" style={{ fontSize: 12, margin: "0 0 20px" }}>We'll email you a reset link if the account exists.</p>
 
-          <div className="row gap10" style={{ margin: "16px 0", alignItems: "center" }}>
-            <div style={{ flex: 1, height: 1, background: "var(--line)" }} /><span className="mono faint" style={{ fontSize: 9.5 }}>OR</span><div style={{ flex: 1, height: 1, background: "var(--line)" }} />
-          </div>
-          <button type="button" className="btn ghost" style={{ width: "100%", justifyContent: "center", marginBottom: 8 }} onClick={() => { setBusy(true); setTimeout(() => onAuth({ name: "Guest Trader", email: "guest@apextrade.ai", firm: "Apex Capital", initials: "GT" }), 500); }}>
-            <Icon name="scope" size={14} />Continue as guest (demo)
-          </button>
-          <p className="muted" style={{ fontSize: 10.5, textAlign: "center", margin: "10px 0 0", lineHeight: 1.5 }}>Simulated environment for paper trading. By continuing you agree to the ApexTrade demo terms.</p>
-        </form>
+            <div style={{ marginBottom: 14 }}><Field label="Email" value={email} onChange={setEmail} placeholder="you@fund.com" type="email" autoFocus /></div>
+
+            {notice && <div style={{ marginBottom: 14, padding: "8px 11px", borderRadius: 8, background: "rgba(47,230,230,0.08)", border: "1px solid rgba(47,230,230,0.25)", color: "var(--cyan-2)", fontSize: 11.5 }}>{notice}</div>}
+            {err && <div className="row gap8" style={{ marginBottom: 14, padding: "8px 11px", borderRadius: 8, background: "rgba(255,90,82,0.08)", border: "1px solid rgba(255,90,82,0.25)", color: "var(--down)", fontSize: 11.5 }}><Icon name="alert" size={13} />{err}</div>}
+
+            <button type="submit" className="btn primary" disabled={busy} style={{ width: "100%", justifyContent: "center", padding: "10px 0", opacity: busy ? 0.7 : 1 }}>
+              {busy ? <span className="row gap8"><span className="spin" />Sending…</span> : "Send reset link"}
+            </button>
+            <button type="button" className="btn ghost" style={{ width: "100%", justifyContent: "center", marginTop: 8 }} onClick={() => goto("signin")}>Back to sign in</button>
+          </form>
+        )}
+
+        {view === "reset" && (
+          <form onSubmit={submitReset} className="panel solid enter" style={{ width: "100%", maxWidth: 392, padding: 30 }}>
+            <h2 style={{ fontSize: 19, margin: "0 0 4px", fontWeight: 600 }}>Set a new password</h2>
+            <p className="muted" style={{ fontSize: 12, margin: "0 0 20px" }}>Minimum 12 characters.</p>
+
+            <div style={{ marginBottom: 12 }}><Field label="New password" value={pw} onChange={setPw} placeholder="••••••••••••" type="password" autoFocus /></div>
+            <div style={{ marginBottom: 14 }}><Field label="Confirm password" value={pw2} onChange={setPw2} placeholder="••••••••••••" type="password" /></div>
+
+            {err && <div className="row gap8" style={{ marginBottom: 14, padding: "8px 11px", borderRadius: 8, background: "rgba(255,90,82,0.08)", border: "1px solid rgba(255,90,82,0.25)", color: "var(--down)", fontSize: 11.5 }}><Icon name="alert" size={13} />{err}</div>}
+
+            <button type="submit" className="btn primary" disabled={busy} style={{ width: "100%", justifyContent: "center", padding: "10px 0", opacity: busy ? 0.7 : 1 }}>
+              {busy ? <span className="row gap8"><span className="spin" />Updating…</span> : "Update password"}
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );

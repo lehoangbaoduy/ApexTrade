@@ -20,6 +20,29 @@ function Dashboard({ agents, consensus, setRoute, goSymbol, toast, focusSymbol, 
   const netLiq = pf.netLiq();
   const openPnL = pf.openPnL();
 
+  // Real Anthropic spend/hard-cap state (M5 cost ledger) — GET /api/budget/status.
+  // Decimal fields come back as JSON strings, so they're Number()-coerced here.
+  const [budget, setBudget] = useState(null); // null = loading
+  const [budgetError, setBudgetError] = useState("");
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest("/api/budget/status")
+      .then(async res => {
+        if (cancelled) return;
+        if (res.ok) {
+          const body = await res.json();
+          setBudget({
+            spentUsd: Number(body.spent_usd),
+            capUsd: Number(body.cap_usd),
+            remainingUsd: Number(body.remaining_usd),
+            exhausted: body.exhausted,
+          });
+        } else setBudgetError("Could not load budget status.");
+      })
+      .catch(() => { if (!cancelled) setBudgetError("Could not load budget status."); });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
     <div className="page enter" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div className="page-h">
@@ -60,13 +83,19 @@ function Dashboard({ agents, consensus, setRoute, goSymbol, toast, focusSymbol, 
       </div>
 
       {/* KPI strip */}
-      <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)" }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(7, 1fr)" }}>
         <KPI label="Open P&L" value={fmtUSD(openPnL, 0)} dir={openPnL >= 0 ? "up" : "down"} sub="simulated sandbox" />
         <KPI label="Buying Power" value={fmtUSD(st.cash, 0)} sub="simulated sandbox" />
         <KPI label="Win Rate" value="—" sub="no trade history" />
         <KPI label="Sharpe" value="—" sub="no return history" />
         <KPI label="Open Positions" value={positions.length} />
         <KPI label="Total Alpha" value="—" sub="Post-Trade Auditor not connected" />
+        <KPI
+          label="LLM Spend (Month)"
+          value={budgetError ? "—" : budget ? `${fmtUSD(budget.spentUsd, 2)} / ${fmtUSD(budget.capUsd, 2)}` : "—"}
+          dir={budget?.exhausted ? "down" : null}
+          sub={budgetError ? budgetError : budget ? (budget.exhausted ? "hard cap reached" : "Anthropic monthly hard cap") : "loading…"}
+        />
       </div>
 
       {/* Positions + Allocation */}

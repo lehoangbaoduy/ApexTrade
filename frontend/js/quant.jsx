@@ -126,8 +126,12 @@ function harmonicStats(sym) {
 }
 
 /* ---------------------------------------------------------
-   REAL SYMBOL UNIVERSE — searchable stocks · ETFs · crypto
-   class: eq | etf | crypto   ·  px = reference last price
+   REAL SYMBOL UNIVERSE — searchable US equities & ETFs only.
+   No crypto/VIX/forex (PRD asset-scope restriction — paper-trading
+   equities/ETFs only, enforced for real server-side by FR-1301's
+   eligibility check; this list must not let an excluded asset class
+   even appear in the search results client-side).
+   class: eq | etf   ·  px = reference last price
    --------------------------------------------------------- */
 const UNIVERSE = [
   // Mega-cap tech / equities
@@ -160,26 +164,12 @@ const UNIVERSE = [
   { sym: "TLT",   name: "iShares 20+ Yr Treasury", class: "etf", sector: "Bonds",           px: 92.34 },
   { sym: "SMH",   name: "VanEck Semiconductor",    class: "etf", sector: "Semiconductors",  px: 268.90 },
   { sym: "ARKK",  name: "ARK Innovation ETF",      class: "etf", sector: "Growth / Tech",   px: 58.22 },
-  // Crypto (vs USD)
-  { sym: "BTCUSD",  name: "Bitcoin",      class: "crypto", sector: "Layer 1",       px: 96420.0 },
-  { sym: "ETHUSD",  name: "Ethereum",     class: "crypto", sector: "Smart Contract",px: 3642.5 },
-  { sym: "SOLUSD",  name: "Solana",       class: "crypto", sector: "Layer 1",       px: 214.80 },
-  { sym: "AVAXUSD", name: "Avalanche",    class: "crypto", sector: "Layer 1",       px: 8.21 },
-  { sym: "BNBUSD",  name: "BNB",          class: "crypto", sector: "Exchange",      px: 712.40 },
-  { sym: "XRPUSD",  name: "XRP",          class: "crypto", sector: "Payments",      px: 2.34 },
-  { sym: "ADAUSD",  name: "Cardano",      class: "crypto", sector: "Layer 1",       px: 1.08 },
-  { sym: "DOGEUSD", name: "Dogecoin",     class: "crypto", sector: "Meme",          px: 0.382 },
-  { sym: "LINKUSD", name: "Chainlink",    class: "crypto", sector: "Oracle",        px: 24.60 },
-  { sym: "MATICUSD",name: "Polygon",      class: "crypto", sector: "Scaling",       px: 0.612 },
-  { sym: "DOTUSD",  name: "Polkadot",     class: "crypto", sector: "Interop",       px: 8.92 },
-  { sym: "LTCUSD",  name: "Litecoin",     class: "crypto", sector: "Payments",      px: 118.40 },
 ];
 const UNIV_MAP = Object.fromEntries(UNIVERSE.map(s => [s.sym, s]));
 const symMeta = sym => UNIV_MAP[sym] || { sym, name: sym, class: "eq", sector: "—", px: hashBase(sym) };
 const CLASS_META = {
   eq:     { label: "Stock",  short: "EQ",  color: "#5aa0ff" },
   etf:    { label: "ETF",    short: "ETF", color: "#33d98e" },
-  crypto: { label: "Crypto", short: "CX",  color: "#f0a830" },
 };
 
 function searchUniverse(q) {

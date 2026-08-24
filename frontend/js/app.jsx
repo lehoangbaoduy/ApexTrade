@@ -40,6 +40,9 @@ function hexToRgba(hex, a) {
 }
 
 function Sidebar({ route, setRoute, agents, openAgent, onAgent, user, fundName }) {
+  const localPart = (user?.email || "").split("@")[0];
+  const displayName = localPart || user?.email || "Signed in";
+  const initials = displayName.slice(0, 2).toUpperCase();
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -72,10 +75,9 @@ function Sidebar({ route, setRoute, agents, openAgent, onAgent, user, fundName }
       </nav>
       <div className="sidebar-foot">
         <div className="row gap10">
-          <div className="avatar">{user?.initials || "JD"}</div>
+          <div className="avatar">{initials}</div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 12, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.name || "J. Donovan"}</div>
-            <div className="mono faint" style={{ fontSize: 9 }}>FUND ADMIN · ROOT</div>
+            <div style={{ fontSize: 12, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={user?.email}>{displayName}</div>
           </div>
           <button className="iconbtn" style={{ marginLeft: "auto" }} title="Settings" onClick={() => setRoute("settings")}><Icon name="settings" size={15} /></button>
         </div>
@@ -84,21 +86,12 @@ function Sidebar({ route, setRoute, agents, openAgent, onAgent, user, fundName }
   );
 }
 
-function Tape({ ticks }) {
-  const items = [...ticks, ...ticks];
+function Tape() {
   return (
     <div className="tape">
-      <span className="tape-badge mono">SIMULATED</span>
+      <span className="tape-badge mono">NOT CONNECTED</span>
       <div className="tape-lane">
-        <div className="tape-track">
-        {items.map((t, i) => (
-          <span className="tape-item" key={i}>
-            <span className="sym">{t.sym}</span>
-            <span className="px">{t.px.toFixed(2)}</span>
-            <span className={"ch " + (t.ch >= 0 ? "up" : "down")}>{t.ch >= 0 ? "▲" : "▼"} {Math.abs(t.ch).toFixed(2)}%</span>
-          </span>
-        ))}
-        </div>
+        <span className="faint" style={{ fontSize: 11, paddingLeft: 4 }}>Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.</span>
       </div>
     </div>
   );
@@ -248,27 +241,48 @@ let _toastId = 0;
 function App() {
   const cfgApi = useApexConfig();          // re-renders on any config change
   const cfg = cfgApi.get();                // the persisted config document
+  const userPrefsApi = useApexUserPrefs(); // re-renders on any pref change
   const pipeline = useApexPipeline();      // global pipeline run state
 
-  const [user, setUser] = useState(() => { try { return JSON.parse(localStorage.getItem("apex_user") || "null"); } catch { return null; } });
+  // "checking" | "unauthenticated" | "authenticated" — the access token
+  // lives only in api.jsx's memory, so a reload always starts "checking"
+  // and recovers the session (if any) from the HttpOnly refresh cookie
+  // via ApexAuth.restoreSession(), never from localStorage (CONST-SEC-004).
+  const [sessionState, setSessionState] = useState("checking");
+  const [user, setUser] = useState(null);
   const [route, setRoute] = useState("command");
   const [agents, setAgents] = useState(() => AGENTS.map(a => ({ ...a, tune: ApexConfig.agent(a.id), contribution: ApexConfig.agent(a.id).contribution ?? a.contribution })));
   const [openAgent, setOpenAgent] = useState("flow");
-  const [ticks, setTicks] = useState(() => TICKERS.map(t => ({ ...t })));
   const [clock, setClock] = useState("");
   const [toasts, setToasts] = useState([]);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [focus, setFocus] = useState(null);
 
   // Everything below is READ FROM the persisted config store — never local UI state.
-  const focusSymbol = cfg.focusSymbol;
-  const setFocusSymbol = (s) => ApexConfig.setFocusSymbol(s);
+  // focusSymbol is per-user (real /api/me/preferences), not org-shared config.
+  const focusSymbol = userPrefsApi.get().focusSymbol;
+  const setFocusSymbol = (s) => ApexUserPrefs.setFocusSymbol(s);
   const fundProfile = cfg.fund;
   const riskPolicy = cfg.risk;
   const notify = cfg.notify;
   const appearance = cfg.appearance;
 
-  useEffect(() => { ApexConfig.init(); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    ApexAuth.restoreSession().then(restoredUser => {
+      if (cancelled) return;
+      setUser(restoredUser);
+      setSessionState(restoredUser ? "authenticated" : "unauthenticated");
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  // Org config + user prefs both depend on an authenticated session — wait
+  // for the restoreSession() check above to resolve one way or the other
+  // before calling them, otherwise a cold load fires doomed pre-auth requests.
+  useEffect(() => {
+    if (sessionState === "authenticated") { ApexConfig.init(); ApexUserPrefs.init(); }
+  }, [sessionState]);
 
   const toast = (msg) => {
     if (!ApexConfig.get().notify.inApp) return; // Notifications → In-app alerts really gates this
@@ -287,17 +301,6 @@ function App() {
     if (!s) { toast("Set a System Focus symbol first"); return; }
     ApexPipeline.run(s);
   };
-
-  // simulated tape movement only — agent confidence has no live engine (no backend/model connected)
-  useEffect(() => {
-    const id = setInterval(() => {
-      setTicks(prev => prev.map(t => {
-        const np = Math.max(0.5, t.px * (1 + (Math.random() - 0.5) * 0.004));
-        return { ...t, px: np, ch: t.ch + (Math.random() - 0.5) * 0.12 };
-      }));
-    }, 1300);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const tick = () => {
@@ -336,9 +339,12 @@ function App() {
 
   const goAgent = id => { setOpenAgent(id); setRoute("analyst"); };
   const goSymbol = (s, dest) => { setFocus({ sym: s, t: Date.now() }); setRoute(dest || "workspace"); };
-  const signOut = () => { try { localStorage.removeItem("apex_user"); } catch {} setUser(null); setRoute("command"); };
+  const signOut = () => { ApexAuth.logout().finally(() => { setUser(null); setSessionState("unauthenticated"); setRoute("command"); }); };
 
-  if (!user) return <AuthScreen onAuth={u => { setUser(u); setRoute("command"); }} />;
+  if (sessionState === "checking") return null;
+  if (sessionState === "unauthenticated") {
+    return <AuthScreen onAuth={u => { setUser(u); setSessionState("authenticated"); setRoute("command"); }} />;
+  }
 
   const commonDivisionProps = { focusSymbol, setFocusSymbol, pipeline, runPipeline, toast };
 
@@ -360,7 +366,6 @@ function App() {
   else if (route === "copilot") screen = <AICopilot agents={agents} setRoute={setRoute} {...commonDivisionProps} />;
   else if (route === "settings") screen = <Settings agents={agents} onTune={updateAgent} toast={toast} user={user} onSignOut={signOut}
     fundProfile={fundProfile} onUpdateFund={p => ApexConfig.update({ fund: p })}
-    riskPolicy={riskPolicy} onUpdateRisk={p => ApexConfig.update({ risk: p })}
     notify={notify} onUpdateNotify={p => ApexConfig.update({ notify: p })}
     appearance={appearance} onUpdateAppearance={p => ApexConfig.update({ appearance: p })} />;
   else screen = <Placeholder name={navName} />;
@@ -371,7 +376,7 @@ function App() {
       <div className="shell">
         <Sidebar route={route} setRoute={setRoute} agents={agents} openAgent={openAgent} onAgent={goAgent} user={user} fundName={fundProfile.name} />
         <Topbar clock={clock} consensus={consensus} nav={navName} onOpen={() => setPaletteOpen(true)} setRoute={setRoute} focusSymbol={focusSymbol} setFocusSymbol={setFocusSymbol} />
-        <Tape ticks={ticks} />
+        <Tape />
         <main className="main" key={route}>{screen}</main>
         {(pipeline.running || pipeline.halted) && <PipelineBar pipeline={pipeline} onDismiss={() => ApexPipeline.cancel()} />}
       </div>

@@ -31,7 +31,7 @@ function SymbolPicker({ sym, setSym, placeholder }) {
           <div className="panel solid" style={{ position: "absolute", top: "100%", left: 0, zIndex: 31, marginTop: 4, width: 300, maxHeight: 340, overflowY: "auto", boxShadow: "var(--sh-2)" }}>
             <label className="tb-search" style={{ maxWidth: "none", margin: 8 }}>
               <Icon name="search" size={13} />
-              <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search stocks & crypto…" style={{ fontSize: 12 }}
+              <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search stocks & ETFs…" style={{ fontSize: 12 }}
                 onKeyDown={e => { if (e.key === "Enter" && q.trim()) { setSym(q.trim().toUpperCase()); setOpen(false); } }} />
             </label>
             {results.map(s => {

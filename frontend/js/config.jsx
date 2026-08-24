@@ -1,33 +1,37 @@
 /* ============================================================
    ApexTrade — configuration store + pipeline engine
    ------------------------------------------------------------
-   SINGLE SOURCE OF TRUTH for everything the user can change.
-   Every toggle / slider / segmented control in the app writes
-   here; nothing is component-local UI state. State persists to
-   localStorage so it survives reload.
+   Two backend-wired stores live here:
 
-   ---- WIRING UP A BACKEND ----
-   There are exactly two seams to implement. Neither requires
-   touching any screen file:
+   - ApexConfig.getOrgPolicy() / updateOrgPolicy(patch) — the real
+     organization-shared policy document (risk/scheduler/budget
+     limits, paper-trading/risk-approval locks), backed by the real
+     GET/PUT /api/config (see backend/app/config_/schemas.py — field
+     names below are a direct camelCase mirror of that schema, so
+     the translation is mechanical, not another source of drift).
+     paperTradingOnly/riskApprovalRequired are server-locked: the
+     update schema has no fields for them, so there is nothing here
+     that can flip them either.
 
-   1) CONFIG PERSISTENCE
-        ApexConfig.backend = {
-          load:  async ()        => serverConfig,   // called once on boot
-          save:  async (config)  => {},             // called (debounced) on every change
-        };
-      `config` is the full JSON document — see ApexConfig.schema()
-      for its shape. Agent tunings live at config.agents[<agentId>].
+   - ApexUserPrefs — per-user preferences (focus symbol, theme),
+     backed by the real GET/PUT /api/me/preferences. Every user gets
+     their own, unlike org policy above.
 
-   2) PIPELINE EXECUTION
+   Everything else on ApexConfig.get() (fund profile, notifications,
+   appearance, market-data feed toggles, security, agent tuning) has
+   no backend counterpart yet in Phase 0 — it stays local-only,
+   persisted to localStorage so it survives reload, exactly as
+   before. Nothing here should be read as real server state.
+
+   ---- PIPELINE EXECUTION ----
         ApexPipeline.backend = {
           runStage: async (stageKey, ctx) => ({ ok, detail, payload }),
         };
       ctx = { symbol, config, agentConfigs, results, stageIndex }.
       Stage keys come from FLOW_STAGES. Returning ok:false halts
       the run (e.g. Risk Approval veto) and the UI reflects it.
-
-   Until those are set, config changes are stored locally and the
-   pipeline animates its stages without calling anything.
+      Until this is set, the pipeline animates its stages without
+      calling anything.
    ============================================================ */
 
 const CONFIG_KEY = "apex_config_v1";
@@ -46,16 +50,69 @@ const DEFAULT_AGENT_CONFIG = {
 
 const DEFAULT_CONFIG = {
   version: 1,
-  focusSymbol: null,         // system-wide symbol every division analyses
   fund: { name: "Apex Capital — Fund I", currency: "USD", buyingPower: null, tradingHours: "09:30-16:00 EST" },
   risk: { maxPos: 2.5, maxGamma: 0.15, dailyStop: 3.0, maxNames: 8, autoHedge: true, flatCPI: true },
-  notify: { inApp: true, email: false, push: false, rules: {} },
+  notify: { inApp: true, email: false, rules: {} },
   appearance: { accent: "#2fe6e6", density: "Comfortable", motion: true, glow: true },
   data: { feeds: { sim: true }, keys: {} },
-  security: { twoFactor: false, sessionTimeout: "30m" },
-  execution: { autoExecute: false, requireRiskApproval: true, paperOnly: true },
+  security: { sessionTimeout: "30m" },
   agents: {},                // agentId -> DEFAULT_AGENT_CONFIG shape
 };
+
+// Mirrors backend/app/config_/schemas.py's DEFAULT_RISK_POLICY /
+// DEFAULT_SCHEDULER_POLICY / DEFAULT_BUDGET_POLICY (camelCased) so the
+// local value before ApexConfig.loadOrgPolicy() resolves matches the
+// server's own default rather than being an arbitrary placeholder.
+const DEFAULT_ORG_POLICY = {
+  riskPolicy: {
+    maxPositionPctNav: 0.10,
+    maxLossPctNavPerTrade: 0.01,
+    maxSectorPctNav: 0.25,
+    maxSimultaneousNames: 12,
+    dailyLossHaltPctNav: 0.02,
+    varCeilingPctNav: 0.025,
+    disFloor: 45,
+    grossDeltaExposureCeilingPctNav: 1.0,
+    gammaStressCeilingPctNav: 0.005,
+  },
+  schedulerPolicy: {
+    lightweightMonitorIntervalMinutes: 5,
+    fullCommitteeEligibilityIntervalMinutes: 30,
+  },
+  budgetPolicy: { anthropicMonthlyBudgetUsdCap: 10.00 },
+  paperTradingOnly: true,
+  riskApprovalRequired: true,
+  revision: 0,
+};
+
+const DEFAULT_USER_PREFS = { focusSymbol: null, theme: "dark" };
+
+function snakeToCamel(s) { return s.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase()); }
+function camelToSnake(s) { return s.replace(/[A-Z]/g, c => "_" + c.toLowerCase()); }
+function mapObjKeys(obj, fn) { return Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [fn(k), v])); }
+
+function orgConfigResponseToLocal(resp) {
+  return {
+    riskPolicy: mapObjKeys(resp.risk_policy, snakeToCamel),
+    schedulerPolicy: mapObjKeys(resp.scheduler_policy, snakeToCamel),
+    budgetPolicy: mapObjKeys(resp.budget_policy, snakeToCamel),
+    paperTradingOnly: resp.paper_trading_only,
+    riskApprovalRequired: resp.risk_approval_required,
+    revision: resp.revision,
+  };
+}
+
+// patch: partial { riskPolicy?, schedulerPolicy?, budgetPolicy? }, camelCase
+// keys unprefixed within each group — matches OrganizationConfigUpdate's
+// flat field names, which prefix scheduler fields with "scheduler_" but not
+// risk/budget fields (see backend/app/config_/schemas.py).
+function orgPolicyPatchToUpdate(patch) {
+  return {
+    ...mapObjKeys(patch.riskPolicy, camelToSnake),
+    ...mapObjKeys(patch.schedulerPolicy, k => "scheduler_" + camelToSnake(k)),
+    ...mapObjKeys(patch.budgetPolicy, camelToSnake),
+  };
+}
 
 function deepMerge(base, patch) {
   if (patch === null || typeof patch !== "object" || Array.isArray(patch)) return patch;
@@ -74,23 +131,42 @@ const ApexConfig = (() => {
       return raw ? deepMerge(DEFAULT_CONFIG, JSON.parse(raw)) : { ...DEFAULT_CONFIG };
     } catch { return { ...DEFAULT_CONFIG }; }
   })();
+  let orgPolicy = { ...DEFAULT_ORG_POLICY };
   const subs = new Set();
-  let saveTimer = null;
 
   const persist = () => {
     try { localStorage.setItem(CONFIG_KEY, JSON.stringify(config)); } catch {}
-    // debounced push to the (not yet wired) backend
-    if (api.backend && typeof api.backend.save === "function") {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => { try { api.backend.save(api.get()); } catch (e) { console.warn("config save failed", e); } }, 400);
-    }
   };
   const emit = () => { persist(); subs.forEach(f => { try { f(config); } catch {} }); };
 
   const api = {
-    backend: null,
-
     get: () => config,
+
+    /** The real, server-locked org policy document — see the file header. */
+    getOrgPolicy: () => orgPolicy,
+
+    /** Pull the real org policy from the backend. Called once on boot. */
+    loadOrgPolicy: async () => {
+      try {
+        const res = await apiRequest("/api/config");
+        if (res.ok) { orgPolicy = orgConfigResponseToLocal(await res.json()); emit(); }
+      } catch (e) { console.warn("org config load failed", e); }
+      return orgPolicy;
+    },
+
+    /** Push a partial { riskPolicy?, schedulerPolicy?, budgetPolicy? } patch. */
+    updateOrgPolicy: async (patch) => {
+      try {
+        const res = await apiRequest("/api/config", {
+          method: "PUT",
+          body: JSON.stringify(orgPolicyPatchToUpdate(patch)),
+        });
+        if (res.ok) { orgPolicy = orgConfigResponseToLocal(await res.json()); emit(); return { ok: true, orgPolicy }; }
+        let detail = "Could not save org policy.";
+        try { const body = await res.json(); if (body?.detail) detail = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail); } catch {}
+        return { ok: false, error: detail };
+      } catch (e) { return { ok: false, error: String(e?.message || e) }; }
+    },
     subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
 
     /** Merge a partial config document. `update({risk:{maxPos:3}})` */
@@ -112,8 +188,6 @@ const ApexConfig = (() => {
       return Object.fromEntries(ids.map(id => [id, api.agent(id)]));
     },
 
-    setFocusSymbol: (sym) => api.update({ focusSymbol: sym || null }),
-
     reset: () => { config = { ...DEFAULT_CONFIG, agents: {} }; emit(); },
 
     /** Documentation of the config document, for backend implementers. */
@@ -122,13 +196,8 @@ const ApexConfig = (() => {
     /** Full payload a backend would receive. */
     export: () => ({ ...api.get(), agents: api.allAgents() }),
 
-    /** Boot: pull server config if a backend is wired up. */
-    init: async () => {
-      if (api.backend && typeof api.backend.load === "function") {
-        try { const remote = await api.backend.load(); if (remote) api.replace(remote); } catch (e) { console.warn("config load failed", e); }
-      }
-      return config;
-    },
+    /** Boot: pull the real org policy from the backend. */
+    init: async () => { await api.loadOrgPolicy(); return config; },
   };
   return api;
 })();
@@ -138,6 +207,59 @@ function useApexConfig() {
   const [, force] = React.useState(0);
   React.useEffect(() => ApexConfig.subscribe(() => force(n => n + 1)), []);
   return ApexConfig;
+}
+
+/* ============================================================
+   ApexUserPrefs — per-user preferences (focus symbol, theme).
+   Backed by the real GET/PUT /api/me/preferences — unlike
+   ApexConfig's org policy, this is genuinely per-user, not shared.
+   ============================================================ */
+const ApexUserPrefs = (() => {
+  let prefs = { ...DEFAULT_USER_PREFS };
+  const subs = new Set();
+  const emit = () => subs.forEach(f => { try { f(prefs); } catch {} });
+
+  const api = {
+    get: () => prefs,
+    subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
+
+    /** Boot: pull the real preferences from the backend. */
+    init: async () => {
+      try {
+        const res = await apiRequest("/api/me/preferences");
+        if (res.ok) {
+          const body = await res.json();
+          prefs = { focusSymbol: body.focus_symbol, theme: body.theme };
+          emit();
+        }
+      } catch (e) { console.warn("user prefs load failed", e); }
+      return prefs;
+    },
+
+    setFocusSymbol: async (sym) => {
+      const next = sym || null;
+      prefs = { ...prefs, focusSymbol: next }; // optimistic — the picker should feel instant
+      emit();
+      try {
+        const res = await apiRequest("/api/me/preferences", {
+          method: "PUT",
+          body: JSON.stringify({ focus_symbol: next }),
+        });
+        if (res.ok) {
+          const body = await res.json();
+          prefs = { focusSymbol: body.focus_symbol, theme: body.theme };
+          emit();
+        }
+      } catch (e) { console.warn("user prefs save failed", e); }
+    },
+  };
+  return api;
+})();
+
+function useApexUserPrefs() {
+  const [, force] = React.useState(0);
+  React.useEffect(() => ApexUserPrefs.subscribe(() => force(n => n + 1)), []);
+  return ApexUserPrefs;
 }
 
 /* ============================================================
@@ -208,4 +330,8 @@ function useApexPipeline() {
   return p;
 }
 
-Object.assign(window, { ApexConfig, ApexPipeline, useApexConfig, useApexPipeline, DEFAULT_AGENT_CONFIG, DEFAULT_CONFIG });
+Object.assign(window, {
+  ApexConfig, ApexPipeline, ApexUserPrefs,
+  useApexConfig, useApexPipeline, useApexUserPrefs,
+  DEFAULT_AGENT_CONFIG, DEFAULT_CONFIG, DEFAULT_ORG_POLICY, DEFAULT_USER_PREFS,
+});

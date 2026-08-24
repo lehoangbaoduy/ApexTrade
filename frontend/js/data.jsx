@@ -252,18 +252,6 @@ const AGENT_CONTROLS = {
 // ---- CIO FINAL RECOMMENDATION — none until the CIO model is connected ----
 const RECO = null;
 
-// ---- Simulated market tape (clearly-labeled sandbox prices, not live data) ----
-const TICKERS = [
-  { sym: "SPY", px: 548.21, ch: 0.62 }, { sym: "QQQ", px: 471.88, ch: 0.91 },
-  { sym: "NVDA", px: 184.42, ch: 3.18 }, { sym: "AAPL", px: 227.34, ch: 0.74 },
-  { sym: "TSLA", px: 251.07, ch: -1.42 }, { sym: "MSFT", px: 438.90, ch: 0.51 },
-  { sym: "AMD", px: 168.55, ch: 2.07 }, { sym: "META", px: 591.20, ch: 1.33 },
-  { sym: "AMZN", px: 201.66, ch: -0.38 }, { sym: "GOOGL", px: 176.12, ch: 0.44 },
-  { sym: "COIN", px: 312.78, ch: 4.61 }, { sym: "AVGO", px: 178.33, ch: 1.12 },
-  { sym: "PLTR", px: 78.41, ch: 2.84 }, { sym: "VIX", px: 14.62, ch: -3.91 },
-  { sym: "MSTR", px: 1742.5, ch: 5.22 }, { sym: "ORCL", px: 142.9, ch: 1.04 },
-];
-
 // ---- Intelligence timeline — empty until agents are wired to a backend ----
 const INTEL = [];
 
@@ -299,7 +287,7 @@ const agentById = id => ALL_AGENTS.find(a => a.id === id) || CIO;
 Object.assign(window, {
   NA, NA_TEXT,
   rng, genCandles, ema, rsiSeries, sma, vwap, stddev, bollinger, atr, supertrend, macd, stochastic,
-  AGENTS, CIO, AGENT_CONTROLS, RECO, TICKERS, INTEL, FLOW_STAGES, OPPORTUNITIES, THREATS, REGIMES,
+  AGENTS, CIO, AGENT_CONTROLS, RECO, INTEL, FLOW_STAGES, OPPORTUNITIES, THREATS, REGIMES,
   CORR_SHIELD, AUDIT_TRADES, AGENT_RELIABILITY, RESEARCH,
   ANALYST_DIRECTOR, RESEARCH_DIRECTOR_AGENT, BULL_RESEARCHER_AGENT, BEAR_RESEARCHER_AGENT,
   RISK_DIRECTOR_AGENT, CIO_LEADER, STRATEGY_ARCHITECT_AGENT, TRADE_AUDITOR_AGENT,

@@ -5,10 +5,12 @@
    "Not available" until a backend/model is connected.
    ============================================================ */
 
+// agree: 0 everywhere — no agents are connected yet, so there is no real
+// consensus to report (matches the honest default used when a symbol is
+// added below, rather than fabricating a starting "agreement" score).
 const DEFAULT_WL = [
-  { sym: "NVDA", agree: 4 }, { sym: "BTCUSD", agree: 4 }, { sym: "TSLA", agree: 3 },
-  { sym: "AAPL", agree: 3 }, { sym: "COIN", agree: 3 }, { sym: "ETHUSD", agree: 2 },
-  { sym: "AMD", agree: 2 }, { sym: "SOLUSD", agree: 2 }, { sym: "SPY", agree: 1 },
+  { sym: "NVDA", agree: 0 }, { sym: "AAPL", agree: 0 }, { sym: "TSLA", agree: 0 },
+  { sym: "MSFT", agree: 0 }, { sym: "AMD", agree: 0 }, { sym: "SPY", agree: 0 },
 ];
 
 const LAYER_DEFS = [
@@ -234,7 +236,7 @@ function Workspace({ agents, onOpenAgent, toast, focus, goOptions, goDiv, focusS
                 <Icon name="search" size={13} />
                 <input value={addInput} onChange={e => { setAddInput(e.target.value); setSrchOpen(true); }} onFocus={() => setSrchOpen(true)}
           onKeyDown={e => { if (e.key === "Enter") { const v = addInput.trim().toUpperCase(); const m = searchUniverse(addInput).filter(s => !wl.some(w => w.sym === s.sym)); if (m[0]) addSym(m[0].sym); else if (v) addSym(v); } if (e.key === "Escape") setSrchOpen(false); }}
-                  placeholder="Search stocks & crypto…" style={{ fontSize: 11.5 }} />
+                  placeholder="Search stocks & ETFs…" style={{ fontSize: 11.5 }} />
               </label>
               {srchOpen && (
                 <>

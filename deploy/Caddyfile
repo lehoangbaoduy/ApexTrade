@@ -15,6 +15,13 @@
 		root * /srv/frontend
 		file_server
 		try_files {path} /index.html
+		# No build step / content-hashed filenames until the Phase 6 esbuild
+		# migration — without this, browsers can serve a stale cached .jsx
+		# after a deploy with no way to detect it changed (no Cache-Control
+		# here otherwise means heuristic caching, not "no caching"). Forces a
+		# conditional revalidation every time; Caddy still returns 304s so
+		# this isn't a full cache bypass.
+		header Cache-Control "no-cache"
 	}
 
 	header {
