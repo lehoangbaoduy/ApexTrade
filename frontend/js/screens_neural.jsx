@@ -107,7 +107,7 @@ function NeuralMarketMap({ agents, goWorkspace, toast, setFocusSymbol, focusSymb
         {/* detail rail */}
         <div className="col" style={{ gap: 14, minHeight: 0, overflowY: "auto" }}>
           {selN && (
-            <Panel className="solid" title="Node Detail" sub={symMeta(selN.sym).class === "crypto" ? "Crypto" : symMeta(selN.sym).class === "etf" ? "ETF" : "Equity"} right={<Pill>NOT CONNECTED</Pill>}>
+            <Panel className="solid" title="Node Detail" sub={symMeta(selN.sym).class === "etf" ? "ETF" : "Equity"} right={<Pill>NOT CONNECTED</Pill>}>
               <div className="row between" style={{ marginBottom: 10 }}>
                 <div><div className="mono" style={{ fontSize: 22, fontWeight: 600 }}>{selN.sym}</div><div className="faint" style={{ fontSize: 10.5 }}>{symMeta(selN.sym).name}</div></div>
                 <RadialGauge value={null} size={58} label={lensMeta.name} color={neutral} thick={5} />

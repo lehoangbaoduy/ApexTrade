@@ -39,7 +39,6 @@ function bs(S, K, T, sig, type) {
 function baseIV(sym) {
   const m = symMeta(sym);
   const r = rng(hashBase(sym) + 99);
-  if (m.class === "crypto") return 0.62 + r() * 0.5;
   if (m.class === "etf") return 0.13 + r() * 0.12;
   return 0.32 + r() * 0.38;
 }
@@ -123,7 +122,7 @@ const Portfolio = (() => {
   setInterval(() => {
     if (!state.positions.length) return;
     Object.keys(spots).forEach(s => {
-      const vol = symMeta(s).class === "crypto" ? 0.0016 : 0.0009;
+      const vol = 0.0009;
       spots[s] = Math.max(0.01, spots[s] * (1 + (Math.random() - 0.5) * vol * 2));
     });
     reprice();

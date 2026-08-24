@@ -29,8 +29,6 @@ function AgentHero({ agent, onRename, goWorkspace }) {
         <div className="row gap20">
           <RadialGauge value={agent.confidence} size={66} label="Confidence" color={agent.hex} thick={6} />
           <div className="row gap8" style={{ alignSelf: "center" }}>
-            <button className="btn sm ghost"><Icon name="layers" size={12} />Clone</button>
-            <button className="btn sm ghost"><Icon name="backtest" size={12} />Shadow</button>
             <button className="btn primary sm" onClick={goWorkspace}><Icon name="command" size={12} />Send to CIO</button>
           </div>
         </div>
