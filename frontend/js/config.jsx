@@ -24,14 +24,19 @@
    before. Nothing here should be read as real server state.
 
    ---- PIPELINE EXECUTION ----
-        ApexPipeline.backend = {
-          runStage: async (stageKey, ctx) => ({ ok, detail, payload }),
-        };
-      ctx = { symbol, config, agentConfigs, results, stageIndex }.
-      Stage keys come from FLOW_STAGES. Returning ok:false halts
-      the run (e.g. Risk Approval veto) and the UI reflects it.
-      Until this is set, the pipeline animates its stages without
-      calling anything.
+   ApexPipeline talks to the real backend (Phase 1 M3/M7/M8, Engineering
+   Handoff §6.5): POST /api/pipeline/runs creates or joins a run,
+   GET /api/pipeline/runs/{id} is polled until the run reaches a terminal
+   status. There is no live WebSocket push this phase — the /ws/pipeline
+   route exists (§7.2) but the run driver executes in a separate `worker`
+   container/process (deploy/docker-compose.yml) with no cross-process
+   event bus (no Redis pub/sub is instantiated anywhere in this codebase),
+   so a WS connection held by the API process would have nothing to push
+   and would only look connected. Per §7.2's own reconnect semantics ("GET
+   .../runs/{run_id} remains authoritative"), REST polling is the honest
+   mechanism here, not a supplemented WS stream — opening a socket that
+   never emits would be the same class of fabrication as gating on the
+   never-probed ProviderHealth table (see ondemand_gate.py's docstring).
    ============================================================ */
 
 const CONFIG_KEY = "apex_config_v1";
@@ -263,61 +268,298 @@ function useApexUserPrefs() {
 }
 
 /* ============================================================
+   useCircuitBreakerStatus — real global Circuit Breaker state,
+   GET /api/risk/circuit-breaker (APEXTR-INFRA-043/046). A plain
+   per-mount fetch hook (mirrors Dashboard's existing /api/budget/status
+   pattern), shared because three real screens (Risk Division, Command
+   Center, Fund Dashboard) all need the exact same real status rather
+   than three divergent implementations of the same fetch.
+   ============================================================ */
+function useCircuitBreakerStatus() {
+  const [breaker, setBreaker] = React.useState(null); // null = loading/unknown
+  const [error, setError] = React.useState("");
+  const [refreshToken, setRefreshToken] = React.useState(0);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    apiRequest("/api/risk/circuit-breaker")
+      .then(async res => {
+        if (cancelled) return;
+        if (res.ok) { setBreaker(await res.json()); setError(""); }
+        else setError("Could not load circuit breaker status.");
+      })
+      .catch(() => { if (!cancelled) setError("Lost connection to the risk service."); });
+    return () => { cancelled = true; };
+  }, [refreshToken]);
+
+  // Stable identity across renders (React.useCallback, empty deps) — a
+  // fresh function on every render here would make any caller's effect
+  // that lists it as a dependency re-fire every render, since setState
+  // setters/refresh callbacks are expected to be referentially stable.
+  const refresh = React.useCallback(() => setRefreshToken(t => t + 1), []);
+  return { breaker, error, refresh };
+}
+
+/* ============================================================
+   ApexAgentHealth — real per-agent status from GET /api/agents/health
+   (APEXTR-API-001). Generic across every division: an agent_id with no
+   real AgentRun/DirectorSynthesis history yet correctly stays
+   NOT_CONNECTED, never a fabricated "Online".
+   ============================================================ */
+// Maps the backend's ACTIVE/DEGRADED/NOT_CONNECTED enum onto the existing
+// "Online"/"Not Connected" display vocabulary every screen's
+// `health?.status === "Online"` check already expects (screens_bridge.jsx,
+// screens_agent.jsx, screens_risk.jsx, etc.) — "Degraded" is new but falls
+// through those same checks as correctly not-Online.
+const AGENT_HEALTH_DISPLAY = { ACTIVE: "Online", DEGRADED: "Degraded", NOT_CONNECTED: "Not Connected" };
+
+const ApexAgentHealth = (() => {
+  let byAgentId = {};
+
+  const api = {
+    get: (id) => byAgentId[id] || null,
+
+    /** Human-readable status for any agent_id/director_id, present or not
+     * — an id this session has never fetched (or the backend has never
+     * seen a real run for) correctly reads "Not Connected", never
+     * fabricated. Safe to call synchronously during render, mirroring
+     * ApexConfig.agent(id)'s always-a-complete-object contract. */
+    displayStatus: (id) => AGENT_HEALTH_DISPLAY[byAgentId[id]?.status] || "Not Connected",
+
+    /** Boot: pull real status for every currently-known agent. Silent on
+     * failure — a health fetch that fails just leaves agents showing their
+     * existing "Not Connected" default, not an error banner. */
+    init: async () => {
+      try {
+        const res = await apiRequest("/api/agents/health");
+        if (res.ok) { byAgentId = (await res.json()).agents || {}; }
+      } catch (e) { console.warn("agent health load failed", e); }
+      return byAgentId;
+    },
+  };
+  return api;
+})();
+
+// A run is done changing on its own once it reaches one of these — polling
+// stops and the state shown is final until the next run() call.
+const PIPELINE_TERMINAL_STATUSES = new Set(["COMPLETED", "FAILED", "CANCELED", "NO_TRADE"]);
+const PIPELINE_POLL_INTERVAL_MS = 3000;
+// Not a secret — just a run UUID, so plain localStorage is fine (unlike the
+// access token, which CONST-SEC-004 keeps out of localStorage entirely).
+// Lets a reload mid-run re-fetch real state instead of losing all trace of
+// an in-flight run (Phase 1 exit criterion, Engineering Handoff §7.2: WS
+// reconnect must re-fetch authoritative state, never trust anything cached).
+const PIPELINE_RECONNECT_STORAGE_KEY = "apextrade_pipeline_active_run_id";
+// ~10 minutes at the interval above — an honest cutoff (surfaces a message
+// and stops polling) rather than an indefinite hang if a run is stuck.
+const PIPELINE_MAX_POLLS = 200;
+
+/** FLOW_STAGES' human label for a backend stage key (data.jsx), or the key itself if unmapped. */
+function pipelineStageLabel(backendKey) {
+  const match = (typeof FLOW_STAGES !== "undefined" ? FLOW_STAGES : []).find(s => s.backendKey === backendKey);
+  return match ? match.k : backendKey;
+}
+
+/* ============================================================
    ApexPipeline — the Analyst → Research → Risk → Trade → CIO run
    Global (not per-screen) so a run started anywhere is visible
-   everywhere. Stages advance through the real backend seam when
-   one is wired up; otherwise they advance on a timer.
+   everywhere. See the module docstring above for why this polls
+   GET /api/pipeline/runs/{id} rather than opening a WebSocket.
    ============================================================ */
 const ApexPipeline = (() => {
   const subs = new Set();
-  let state = { running: false, symbol: null, stage: -1, done: -1, results: [], halted: null, startedAt: null };
-  let timers = [];
+  const INITIAL_STATE = {
+    running: false, symbol: null, runId: null, status: null,
+    stages: [], recommendation: null, halted: null, error: null, startedAt: null,
+    // APEXTR-INFRA-036: every specialist/Director row produced so far for
+    // this run — empty until the API actually returns rows, never fabricated.
+    agentRuns: [], directorSyntheses: [],
+  };
+  let state = { ...INITIAL_STATE };
+  let pollTimer = null;
+  let pollCount = 0;
+  // A run UUID from the backend's own JSON response — see the reconnect()
+  // guard below for why this matters despite that provenance.
+  const RUN_ID_SHAPE = /^[0-9a-f-]{36}$/i;
+  // Code review (reconnect fix): reconnect() and run() are both async and
+  // can overlap (e.g. reconnect()'s GET is still in flight when the user
+  // clicks "Run Committee"). Whichever call is currently "the" one bumps
+  // this before awaiting anything; every await-boundary in poll/reconnect/
+  // run rechecks its own captured epoch against the live one and bails as a
+  // no-op if a newer call has since taken over — otherwise a stale response
+  // could win the race and overwrite newer state (and persist a stale run
+  // id to localStorage for the next reload to pick up).
+  let epoch = 0;
 
   const emit = () => subs.forEach(f => { try { f(state); } catch {} });
   const setState = p => { state = { ...state, ...p }; emit(); };
-  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const stopPolling = () => { if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } };
 
-  const stages = () => (typeof FLOW_STAGES !== "undefined" ? FLOW_STAGES : []);
+  const persistActiveRunId = (runId) => {
+    try {
+      if (runId) localStorage.setItem(PIPELINE_RECONNECT_STORAGE_KEY, runId);
+      else localStorage.removeItem(PIPELINE_RECONNECT_STORAGE_KEY);
+    } catch {}
+  };
+
+  const deriveHalted = (run) => {
+    if (run.status !== "FAILED" && run.status !== "CANCELED") return null;
+    const failedStage = run.stages.find(s => s.status === "FAILED");
+    return {
+      at: failedStage ? pipelineStageLabel(failedStage.stage) : run.status,
+      reason: (failedStage && failedStage.detail) || (run.status === "CANCELED" ? "Run was canceled." : "Run failed."),
+    };
+  };
+
+  const applyRun = (run) => {
+    const active = !PIPELINE_TERMINAL_STATUSES.has(run.status);
+    persistActiveRunId(active ? run.id : null);
+    setState({
+      running: active,
+      runId: run.id, symbol: run.symbol, status: run.status,
+      stages: run.stages, recommendation: run.cio_recommendation || null,
+      agentRuns: run.agent_runs || [], directorSyntheses: run.director_syntheses || [],
+      halted: deriveHalted(run), error: null,
+    });
+  };
+
+  // Shared by poll/run/reconnect: a JOINED run (PRD §15.4 coalescing) never
+  // advances on its own — the run it joined is the one actually doing the
+  // work, so follow it. joined_run_id is always populated when status is
+  // JOINED per pipeline/service.py's create_or_join_run, but code review
+  // flagged that a malformed/corrupted row without one would otherwise fall
+  // through to applyRun and poll forever showing a fabricated "still
+  // running" — an honest error is correct here instead.
+  const followJoinedOrApply = async (run, myEpoch) => {
+    // Every caller already checks its epoch right before calling this, but
+    // that check happens BEFORE this function's own setState calls below —
+    // a concurrent cancel()/clearPersistedRun()/newer run() can still bump
+    // epoch in between (e.g. a logout firing while this is on the stack).
+    // Re-check here so this function's own state writes can't land stale.
+    if (myEpoch !== epoch) return;
+    if (run.status === "JOINED") {
+      if (!run.joined_run_id) {
+        setState({ running: false, error: "Invalid pipeline run state: JOINED run has no target." });
+        return;
+      }
+      await poll(run.joined_run_id, myEpoch);
+      return;
+    }
+    applyRun(run);
+    if (!PIPELINE_TERMINAL_STATUSES.has(run.status)) {
+      pollTimer = setTimeout(() => poll(run.id, myEpoch), PIPELINE_POLL_INTERVAL_MS);
+    }
+  };
+
+  const poll = async (runId, myEpoch) => {
+    if (myEpoch !== epoch) return; // superseded by a newer run()/reconnect()/cancel() — bail before touching the shared timer
+    stopPolling();
+    if (++pollCount > PIPELINE_MAX_POLLS) {
+      setState({ running: false, error: "Still running after several minutes — check back later or refresh." });
+      return;
+    }
+    let res;
+    try {
+      res = await apiRequest(`/api/pipeline/runs/${runId}`);
+    } catch {
+      if (myEpoch !== epoch) return;
+      setState({ running: false, error: "Lost connection to the pipeline service." });
+      return;
+    }
+    if (myEpoch !== epoch) return;
+    if (!res.ok) {
+      setState({ running: false, error: "Lost connection to the pipeline run." });
+      return;
+    }
+    const run = await res.json();
+    if (myEpoch !== epoch) return;
+    await followJoinedOrApply(run, myEpoch);
+  };
 
   const api = {
-    backend: null,
-
     get: () => state,
     subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
 
-    cancel: () => { clear(); setState({ running: false, stage: -1 }); },
+    cancel: async () => {
+      ++epoch;
+      stopPolling();
+      const runId = state.runId;
+      persistActiveRunId(null);
+      setState({ running: false });
+      if (runId) { try { await apiRequest(`/api/pipeline/runs/${runId}/cancel`, { method: "POST" }); } catch {} }
+    },
 
-    /** Run the 5-stage decision pipeline for `symbol`. */
-    run: async (symbol, opts = {}) => {
-      if (state.running) return;
-      clear();
-      const list = stages();
-      setState({ running: true, symbol, stage: 0, done: -1, results: [], halted: null, startedAt: Date.now() });
+    /** Clears the persisted run id (and any stale in-memory pipeline state)
+     * without canceling the underlying run — call on logout so the next
+     * login on the same browser (a different user, on a shared machine)
+     * doesn't reconnect to state that isn't theirs. */
+    clearPersistedRun: () => {
+      ++epoch; // bump first so any in-flight chain bails at its next epoch check
+      stopPolling();
+      persistActiveRunId(null);
+      setState({ ...INITIAL_STATE }); // ...before this reset can be overwritten by a stale write
+    },
 
-      const hasBackend = api.backend && typeof api.backend.runStage === "function";
+    /** Best-effort, silent re-sync of a run that may have been in flight
+     * before a page reload. Called once after session restore (see app.jsx)
+     * — never surfaces an error banner on failure, since a stale/missing
+     * stored run on a page that hasn't made any request yet isn't a real
+     * "lost connection," just nothing to reconnect to. */
+    reconnect: async () => {
+      let storedRunId;
+      try { storedRunId = localStorage.getItem(PIPELINE_RECONNECT_STORAGE_KEY); } catch { storedRunId = null; }
+      // Security review: don't just note that this value "came from the
+      // backend" — verify the shape before trusting it in a request, same
+      // discipline as any other value crossing a storage boundary.
+      if (!storedRunId || !RUN_ID_SHAPE.test(storedRunId)) { persistActiveRunId(null); return; }
 
-      for (let i = 0; i < list.length; i++) {
-        setState({ stage: i });
-        let result = { stage: list[i].k, ok: true, detail: null };
-        if (hasBackend) {
-          try {
-            const ctx = { symbol, config: ApexConfig.get(), agentConfigs: ApexConfig.allAgents(), results: state.results, stageIndex: i };
-            const r = await api.backend.runStage(list[i].k, ctx);
-            result = { stage: list[i].k, ok: r?.ok !== false, detail: r?.detail ?? null, payload: r?.payload };
-          } catch (e) {
-            result = { stage: list[i].k, ok: false, detail: String(e?.message || e) };
-          }
-        } else {
-          await new Promise(res => { timers.push(setTimeout(res, opts.stageMs || 700)); });
-          result.detail = "No backend connected — stage not executed.";
-        }
-        setState({ results: [...state.results, result], done: i });
-        if (!result.ok) {
-          setState({ running: false, stage: -1, halted: { at: list[i].k, reason: result.detail } });
-          return state;
-        }
+      const myEpoch = ++epoch;
+      stopPolling();
+      pollCount = 0;
+      let res;
+      try {
+        res = await apiRequest(`/api/pipeline/runs/${storedRunId}`);
+      } catch {
+        if (myEpoch === epoch) persistActiveRunId(null);
+        return;
       }
-      setState({ running: false, stage: -1 });
+      if (myEpoch !== epoch) return; // a run()/cancel() took over while this GET was in flight
+      if (!res.ok) { persistActiveRunId(null); return; }
+      const run = await res.json();
+      if (myEpoch !== epoch) return;
+      await followJoinedOrApply(run, myEpoch);
+    },
+
+    /** Kicks off (or joins, per §15.4) a real Committee run for `symbol`. */
+    run: async (symbol) => {
+      if (state.running) return state;
+      const myEpoch = ++epoch;
+      stopPolling();
+      pollCount = 0;
+      setState({
+        running: true, symbol, runId: null, status: "QUEUED", stages: [],
+        recommendation: null, agentRuns: [], directorSyntheses: [],
+        halted: null, error: null, startedAt: Date.now(),
+      });
+
+      let res;
+      try {
+        res = await apiRequest("/api/pipeline/runs", { method: "POST", body: JSON.stringify({ symbol }) });
+      } catch {
+        if (myEpoch === epoch) setState({ running: false, error: "Could not reach the pipeline service." });
+        return state;
+      }
+      if (myEpoch !== epoch) return state; // a newer run()/reconnect()/cancel() took over meanwhile
+      if (!res.ok) {
+        // Gate rejection (429 rate limit, 503 budget/data-freshness — §15.3/§15.5/§15.7)
+        // or a real server error: either way, the reason string is real, not fabricated.
+        const detail = await _parseErrorDetail(res, `Request rejected (${res.status}).`);
+        setState({ running: false, error: detail });
+        return state;
+      }
+      const run = await res.json();
+      if (myEpoch !== epoch) return state;
+      await followJoinedOrApply(run, myEpoch);
       return state;
     },
   };
@@ -331,7 +573,7 @@ function useApexPipeline() {
 }
 
 Object.assign(window, {
-  ApexConfig, ApexPipeline, ApexUserPrefs,
-  useApexConfig, useApexPipeline, useApexUserPrefs,
+  ApexConfig, ApexPipeline, ApexUserPrefs, ApexAgentHealth,
+  useApexConfig, useApexPipeline, useApexUserPrefs, useCircuitBreakerStatus,
   DEFAULT_AGENT_CONFIG, DEFAULT_CONFIG, DEFAULT_ORG_POLICY, DEFAULT_USER_PREFS,
 });

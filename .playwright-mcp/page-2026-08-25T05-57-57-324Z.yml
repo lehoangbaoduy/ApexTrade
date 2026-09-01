@@ -1,0 +1,203 @@
+- generic [ref=e46]:
+  - complementary [ref=e47]:
+    - generic [ref=e48]:
+      - img [ref=e50]
+      - generic [ref=e54]:
+        - generic [ref=e55]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e56]
+    - navigation [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]: Operations
+        - generic [ref=e60] [cursor=pointer]:
+          - img [ref=e61]
+          - generic [ref=e64]: Command Center
+        - generic [ref=e65] [cursor=pointer]:
+          - img [ref=e66]
+          - generic [ref=e68]: Fund Dashboard
+        - generic [ref=e69] [cursor=pointer]:
+          - img [ref=e70]
+          - generic [ref=e72]: AI Copilot
+      - generic [ref=e73]:
+        - generic [ref=e74]: Analyst Division
+        - generic [ref=e75] [cursor=pointer]:
+          - img [ref=e76]
+          - generic [ref=e78]: Analyst Division
+      - generic [ref=e79]:
+        - generic [ref=e80]: Research Division
+        - generic [ref=e81] [cursor=pointer]:
+          - img [ref=e82]
+          - generic [ref=e86]: Research Division
+      - generic [ref=e87]:
+        - generic [ref=e88]: Risk Division
+        - generic [ref=e89] [cursor=pointer]:
+          - img [ref=e90]
+          - generic [ref=e92]: Risk Division
+      - generic [ref=e93]:
+        - generic [ref=e94]: Trading Division
+        - generic [ref=e95] [cursor=pointer]:
+          - img [ref=e96]
+          - generic [ref=e99]: Trading Workspace
+        - generic [ref=e100] [cursor=pointer]:
+          - img [ref=e101]
+          - generic [ref=e103]: Trading Division
+        - generic [ref=e104] [cursor=pointer]:
+          - img [ref=e105]
+          - generic [ref=e107]: Options Desk
+      - generic [ref=e108]:
+        - generic [ref=e109]: Intelligence
+        - generic [ref=e110] [cursor=pointer]:
+          - img [ref=e111]
+          - generic [ref=e113]: Neural Market Map
+        - generic [ref=e114] [cursor=pointer]:
+          - img [ref=e115]
+          - generic [ref=e119]: War Room
+      - generic [ref=e120]:
+        - generic [ref=e121]: System
+        - generic [ref=e122] [cursor=pointer]:
+          - img [ref=e123]
+          - generic [ref=e125]: Alert Center
+        - generic [ref=e126] [cursor=pointer]:
+          - img [ref=e127]
+          - generic [ref=e130]: Settings
+    - generic [ref=e132]:
+      - generic [ref=e133] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e135]: m8verify3
+      - button "Settings" [ref=e136] [cursor=pointer]:
+        - img [ref=e137]
+  - banner [ref=e140]:
+    - generic [ref=e142]: Analyst Division
+    - generic [ref=e143] [cursor=pointer]:
+      - img [ref=e144]
+      - textbox "⌘K" [ref=e146]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e147]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e148]:
+      - generic [ref=e149]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e1192] [cursor=pointer]:
+        - generic [ref=e1193]: AAPL
+        - generic [ref=e1194]: Apple Inc.
+        - img [ref=e154]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e156]:
+      - generic [ref=e157]: Analyst Confidence
+      - generic [ref=e158]: —
+    - generic [ref=e159]:
+      - generic [ref=e160]: Regime
+      - generic [ref=e161]: Not detected
+    - generic [ref=e162]:
+      - generic [ref=e163]: NYSE
+      - generic [ref=e164]: 02:57:56 EST
+    - button "Alert Center" [ref=e166] [cursor=pointer]:
+      - img [ref=e167]
+  - generic [ref=e169]:
+    - generic [ref=e170]: NOT CONNECTED
+    - generic [ref=e172]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e2240]:
+    - generic [ref=e2241]:
+      - generic [ref=e2242]:
+        - generic [ref=e2243]:
+          - generic [ref=e2244]: Analyst Division / Specialist Workspaces
+          - generic [ref=e2245]:
+            - button "⬡ Division Overview" [ref=e2246] [cursor=pointer]:
+              - generic [ref=e2247]: ⬡
+              - text: Division Overview
+            - button "◢ News Analyst" [ref=e2248] [cursor=pointer]:
+              - generic [ref=e2249]: ◢
+              - text: News Analyst
+            - button "◣ Tech Analyst" [ref=e2250] [cursor=pointer]:
+              - generic [ref=e2251]: ◣
+              - text: Tech Analyst
+            - button "◤ Flow Analyst" [ref=e2252] [cursor=pointer]:
+              - generic [ref=e2253]: ◤
+              - text: Flow Analyst
+            - button "◥ Macro Analyst" [ref=e2254] [cursor=pointer]:
+              - generic [ref=e2255]: ◥
+              - text: Macro Analyst
+            - button "◑ Fundamental Analyst" [ref=e2256] [cursor=pointer]:
+              - generic [ref=e2257]: ◑
+              - text: Fundamental Analyst
+            - button "◐ Sentiment Analyst" [ref=e2258] [cursor=pointer]:
+              - generic [ref=e2259]: ◐
+              - text: Sentiment Analyst
+            - button "◓ Technical Scanner" [ref=e2260] [cursor=pointer]:
+              - generic [ref=e2261]: ◓
+              - text: Technical Scanner
+        - button "CIO Workspace" [ref=e2262] [cursor=pointer]:
+          - img [ref=e2263]
+          - text: CIO Workspace
+      - generic [ref=e2266]:
+        - generic [ref=e2267]:
+          - generic [ref=e2268]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e2270] [cursor=pointer]:
+            - generic [ref=e2272]: AAPL
+            - generic [ref=e2273]: Apple Inc.
+            - img [ref=e2274]
+          - generic [ref=e2276]: Analyst Division
+        - button "Run Committee" [ref=e2278] [cursor=pointer]:
+          - img [ref=e2279]
+          - text: Run Committee
+      - generic [ref=e2281]:
+        - generic [ref=e2282]:
+          - generic [ref=e2283]:
+            - generic [ref=e2284]: ◤
+            - generic [ref=e2285]:
+              - generic [ref=e2286]:
+                - heading "Flow Analyst" [level=1] [ref=e2287]
+                - button "Rename agent" [ref=e2288] [cursor=pointer]:
+                  - img [ref=e2289]
+                - generic [ref=e2291]: INTEL-03
+                - generic [ref=e2292]: NOT CONNECTED
+              - generic [ref=e2294]:
+                - text: Options Flow Intelligence · configured to feed
+                - generic [ref=e2295]: 20%
+                - text: to Apex CIO · — signals today
+          - generic [ref=e2296]:
+            - generic [ref=e2297]:
+              - img [ref=e2298]
+              - generic [ref=e2302]:
+                - generic [ref=e2303]: —
+                - generic [ref=e2304]: Confidence
+            - button "Send to CIO" [ref=e2306] [cursor=pointer]:
+              - img [ref=e2307]
+              - text: Send to CIO
+        - generic [ref=e2311]:
+          - img [ref=e2312]
+          - generic [ref=e2314]: No live outputs — Flow Analyst is not connected to a backend or model yet.
+      - generic [ref=e2315]:
+        - generic [ref=e2316]:
+          - generic [ref=e2317]:
+            - generic [ref=e2318]:
+              - generic [ref=e2319]: Unusual Options Activity
+              - generic [ref=e2320]: Live Scanner
+              - generic [ref=e2322]: NOT CONNECTED
+            - generic [ref=e2325]:
+              - img [ref=e2326]
+              - generic [ref=e2328]: No live options-flow feed connected.
+          - generic [ref=e2329]:
+            - generic [ref=e2330]:
+              - generic [ref=e2331]: Gamma Exposure by Strike
+              - generic [ref=e2332]: Dealer GEX
+            - generic [ref=e2334]:
+              - img [ref=e2335]
+              - generic [ref=e2337]: Not available.
+        - generic [ref=e2338]:
+          - generic [ref=e2339]:
+            - generic [ref=e2340]:
+              - generic [ref=e2341]: Dealer Positioning
+              - generic [ref=e2342]: Net
+            - generic [ref=e2344]:
+              - img [ref=e2345]
+              - generic [ref=e2347]: Not available.
+          - generic [ref=e2348]:
+            - generic [ref=e2349]:
+              - generic [ref=e2350]: Volatility Surface
+              - generic [ref=e2351]: IV by strike × expiry
+            - generic [ref=e2353]:
+              - img [ref=e2354]
+              - generic [ref=e2356]: Not available.
+          - generic [ref=e2357]:
+            - generic [ref=e2358]:
+              - generic [ref=e2359]: Dark Pool Prints
+              - generic [ref=e2360]: Block
+            - generic [ref=e2362]:
+              - img [ref=e2363]
+              - generic [ref=e2365]: Not available.

@@ -62,6 +62,7 @@ function GenericAnalystWorkspace({ agent }) {
 
 function AgentOverviewCard({ agent, onOpen }) {
   const ok = agent.health?.status === "Online";
+  const degraded = agent.health?.status === "Degraded";
   return (
     <div onClick={onOpen} style={{ border: "1px solid " + agent.hex + "28", borderRadius: 10, cursor: "pointer",
       background: agent.hex + "04", overflow: "hidden", transition: "border-color .2s" }}>
@@ -76,7 +77,7 @@ function AgentOverviewCard({ agent, onOpen }) {
                 <span style={{ fontSize: 13, fontWeight: 600 }}>{agent.name}</span>
                 <span className="tag" style={{ fontSize: 8.5 }}>{agent.codename}</span>
                 <i style={{ width: 5, height: 5, borderRadius: 5, flex: "none",
-                  background: ok ? "var(--up)" : "var(--tx-3)" }} />
+                  background: ok ? "var(--up)" : degraded ? "var(--warn)" : "var(--tx-3)" }} />
               </div>
               <div className="mono faint" style={{ fontSize: 9.5 }}>{agent.role}</div>
             </div>
@@ -102,7 +103,7 @@ function AgentOverviewCard({ agent, onOpen }) {
         )}
       </div>
       <div style={{ padding: "6px 14px", borderTop: "1px solid " + agent.hex + "20", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div style={{ display: "flex", gap: 10, fontFamily: "var(--mono)", fontSize: 9, color: "var(--tx-2)" }}>
+        <div style={{ display: "flex", gap: 10, fontFamily: "var(--mono)", fontSize: 9, color: degraded ? "var(--warn)" : "var(--tx-2)" }}>
           <span>{agent.health?.status || "Not Connected"}</span>
         </div>
         <span className="mono faint" style={{ fontSize: 9 }}>open workspace →</span>
@@ -137,7 +138,9 @@ function AnalystDivisionOverview({ agents, goWorkspace }) {
                 <div className="row gap8" style={{ marginBottom: 4 }}>
                   <span style={{ fontSize: 15, fontWeight: 600 }}>{dir.name}</span>
                   <span className="tag" style={{ fontSize: 9 }}>{dir.codename}</span>
-                  <Pill>NOT CONNECTED</Pill>
+                  <Pill tone={ApexAgentHealth.displayStatus(dir.id) === "Online" ? "up" : ""} live={ApexAgentHealth.displayStatus(dir.id) === "Online"}>
+                    {ApexAgentHealth.displayStatus(dir.id).toUpperCase()}
+                  </Pill>
                 </div>
                 <div className="mono faint" style={{ fontSize: 10 }}>{dir.role}</div>
               </div>

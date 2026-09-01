@@ -28,25 +28,28 @@ async def test_reserve_spend_creates_reserved_row_with_estimated_cost(db_session
 
     assert result.ok is True
     assert result.spend.status == "reserved"
-    assert result.spend.estimated_cost_usd == Decimal("0.7000")
+    assert result.spend.estimated_cost_usd == Decimal("1.0500")
 
 
 @pytest.mark.asyncio
 async def test_reserve_spend_allowed_up_to_exact_cap(db_session):
     # Default cap is $10.00 (D61). A single reservation landing exactly on
     # the cap must be allowed, not rejected by an off-by-one comparison.
-    # tokens sized so estimated cost == exactly $10.00 at claude-sonnet-5 rates.
+    # tokens sized so estimated cost quantizes to exactly $10.00 at
+    # claude-sonnet-5 rates ($3.00/$15.00 per MTok): 2,000,000 in ($6.00) +
+    # 266,667 out ($4.000005, quantizes down to $4.0000).
     result = await reserve_spend(
-        db_session, purpose="cio_recommendation", model="claude-sonnet-5", estimated_tokens_in=1_000_000, estimated_tokens_out=800_000
+        db_session, purpose="cio_recommendation", model="claude-sonnet-5", estimated_tokens_in=2_000_000, estimated_tokens_out=266_667
     )
 
     assert result.ok is True
+    assert result.spend.estimated_cost_usd == Decimal("10.0000")
 
 
 @pytest.mark.asyncio
 async def test_reserve_spend_rejected_when_cap_would_be_exceeded(db_session):
     first = await reserve_spend(
-        db_session, purpose="director_synthesis", model="claude-sonnet-5", estimated_tokens_in=1_000_000, estimated_tokens_out=800_000
+        db_session, purpose="director_synthesis", model="claude-sonnet-5", estimated_tokens_in=2_000_000, estimated_tokens_out=266_667
     )
     assert first.ok is True
 
@@ -97,6 +100,37 @@ async def test_record_actual_stores_cache_tokens_but_does_not_price_them_yet(db_
 
 
 @pytest.mark.asyncio
+async def test_record_actual_falls_back_to_reserved_estimate_when_pricing_lookup_fails(db_session, monkeypatch):
+    # Security-review finding (APEXTR-INFRA-021): the real tokens here are
+    # already known — the real Anthropic call already happened and was
+    # billed. actual_cost_usd is the ledger's authoritative, load-bearing
+    # value (get_monthly_spend_usd reads it directly for 'completed' rows),
+    # unlike LLMResult.estimated_cost_usd which is purely informational —
+    # so a pricing-lookup failure here must never degrade to Decimal('0')
+    # (that would understate real spend, the wrong direction for a safety
+    # cap). Falling back to the row's own already-computed, already-counted
+    # estimated_cost_usd is honest and keeps the cap-safety direction intact.
+    reservation = await reserve_spend(
+        db_session, purpose="director_synthesis", model="claude-sonnet-5",
+        estimated_tokens_in=100_000, estimated_tokens_out=50_000,
+    )
+
+    from app.cost.pricing import StalePricingError
+
+    def fake_estimate_cost_usd(model, tokens_in, tokens_out):
+        raise StalePricingError(f"price for {model!r} expired")
+
+    monkeypatch.setattr("app.cost.service.estimate_cost_usd", fake_estimate_cost_usd)
+
+    completed = await record_actual(db_session, reservation.spend.id, tokens_in=90_000, tokens_out=60_000)
+
+    assert completed.status == "completed"
+    assert completed.tokens_in == 90_000
+    assert completed.tokens_out == 60_000
+    assert completed.actual_cost_usd == reservation.spend.estimated_cost_usd
+
+
+@pytest.mark.asyncio
 async def test_record_actual_on_already_completed_row_raises(db_session):
     reservation = await reserve_spend(
         db_session, purpose="copilot", model="claude-haiku-4-5", estimated_tokens_in=1000, estimated_tokens_out=1000
@@ -110,13 +144,13 @@ async def test_record_actual_on_already_completed_row_raises(db_session):
 @pytest.mark.asyncio
 async def test_release_reservation_frees_budget_for_a_new_reservation(db_session):
     reservation = await reserve_spend(
-        db_session, purpose="war_room", model="claude-sonnet-5", estimated_tokens_in=1_000_000, estimated_tokens_out=800_000
+        db_session, purpose="war_room", model="claude-sonnet-5", estimated_tokens_in=2_000_000, estimated_tokens_out=266_667
     )
     released = await release_reservation(db_session, reservation.spend.id)
     assert released.status == "released"
 
     second = await reserve_spend(
-        db_session, purpose="copilot", model="claude-sonnet-5", estimated_tokens_in=1_000_000, estimated_tokens_out=800_000
+        db_session, purpose="copilot", model="claude-sonnet-5", estimated_tokens_in=2_000_000, estimated_tokens_out=266_667
     )
     assert second.ok is True
 
@@ -178,8 +212,8 @@ async def test_concurrent_reservations_never_jointly_exceed_the_cap(_schema):
 
     async def attempt():
         async with sessionmaker() as session:
-            # $6.00 each at claude-sonnet-5 rates; two of these together
-            # ($12.00) exceed the default $10.00 cap, so at most one may win.
+            # $9.00 each at claude-sonnet-5 rates; two of these together
+            # ($18.00) exceed the default $10.00 cap, so at most one may win.
             return await reserve_spend(
                 session,
                 purpose="copilot",

@@ -1,0 +1,332 @@
+[      -6ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/snapshot?symbol=AAPL:0
+[      -5ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[      -5ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/circuit-breaker:0
+[      -5ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/snapshot?symbol=AAPL:0
+[      -5ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[       3ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/circuit-breaker:0
+[       3ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/snapshot?symbol=AAPL:0
+[       3ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[       3ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/snapshot?symbol=AAPL:0
+[       3ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[      10ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/circuit-breaker:0
+[      11ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/snapshot?symbol=AAPL:0
+[      11ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[      12ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/circuit-breaker:0
+[      13ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:8080/api/risk/snapshot?symbol=AAPL:0
+[      13ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[      40ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[      48ms] [WARNING] risk snapshot load failed TypeError: Failed to fetch
+    at <anonymous>:52:33
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at _rawFetch (<anonymous>:33:21)
+    at <anonymous>:348:18
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at apiRequest (<anonymous>:330:22)
+    at <anonymous>:831:20
+    at Generator.<anonymous> (<anonymous>:5:1660)
+    at Generator.next (<anonymous>:6:255)
+    at asyncGeneratorStep (<anonymous>:7:70)
+    at _next (<anonymous>:8:163)
+    at <anonymous>:8:299
+    at new Promise (<anonymous>)
+    at <anonymous>:8:90
+    at <anonymous>:856:20
+    at <anonymous>:866:7
+    at commitHookEffectListMount (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:23199:28)
+    at commitPassiveMountOnFiber (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24980:13)
+    at commitPassiveMountEffects_complete (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24940:11)
+    at commitPassiveMountEffects_begin (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24927:9)
+    at commitPassiveMountEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:24915:5)
+    at flushPassiveEffectsImpl (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27088:5)
+    at flushPassiveEffects (https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:27033:16)
+    at https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:26818:11
+    at workLoop (https://unpkg.com/react@18.3.1/umd/react.development.js:2653:36)
+    at flushWork (https://unpkg.com/react@18.3.1/umd/react.development.js:2626:16)
+    at MessagePort.performWorkUntilDeadline (https://unpkg.com/react@18.3.1/umd/react.development.js:2920:23) @ :848
+[     371ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js:29904
+[     445ms] [WARNING] You are using the in-browser Babel transformer. Be sure to precompile your scripts for production - https://babeljs.io/docs/setup/ @ https://unpkg.com/@babel/standalone@7.29.0/babel.min.js:2

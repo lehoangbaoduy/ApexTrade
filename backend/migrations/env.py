@@ -13,6 +13,9 @@ from app.auth import models as _auth_models  # noqa: F401,E402
 from app.config_ import models as _config_models  # noqa: F401,E402
 from app.market import models as _market_models  # noqa: F401,E402
 from app.cost import models as _cost_models  # noqa: F401,E402
+from app.pipeline import models as _pipeline_models  # noqa: F401,E402
+from app.risk import models as _risk_models  # noqa: F401,E402
+from app.watchlist import models as _watchlist_models  # noqa: F401,E402
 
 config = context.config
 

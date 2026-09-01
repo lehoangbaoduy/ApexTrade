@@ -1,0 +1,182 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e11]:
+        - generic [ref=e12]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e13]
+    - navigation [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Operations
+        - generic [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e21]: Command Center
+        - generic [ref=e22] [cursor=pointer]:
+          - img [ref=e23]
+          - generic [ref=e25]: Fund Dashboard
+        - generic [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+          - generic [ref=e29]: AI Copilot
+      - generic [ref=e30]:
+        - generic [ref=e31]: Analyst Division
+        - generic [ref=e32] [cursor=pointer]:
+          - img [ref=e33]
+          - generic [ref=e35]: Analyst Division
+      - generic [ref=e36]:
+        - generic [ref=e37]: Research Division
+        - generic [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+          - generic [ref=e43]: Research Division
+      - generic [ref=e44]:
+        - generic [ref=e45]: Risk Division
+        - generic [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: Risk Division
+      - generic [ref=e50]:
+        - generic [ref=e51]: Trading Division
+        - generic [ref=e52] [cursor=pointer]:
+          - img [ref=e53]
+          - generic [ref=e56]: Trading Workspace
+        - generic [ref=e57] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e60]: Trading Division
+        - generic [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: Options Desk
+      - generic [ref=e65]:
+        - generic [ref=e66]: Intelligence
+        - generic [ref=e67] [cursor=pointer]:
+          - img [ref=e68]
+          - generic [ref=e70]: Neural Market Map
+        - generic [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+          - generic [ref=e76]: War Room
+      - generic [ref=e77]:
+        - generic [ref=e78]: System
+        - generic [ref=e79] [cursor=pointer]:
+          - img [ref=e80]
+          - generic [ref=e82]: Alert Center
+        - generic [ref=e83] [cursor=pointer]:
+          - img [ref=e84]
+          - generic [ref=e87]: Settings
+    - generic [ref=e89]:
+      - generic [ref=e90] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e92]: m8verify3
+      - button "Settings" [ref=e93] [cursor=pointer]:
+        - img [ref=e94]
+  - banner [ref=e97]:
+    - generic [ref=e99]: Risk Division
+    - generic [ref=e100] [cursor=pointer]:
+      - img [ref=e101]
+      - textbox "⌘K" [ref=e103]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e104]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e105]:
+      - generic [ref=e106]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e108] [cursor=pointer]:
+        - generic [ref=e110]: AAPL
+        - generic [ref=e111]: Apple Inc.
+        - img [ref=e112]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e114]:
+      - generic [ref=e115]: Analyst Confidence
+      - generic [ref=e116]: —
+    - generic [ref=e117]:
+      - generic [ref=e118]: Regime
+      - generic [ref=e119]: Not detected
+    - generic [ref=e120]:
+      - generic [ref=e121]: NYSE
+      - generic [ref=e122]: 22:41:54 EST
+    - button "Alert Center" [ref=e124] [cursor=pointer]:
+      - img [ref=e125]
+  - generic [ref=e127]:
+    - generic [ref=e128]: NOT CONNECTED
+    - generic [ref=e130]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e131]:
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - generic [ref=e135]: Risk Division / Institutional Risk Management
+          - heading "Risk Division" [level=1] [ref=e136]
+        - generic [ref=e137]:
+          - generic [ref=e138]: ACTIVE
+          - button "Risk Report" [ref=e140] [cursor=pointer]:
+            - img [ref=e141]
+            - text: Risk Report
+      - generic [ref=e143]:
+        - generic [ref=e144]:
+          - generic [ref=e145]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e147] [cursor=pointer]:
+            - generic [ref=e149]: AAPL
+            - generic [ref=e150]: Apple Inc.
+            - img [ref=e151]
+          - generic [ref=e153]: Risk Division
+        - generic [ref=e154]:
+          - generic [ref=e155]: Risk holds veto authority in the pipeline
+          - button "Run Committee" [ref=e424] [cursor=pointer]:
+            - img [ref=e157]
+            - text: Run Committee
+      - generic [ref=e159]:
+        - button "⬢ Division Central" [ref=e160] [cursor=pointer]:
+          - generic [ref=e161]: ⬢
+          - text: Division Central
+        - button "▸ Position Risk" [ref=e162] [cursor=pointer]:
+          - generic [ref=e163]: ▸
+          - text: Position Risk
+        - button "▹ Portfolio Risk" [ref=e164] [cursor=pointer]:
+          - generic [ref=e165]: ▹
+          - text: Portfolio Risk
+        - button "◇ Event Risk" [ref=e166] [cursor=pointer]:
+          - generic [ref=e167]: ◇
+          - text: Event Risk
+        - button "⬦ Options Risk" [ref=e168] [cursor=pointer]:
+          - generic [ref=e169]: ⬦
+          - text: Options Risk
+        - button "▪ Compliance" [active] [ref=e170] [cursor=pointer]:
+          - generic [ref=e171]: ▪
+          - text: Compliance
+        - button "◫ Correlation Shield" [ref=e172] [cursor=pointer]:
+          - generic [ref=e173]: ◫
+          - text: Correlation Shield
+      - generic [ref=e425]:
+        - generic [ref=e426]:
+          - generic [ref=e427]:
+            - generic [ref=e428]:
+              - img [ref=e429]
+              - text: Rules Passing
+            - generic [ref=e431]: 4/4
+            - generic [ref=e432]: Deterministic checks
+          - generic [ref=e433]:
+            - generic [ref=e434]:
+              - img [ref=e435]
+              - text: Hard Breaches
+            - generic [ref=e437]: "0"
+            - generic [ref=e438]: Failing rules
+          - generic [ref=e439]:
+            - generic [ref=e440]:
+              - img [ref=e441]
+              - text: Soft Breaches
+            - generic [ref=e443]: —
+            - generic [ref=e444]: Not applicable in Phase 3
+          - generic [ref=e445]:
+            - generic [ref=e446]:
+              - img [ref=e447]
+              - text: Verdict
+            - generic [ref=e449]: PASS
+            - generic [ref=e450]: Current run
+        - generic [ref=e451]:
+          - generic [ref=e452]:
+            - generic [ref=e453]: Guardrail Rulebook
+            - generic [ref=e454]: Current run
+          - generic [ref=e456]:
+            - generic [ref=e458]:
+              - generic [ref=e459]: circuit breaker not halted
+              - generic [ref=e460]: PASS
+            - generic [ref=e462]:
+              - generic [ref=e463]: required quorum
+              - generic [ref=e464]: PASS
+            - generic [ref=e466]:
+              - generic [ref=e467]: data freshness
+              - generic [ref=e468]: PASS
+            - generic [ref=e470]:
+              - generic [ref=e471]: paper trading only
+              - generic [ref=e472]: PASS

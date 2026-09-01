@@ -1,0 +1,189 @@
+- generic [ref=e46]:
+  - complementary [ref=e47]:
+    - generic [ref=e48]:
+      - img [ref=e50]
+      - generic [ref=e54]:
+        - generic [ref=e55]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e56]
+    - navigation [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]: Operations
+        - generic [ref=e60] [cursor=pointer]:
+          - img [ref=e61]
+          - generic [ref=e64]: Command Center
+        - generic [ref=e65] [cursor=pointer]:
+          - img [ref=e66]
+          - generic [ref=e68]: Fund Dashboard
+        - generic [ref=e69] [cursor=pointer]:
+          - img [ref=e70]
+          - generic [ref=e72]: AI Copilot
+      - generic [ref=e73]:
+        - generic [ref=e74]: Analyst Division
+        - generic [ref=e75] [cursor=pointer]:
+          - img [ref=e76]
+          - generic [ref=e78]: Analyst Division
+      - generic [ref=e79]:
+        - generic [ref=e80]: Research Division
+        - generic [ref=e81] [cursor=pointer]:
+          - img [ref=e82]
+          - generic [ref=e86]: Research Division
+      - generic [ref=e87]:
+        - generic [ref=e88]: Risk Division
+        - generic [ref=e89] [cursor=pointer]:
+          - img [ref=e90]
+          - generic [ref=e92]: Risk Division
+      - generic [ref=e93]:
+        - generic [ref=e94]: Trading Division
+        - generic [ref=e95] [cursor=pointer]:
+          - img [ref=e96]
+          - generic [ref=e99]: Trading Workspace
+        - generic [ref=e100] [cursor=pointer]:
+          - img [ref=e101]
+          - generic [ref=e103]: Trading Division
+        - generic [ref=e104] [cursor=pointer]:
+          - img [ref=e105]
+          - generic [ref=e107]: Options Desk
+      - generic [ref=e108]:
+        - generic [ref=e109]: Intelligence
+        - generic [ref=e110] [cursor=pointer]:
+          - img [ref=e111]
+          - generic [ref=e113]: Neural Market Map
+        - generic [ref=e114] [cursor=pointer]:
+          - img [ref=e115]
+          - generic [ref=e119]: War Room
+      - generic [ref=e120]:
+        - generic [ref=e121]: System
+        - generic [ref=e122] [cursor=pointer]:
+          - img [ref=e123]
+          - generic [ref=e125]: Alert Center
+        - generic [ref=e126] [cursor=pointer]:
+          - img [ref=e127]
+          - generic [ref=e130]: Settings
+    - generic [ref=e132]:
+      - generic [ref=e133] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e135]: m8verify3
+      - button "Settings" [ref=e136] [cursor=pointer]:
+        - img [ref=e137]
+  - banner [ref=e140]:
+    - generic [ref=e142]: War Room
+    - generic [ref=e143] [cursor=pointer]:
+      - img [ref=e144]
+      - textbox "⌘K" [ref=e146]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e147]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e148]:
+      - generic [ref=e149]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e1192] [cursor=pointer]:
+        - generic [ref=e1193]: AAPL
+        - generic [ref=e1194]: Apple Inc.
+        - img [ref=e154]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e156]:
+      - generic [ref=e157]: Analyst Confidence
+      - generic [ref=e158]: —
+    - generic [ref=e159]:
+      - generic [ref=e160]: Regime
+      - generic [ref=e161]: Not detected
+    - generic [ref=e162]:
+      - generic [ref=e163]: NYSE
+      - generic [ref=e164]: 02:55:30 EST
+    - button "Alert Center" [ref=e166] [cursor=pointer]:
+      - img [ref=e167]
+  - generic [ref=e169]:
+    - generic [ref=e170]: NOT CONNECTED
+    - generic [ref=e172]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e1696]:
+    - generic [ref=e1697]:
+      - generic [ref=e1698]:
+        - generic [ref=e1699]:
+          - img [ref=e1701]
+          - generic [ref=e1705]:
+            - generic [ref=e1706]:
+              - generic [ref=e1707]: WAR ROOM
+              - generic [ref=e1708]: ● NO ACTIVE EVENT
+            - generic [ref=e1709]: No macro event feed connected · agents not wired up
+        - button "Stand down" [ref=e1711] [cursor=pointer]
+      - generic [ref=e1712]:
+        - generic [ref=e1713]:
+          - generic [ref=e1714]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e1716] [cursor=pointer]:
+            - generic [ref=e1718]: AAPL
+            - generic [ref=e1719]: Apple Inc.
+            - img [ref=e1720]
+          - generic [ref=e1722]: War Room
+        - button "Run Committee" [ref=e1724] [cursor=pointer]:
+          - img [ref=e1725]
+          - text: Run Committee
+      - generic [ref=e1727]:
+        - generic [ref=e1728]:
+          - generic [ref=e1729]:
+            - generic [ref=e1730]: Live Agent Debate
+            - generic [ref=e1731]: Intelligence Briefing
+            - generic [ref=e1733]: NOT CONNECTED
+          - generic [ref=e1736]:
+            - img [ref=e1737]
+            - generic [ref=e1741]: No agent debate available — the Analyst Division is not connected to a backend or model yet.
+        - generic [ref=e1742]:
+          - generic [ref=e1743]:
+            - generic [ref=e1744]:
+              - generic [ref=e1745]: Real-Time Confidence
+              - generic [ref=e1746]: By agent
+            - generic [ref=e1747]:
+              - generic [ref=e1749]:
+                - generic [ref=e1750]:
+                  - generic [ref=e1751]: ◢
+                  - text: News Analyst
+                - generic [ref=e1752]: —
+              - generic [ref=e1755]:
+                - generic [ref=e1756]:
+                  - generic [ref=e1757]: ◣
+                  - text: Tech Analyst
+                - generic [ref=e1758]: —
+              - generic [ref=e1761]:
+                - generic [ref=e1762]:
+                  - generic [ref=e1763]: ◤
+                  - text: Flow Analyst
+                - generic [ref=e1764]: —
+              - generic [ref=e1767]:
+                - generic [ref=e1768]:
+                  - generic [ref=e1769]: ◥
+                  - text: Macro Analyst
+                - generic [ref=e1770]: —
+              - generic [ref=e1773]:
+                - generic [ref=e1774]:
+                  - generic [ref=e1775]: ◑
+                  - text: Fundamental Analyst
+                - generic [ref=e1776]: —
+              - generic [ref=e1779]:
+                - generic [ref=e1780]:
+                  - generic [ref=e1781]: ◐
+                  - text: Sentiment Analyst
+                - generic [ref=e1782]: —
+              - generic [ref=e1785]:
+                - generic [ref=e1786]:
+                  - generic [ref=e1787]: ◓
+                  - text: Technical Scanner
+                - generic [ref=e1788]: —
+          - generic [ref=e1790]:
+            - generic [ref=e1791]:
+              - generic [ref=e1792]: Market Reactions
+              - generic [ref=e1793]: Pre-decision
+              - generic [ref=e1795]: NOT CONNECTED
+            - generic [ref=e1798]:
+              - img [ref=e1799]
+              - generic [ref=e1802]: No market data feed connected.
+        - generic [ref=e1803]:
+          - generic [ref=e1804]:
+            - generic [ref=e1805]:
+              - generic [ref=e1806]: Scenario Projections
+              - generic [ref=e1807]: Branching outcomes
+            - generic [ref=e1809]:
+              - img [ref=e1810]
+              - generic [ref=e1813]: No scenario projections — Digital Twin engine is not connected.
+          - generic [ref=e1814]:
+            - generic [ref=e1815]:
+              - generic [ref=e1816]: Apex CIO Directive
+              - generic [ref=e1817]: Active
+              - generic [ref=e1819]: NOT CONNECTED
+            - generic [ref=e1822]:
+              - img [ref=e1823]
+              - generic [ref=e1826]: No directive — the Apex CIO is not connected to a backend or model yet.

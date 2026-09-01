@@ -14,6 +14,10 @@ from app.db.base import Base
 # create_all runs below.
 from app.auth import models as auth_models  # noqa: F401
 from app.config_ import models as config_models  # noqa: F401
+from app.ledger import models as ledger_models  # noqa: F401
+from app.pipeline import models as pipeline_models  # noqa: F401
+from app.risk import models as risk_models  # noqa: F401
+from app.watchlist import models as watchlist_models  # noqa: F401
 
 
 def _test_database_url() -> str:
@@ -51,10 +55,23 @@ async def _schema():
 async def db_session(_schema) -> AsyncIterator[AsyncSession]:
     """One real Postgres connection per test, wrapped in a transaction that is
     always rolled back — real DB behavior, no cross-test leakage."""
+    # join_transaction_mode="create_savepoint": without this, a Session bound
+    # directly to an already-begun Connection can't give service-layer
+    # session.commit() calls real per-commit semantics — SQLAlchemy has
+    # nothing to commit *to* but the fixture's own outer transaction, so nested
+    # commits are inert and a later session.rollback() unwinds the entire test,
+    # not just the failing operation (confirmed empirically: an independent
+    # connection never saw a "committed" row mid-test, and a mid-test rollback
+    # wiped work from an earlier, already-"committed" step). This mode wraps
+    # each logical transaction in a real SAVEPOINT instead, so commit/rollback
+    # behave the same way they do against production's plain engine-bound
+    # session in app.db.base.get_session.
     engine = create_async_engine(_test_database_url())
     connection = await engine.connect()
     transaction = await connection.begin()
-    sessionmaker = async_sessionmaker(bind=connection, expire_on_commit=False)
+    sessionmaker = async_sessionmaker(
+        bind=connection, expire_on_commit=False, join_transaction_mode="create_savepoint"
+    )
     session = sessionmaker()
     try:
         yield session

@@ -14,11 +14,21 @@ function KPI({ label, value, delta, dir, sub }) {
 }
 
 function Dashboard({ agents, consensus, setRoute, goSymbol, toast, focusSymbol, setFocusSymbol, pipeline, runPipeline }) {
+  const { breaker: cbStatus, error: cbError } = useCircuitBreakerStatus();
   const pf = usePortfolio();
   const st = pf.get();
   const positions = st.positions;
   const netLiq = pf.netLiq();
   const openPnL = pf.openPnL();
+
+  // Research Confidence (Phase 2 M5, mirrors Analyst Confidence's shape) —
+  // equal-weight average across Bull/Bear's own real AgentRun.output.confidence
+  // for the currently focused run. Null (never fabricated) until one completes.
+  const researchRuns = (pipeline.agentRuns || []).filter(a =>
+    (a.agent_id === "bull_researcher" || a.agent_id === "bear_researcher") && typeof a.output?.confidence === "number");
+  const researchConf = researchRuns.length
+    ? Math.round(researchRuns.reduce((s, a) => s + a.output.confidence, 0) / researchRuns.length)
+    : null;
 
   // Real Anthropic spend/hard-cap state (M5 cost ledger) — GET /api/budget/status.
   // Decimal fields come back as JSON strings, so they're Number()-coerced here.
@@ -128,8 +138,12 @@ function Dashboard({ agents, consensus, setRoute, goSymbol, toast, focusSymbol, 
             ))}
           </div>
           <div className="row between" style={{ padding: "11px 14px", borderTop: "1px solid var(--line)" }}>
-            <span className="lbl mono" style={{ fontSize: 9.5 }}>SYSTEM CONFIDENCE</span>
+            <span className="lbl mono" style={{ fontSize: 9.5 }}>ANALYST CONFIDENCE</span>
             <span className="mono faint" style={{ fontSize: 16 }}>{consensus == null ? "—" : consensus + "%"}</span>
+          </div>
+          <div className="row between" style={{ padding: "11px 14px", borderTop: "1px solid var(--line)" }}>
+            <span className="lbl mono" style={{ fontSize: 9.5 }}>RESEARCH CONFIDENCE</span>
+            <span className="mono faint" style={{ fontSize: 16 }}>{researchConf == null ? "—" : researchConf + "%"}</span>
           </div>
         </Panel>
       </div>
@@ -142,8 +156,17 @@ function Dashboard({ agents, consensus, setRoute, goSymbol, toast, focusSymbol, 
         <Panel className="solid" title="Earnings Calendar" sub="Upcoming">
           <EmptyState sm icon="alert" text="Not connected \u2014 no market data feed." />
         </Panel>
-        <Panel className="solid" title="Risk Snapshot" sub="Portfolio" right={<Pill>NOT CONNECTED</Pill>}>
-          <EmptyState sm icon="risk" text="Risk Division is not connected to a backend or model yet." />
+        <Panel className="solid" title="Risk Snapshot" sub="Circuit Breaker" right={
+          cbStatus ? <Pill tone={cbStatus.status === "HALTED" ? "down" : "up"} live={cbStatus.status === "ACTIVE"}>{cbStatus.status}</Pill> : <Pill>NOT CONNECTED</Pill>
+        }>
+          {cbStatus ? (
+            <div className="col" style={{ gap: 8 }}>
+              <span style={{ fontSize: 11, color: "var(--tx-1)", lineHeight: 1.5 }}>
+                {cbStatus.status === "HALTED" ? (cbStatus.reason || "Halted — no reason recorded.") : "No active halt. New exposure is permitted."}
+              </span>
+              <Stat label="Since" value={cbStatus.since ? new Date(cbStatus.since).toLocaleString() : "Never tripped"} sm />
+            </div>
+          ) : <EmptyState sm icon="risk" text={cbError || "Loading circuit breaker status…"} />}
         </Panel>
       </div>
     </div>

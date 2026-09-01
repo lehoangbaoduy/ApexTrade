@@ -1,0 +1,361 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e11]:
+        - generic [ref=e12]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e13]
+    - navigation [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Operations
+        - generic [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e21]: Command Center
+        - generic [ref=e22] [cursor=pointer]:
+          - img [ref=e23]
+          - generic [ref=e25]: Fund Dashboard
+        - generic [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+          - generic [ref=e29]: AI Copilot
+      - generic [ref=e30]:
+        - generic [ref=e31]: Analyst Division
+        - generic [ref=e32] [cursor=pointer]:
+          - img [ref=e33]
+          - generic [ref=e35]: Analyst Division
+      - generic [ref=e36]:
+        - generic [ref=e37]: Research Division
+        - generic [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+          - generic [ref=e43]: Research Division
+      - generic [ref=e44]:
+        - generic [ref=e45]: Risk Division
+        - generic [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: Risk Division
+      - generic [ref=e50]:
+        - generic [ref=e51]: Trading Division
+        - generic [ref=e52] [cursor=pointer]:
+          - img [ref=e53]
+          - generic [ref=e56]: Trading Workspace
+        - generic [ref=e57] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e60]: Trading Division
+        - generic [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: Options Desk
+      - generic [ref=e65]:
+        - generic [ref=e66]: Intelligence
+        - generic [ref=e67] [cursor=pointer]:
+          - img [ref=e68]
+          - generic [ref=e70]: Neural Market Map
+        - generic [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+          - generic [ref=e76]: War Room
+      - generic [ref=e77]:
+        - generic [ref=e78]: System
+        - generic [ref=e79] [cursor=pointer]:
+          - img [ref=e80]
+          - generic [ref=e82]: Alert Center
+        - generic [ref=e83] [cursor=pointer]:
+          - img [ref=e84]
+          - generic [ref=e87]: Settings
+    - generic [ref=e89]:
+      - generic [ref=e90] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e92]: m8verify3
+      - button "Settings" [ref=e93] [cursor=pointer]:
+        - img [ref=e94]
+  - banner [ref=e97]:
+    - generic [ref=e99]: Risk Division
+    - generic [ref=e100] [cursor=pointer]:
+      - img [ref=e101]
+      - textbox "⌘K" [ref=e103]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e104]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e105]:
+      - generic [ref=e106]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e108] [cursor=pointer]:
+        - generic [ref=e110]: AAPL
+        - generic [ref=e111]: Apple Inc.
+        - img [ref=e112]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e114]:
+      - generic [ref=e115]: Analyst Confidence
+      - generic [ref=e116]: —
+    - generic [ref=e117]:
+      - generic [ref=e118]: Regime
+      - generic [ref=e119]: Not detected
+    - generic [ref=e120]:
+      - generic [ref=e121]: NYSE
+      - generic [ref=e122]: 22:42:13 EST
+    - button "Alert Center" [ref=e124] [cursor=pointer]:
+      - img [ref=e125]
+  - generic [ref=e127]:
+    - generic [ref=e128]: NOT CONNECTED
+    - generic [ref=e130]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e131]:
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - generic [ref=e135]: Risk Division / Institutional Risk Management
+          - heading "Risk Division" [level=1] [ref=e136]
+        - generic [ref=e137]:
+          - generic [ref=e138]: ACTIVE
+          - button "Risk Report" [ref=e140] [cursor=pointer]:
+            - img [ref=e141]
+            - text: Risk Report
+      - generic [ref=e143]:
+        - generic [ref=e144]:
+          - generic [ref=e145]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e147] [cursor=pointer]:
+            - generic [ref=e149]: AAPL
+            - generic [ref=e150]: Apple Inc.
+            - img [ref=e151]
+          - generic [ref=e153]: Risk Division
+        - generic [ref=e154]:
+          - generic [ref=e155]: Risk holds veto authority in the pipeline
+          - button "Run Committee" [ref=e424] [cursor=pointer]:
+            - img [ref=e157]
+            - text: Run Committee
+      - generic [ref=e159]:
+        - button "⬢ Division Central" [ref=e160] [cursor=pointer]:
+          - generic [ref=e161]: ⬢
+          - text: Division Central
+        - button "▸ Position Risk" [ref=e162] [cursor=pointer]:
+          - generic [ref=e163]: ▸
+          - text: Position Risk
+        - button "▹ Portfolio Risk" [ref=e164] [cursor=pointer]:
+          - generic [ref=e165]: ▹
+          - text: Portfolio Risk
+        - button "◇ Event Risk" [ref=e166] [cursor=pointer]:
+          - generic [ref=e167]: ◇
+          - text: Event Risk
+        - button "⬦ Options Risk" [ref=e168] [cursor=pointer]:
+          - generic [ref=e169]: ⬦
+          - text: Options Risk
+        - button "▪ Compliance" [ref=e170] [cursor=pointer]:
+          - generic [ref=e171]: ▪
+          - text: Compliance
+        - button "◫ Correlation Shield" [ref=e172] [cursor=pointer]:
+          - generic [ref=e173]: ◫
+          - text: Correlation Shield
+      - generic [ref=e473]:
+        - generic [ref=e474]:
+          - generic [ref=e475]:
+            - generic [ref=e476]:
+              - img [ref=e477]
+              - text: Value at Risk
+            - generic [ref=e479]: —
+            - generic [ref=e480]: No portfolio ledger (Phase 4)
+          - generic [ref=e481]:
+            - generic [ref=e482]:
+              - img [ref=e483]
+              - text: Active Breaches
+            - generic [ref=e485]: "0"
+            - generic [ref=e486]: None
+          - generic [ref=e487]:
+            - generic [ref=e488]:
+              - img [ref=e489]
+              - text: DIS Score
+            - generic [ref=e491]: —
+            - generic [ref=e492]: No portfolio ledger (Phase 4)
+          - generic [ref=e493]:
+            - generic [ref=e494]:
+              - img [ref=e495]
+              - text: Portfolio Beta
+            - generic [ref=e497]: —
+            - generic [ref=e498]: Not connected
+          - generic [ref=e499]:
+            - generic [ref=e500]:
+              - img [ref=e501]
+              - text: Rules Passing
+            - generic [ref=e503]: 4/4
+            - generic [ref=e504]: Compliance, current run
+          - generic [ref=e505]:
+            - generic [ref=e506]:
+              - img [ref=e507]
+              - text: Risk Decision
+            - generic [ref=e510]: APPROVE_WITH_CONDITIONS
+            - generic [ref=e511]: Risk Director, current run
+        - generic [ref=e512]:
+          - generic [ref=e513]:
+            - generic [ref=e514]: Circuit Breaker
+            - generic [ref=e515]: Risk Division
+            - generic [ref=e517]: ACTIVE
+          - generic [ref=e521]: No active halt. New exposure is permitted.
+        - generic [ref=e522]:
+          - generic [ref=e523]:
+            - generic [ref=e524]: Configured Risk Policy
+            - generic [ref=e525]: Set in Settings → Risk Policy — real limits, applied once positions are measured
+          - generic [ref=e526]:
+            - generic [ref=e527]:
+              - generic [ref=e528]:
+                - generic [ref=e529]: Max position size
+                - generic [ref=e530]: 2.5% NAV
+              - generic [ref=e531]:
+                - generic [ref=e532]: Net gamma band
+                - generic [ref=e533]: ±0.15
+              - generic [ref=e534]:
+                - generic [ref=e535]: Daily loss stop
+                - generic [ref=e536]: 3%
+              - generic [ref=e537]:
+                - generic [ref=e538]: Max concurrent names
+                - generic [ref=e539]: "8"
+            - generic [ref=e540]:
+              - generic [ref=e541]: "Auto-hedge on breach: On"
+              - generic [ref=e542]: "Flatten before CPI/FOMC: On"
+        - generic [ref=e543]:
+          - generic [ref=e544]:
+            - generic [ref=e545]:
+              - generic [ref=e546]: ⬢
+              - generic [ref=e547]:
+                - generic [ref=e548]:
+                  - generic [ref=e549]: Risk Director
+                  - generic [ref=e550]: TEAM-03
+                  - generic [ref=e551]: APPROVE_WITH_CONDITIONS
+                - generic [ref=e553]: Risk Division Lead · 6 risk agents · veto authority
+            - generic [ref=e554]:
+              - img [ref=e555]
+              - generic [ref=e559]:
+                - generic [ref=e560]: 62%
+                - generic [ref=e561]: Confidence
+          - generic [ref=e562]:
+            - generic [ref=e563]: intraday range (2.355%) marginally exceeds 20-day realized volatility (2.325%), indicating slightly elevated short-term volatility
+            - generic [ref=e564]: relative volume (0.665x) below average, indicating thinner-than-normal liquidity
+            - generic [ref=e565]: research thesis confidence is only moderate (35%), reflecting a low-conviction bull case built mainly on fundamentals with no near-term technical or macro confirmation
+            - generic [ref=e566]: no major event risk currently (63 days to earnings), but this window will close as the trade ages
+            - generic [ref=e567]: DIS/VaR unavailable — no portfolio ledger connected (Phase 4)
+        - generic [ref=e568]:
+          - generic [ref=e569] [cursor=pointer]:
+            - generic [ref=e570]:
+              - generic [ref=e571]:
+                - generic [ref=e572]:
+                  - generic [ref=e573]: ▸
+                  - generic [ref=e574]:
+                    - generic [ref=e575]:
+                      - generic [ref=e576]: Position Risk Agent
+                      - generic [ref=e577]: RISK-01
+                    - generic [ref=e579]: Individual position exposure monitoring
+                - generic [ref=e580]: 70%
+              - generic [ref=e581]: "Taking a position in AAPL shows risk-elevated characteristics: today's intraday range (2.355%) slightly exceeds 20-day realized volatility (2.325%), and relative volume (0.665x) indicates thinner liquidity than average."
+            - generic [ref=e582]:
+              - generic [ref=e583]: Online
+              - generic [ref=e584]: view →
+          - generic [ref=e585] [cursor=pointer]:
+            - generic [ref=e586]:
+              - generic [ref=e587]:
+                - generic [ref=e588]:
+                  - generic [ref=e589]: ▹
+                  - generic [ref=e590]:
+                    - generic [ref=e591]:
+                      - generic [ref=e592]: Portfolio Risk Agent
+                      - generic [ref=e593]: RISK-02
+                    - generic [ref=e595]: Portfolio-level risk metrics & VaR
+                - generic [ref=e596]: —
+              - generic [ref=e597]: Not connected to a backend or model yet.
+            - generic [ref=e598]:
+              - generic [ref=e599]: Not Connected
+              - generic [ref=e600]: view →
+          - generic [ref=e601] [cursor=pointer]:
+            - generic [ref=e602]:
+              - generic [ref=e603]:
+                - generic [ref=e604]:
+                  - generic [ref=e605]: ◇
+                  - generic [ref=e606]:
+                    - generic [ref=e607]:
+                      - generic [ref=e608]: Event Risk Agent
+                      - generic [ref=e609]: RISK-03
+                    - generic [ref=e611]: Upcoming event detection & risk flagging
+                - generic [ref=e612]: 85%
+              - generic [ref=e613]: Earnings report not imminent; 63 days until October 29, 2026, reduces event risk exposure.
+            - generic [ref=e614]:
+              - generic [ref=e615]: Online
+              - generic [ref=e616]: view →
+          - generic [ref=e617] [cursor=pointer]:
+            - generic [ref=e618]:
+              - generic [ref=e619]:
+                - generic [ref=e620]:
+                  - generic [ref=e621]: ⬦
+                  - generic [ref=e622]:
+                    - generic [ref=e623]:
+                      - generic [ref=e624]: Options Risk Agent
+                      - generic [ref=e625]: RISK-04
+                    - generic [ref=e627]: Options Greeks & volatility risk monitoring
+                - generic [ref=e628]: —
+              - generic [ref=e629]: Not connected to a backend or model yet.
+            - generic [ref=e630]:
+              - generic [ref=e631]: Not Connected
+              - generic [ref=e632]: view →
+          - generic [ref=e633] [cursor=pointer]:
+            - generic [ref=e634]:
+              - generic [ref=e635]:
+                - generic [ref=e636]:
+                  - generic [ref=e637]: ▪
+                  - generic [ref=e638]:
+                    - generic [ref=e639]:
+                      - generic [ref=e640]: Compliance & Guardrail
+                      - generic [ref=e641]: RISK-05
+                    - generic [ref=e643]: Rule enforcement · concentration limits · guardrails
+                - generic [ref=e644]: —
+              - generic [ref=e645]: All compliance rules passing.
+            - generic [ref=e646]:
+              - generic [ref=e647]: Online
+              - generic [ref=e648]: view →
+          - generic [ref=e649] [cursor=pointer]:
+            - generic [ref=e650]:
+              - generic [ref=e651]:
+                - generic [ref=e652]:
+                  - generic [ref=e653]: ◫
+                  - generic [ref=e654]:
+                    - generic [ref=e655]:
+                      - generic [ref=e656]: Correlation Shield
+                      - generic [ref=e657]: RISK-06
+                    - generic [ref=e659]: Correlation matrix · cluster analysis · DIS scoring
+                - generic [ref=e660]: —
+              - generic [ref=e661]: Not connected to a backend or model yet.
+            - generic [ref=e662]:
+              - generic [ref=e663]: Not Connected
+              - generic [ref=e664]: view →
+        - generic [ref=e665]:
+          - generic [ref=e666]:
+            - generic [ref=e667]: Approval Conditions
+            - generic [ref=e668]: Risk Director
+          - generic [ref=e670]:
+            - generic [ref=e671]:
+              - generic [ref=e672]:
+                - generic [ref=e673]: Max position
+                - generic [ref=e674]: 0.025% NAV
+              - generic [ref=e675]:
+                - generic [ref=e676]: Max loss
+                - generic [ref=e677]: 0.01% NAV
+              - generic [ref=e678]:
+                - generic [ref=e679]: Max contracts
+                - generic [ref=e680]: —
+            - generic [ref=e681]:
+              - text: ALLOWED STRATEGY CLASSES
+              - generic [ref=e682]:
+                - generic [ref=e683]: defined_risk_long_premium
+                - generic [ref=e684]: vertical_spread
+            - generic [ref=e685]:
+              - text: PROHIBITED ACTIONS
+              - generic [ref=e686]:
+                - generic [ref=e687]: • naked_short_options
+                - generic [ref=e688]: • leveraged_directional_add_on_low_volume
+            - generic [ref=e689]:
+              - text: REQUIRED EXIT CONDITIONS
+              - generic [ref=e690]:
+                - generic [ref=e691]: • exit or reduce if realized volatility rises materially above current 2.325% 20-day baseline
+                - generic [ref=e692]: • reassess position ahead of October 29, 2026 earnings if still held
+                - generic [ref=e693]: • tighten stop if relative volume remains persistently below 0.7x, signaling thin liquidity for exit
+        - generic [ref=e694]:
+          - generic [ref=e695]:
+            - generic [ref=e696]: Latest Risk Report
+            - generic [ref=e697]: AAPL · 8/26/2026, 10:42:06 PM
+          - generic [ref=e699]:
+            - generic [ref=e700]:
+              - generic [ref=e701]: Circuit Breaker
+              - generic [ref=e702]: ACTIVE
+            - generic [ref=e703]:
+              - generic [ref=e704]: Risk Decision
+              - generic [ref=e705]: APPROVE_WITH_CONDITIONS
+            - generic [ref=e706]:
+              - generic [ref=e707]: Compliance
+              - generic [ref=e708]: PASS

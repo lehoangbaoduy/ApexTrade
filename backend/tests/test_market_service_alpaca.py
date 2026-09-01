@@ -129,6 +129,32 @@ async def test_get_asset_degraded_when_body_is_json_but_not_an_object(monkeypatc
 
 
 @pytest.mark.asyncio
+async def test_get_bars_requests_a_historical_start_date(monkeypatch):
+    """Regression for APEXTR-INFRA-028: without a `start` param, Alpaca's real
+    bars endpoint returns only the current day's single bar regardless of
+    `limit`, confirmed live. get_bars() must send a `start` date far enough
+    back to actually cover the requested `limit` of trading days."""
+    monkeypatch.setattr("app.market.providers.alpaca.get_settings", lambda: _fake_settings())
+
+    captured_params = {}
+
+    async def fake_get(self, url, **kwargs):
+        captured_params.update(kwargs["params"])
+        return httpx.Response(
+            200,
+            request=httpx.Request("GET", url),
+            json={"bars": [{"t": "2026-08-21T00:00:00Z", "o": 1, "h": 2, "l": 0.5, "c": 1.5, "v": 100}]},
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "get", fake_get)
+
+    await get_bars("AAPL", limit=25)
+
+    assert "start" in captured_params
+    assert captured_params["start"]
+
+
+@pytest.mark.asyncio
 async def test_get_bars_returns_bar_list_on_success(monkeypatch):
     monkeypatch.setattr("app.market.providers.alpaca.get_settings", lambda: _fake_settings())
 

@@ -22,6 +22,46 @@ function renderRich(text) {
   });
 }
 
+// Engineering Handoff §8.24: a compact Committee progress card, real per-
+// stage status only — never fabricated timing. Full recommendation detail
+// lives on the Trading Workspace's Apex CIO Recommendation panel; this is
+// the at-a-glance version for the conversational desk.
+function CommitteeProgressCard({ pipeline, focusSymbol }) {
+  const p = pipeline || { running: false, symbol: null, stages: [], recommendation: null, halted: null };
+  const forThisSymbol = focusSymbol && p.symbol === focusSymbol;
+  const rec = forThisSymbol ? p.recommendation : null;
+  return (
+    <Panel className="solid" title="Committee Progress" sub={focusSymbol ? "Focused on " + focusSymbol : "No system focus set"}>
+      {!focusSymbol ? (
+        <EmptyState sm icon="scope" text="Set a System Focus symbol to run the Committee." />
+      ) : !forThisSymbol && !rec ? (
+        <EmptyState sm icon="bolt" text={`No run for ${focusSymbol} yet — use "Run Committee" above.`} />
+      ) : (
+        <div className="col" style={{ gap: 6 }}>
+          {FLOW_STAGES.map(s => {
+            const real = (p.stages || []).find(x => x.stage === s.backendKey);
+            const st = real ? real.status : "QUEUED";
+            const col = st === "FAILED" ? "var(--down)" : st === "COMPLETED" ? "var(--up)"
+              : st === "RUNNING" ? "var(--cyan-2)" : "var(--tx-3)";
+            return (
+              <div key={s.k} className="row between" style={{ opacity: st === "NOT_IMPLEMENTED" ? 0.5 : 1 }}>
+                <span className="row gap6"><i style={{ width: 6, height: 6, borderRadius: 6, background: col }} /><span style={{ fontSize: 11 }}>{s.k}</span></span>
+                <span className="mono faint" style={{ fontSize: 9.5, color: col }}>{st === "NOT_IMPLEMENTED" ? "not built" : st.toLowerCase()}</span>
+              </div>
+            );
+          })}
+          {forThisSymbol && p.halted && (
+            <div className="down-c" style={{ fontSize: 10.5, marginTop: 4 }}>Halted: {p.halted.reason}</div>
+          )}
+          {rec && (
+            <div style={{ fontSize: 10.5, color: "var(--warn)", marginTop: 4 }}>{rec.decision} — analysis-only preview, not actionable.</div>
+          )}
+        </div>
+      )}
+    </Panel>
+  );
+}
+
 function AICopilot({ agents, toast, setRoute, focusSymbol, setFocusSymbol, pipeline, runPipeline }) {
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState("");
@@ -131,6 +171,8 @@ function AICopilot({ agents, toast, setRoute, focusSymbol, setFocusSymbol, pipel
           <Panel className="solid" title="Live Context" sub="What the CIO sees">
             <EmptyState sm icon="command" text="Not available — CIO is not connected to a backend or model yet." />
           </Panel>
+
+          <CommitteeProgressCard pipeline={pipeline} focusSymbol={focusSymbol} />
           <Panel className="solid" title="All Agents" sub="By division" bodyStyle={{ padding: "10px 14px", overflowY: "auto", maxHeight: 340 }}>
             {TEAMS.map((team, ti) => (
               <div key={team.id} style={{ marginBottom: ti < TEAMS.length - 1 ? 12 : 0, paddingBottom: ti < TEAMS.length - 1 ? 12 : 0, borderBottom: ti < TEAMS.length - 1 ? "1px solid var(--line)" : "none" }}>

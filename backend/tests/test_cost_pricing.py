@@ -7,14 +7,21 @@ from app.cost.pricing import ModelPrice, PRICE_TABLE, StalePricingError, Unknown
 
 
 def test_estimate_cost_usd_known_model():
-    # claude-sonnet-5 introductory: $2.00/MTok in, $10.00/MTok out
+    # claude-sonnet-5 sticker rate: $3.00/MTok in, $15.00/MTok out
     cost = estimate_cost_usd("claude-sonnet-5", tokens_in=1_000_000, tokens_out=1_000_000)
-    assert cost == Decimal("12.00")
+    assert cost == Decimal("18.00")
 
 
 def test_estimate_cost_usd_scales_with_tokens():
     cost = estimate_cost_usd("claude-sonnet-5", tokens_in=500_000, tokens_out=0)
-    assert cost == Decimal("1.00")
+    assert cost == Decimal("1.50")
+
+
+def test_estimate_cost_usd_does_not_expire_once_intro_pricing_is_retired():
+    # Regression for this spec: claude-sonnet-5 no longer carries an
+    # effective_until date now that intro pricing has been replaced by the
+    # sticker rate, so it must price correctly on any future date.
+    assert PRICE_TABLE["claude-sonnet-5"].effective_until is None
 
 
 def test_estimate_cost_usd_zero_tokens_is_zero():

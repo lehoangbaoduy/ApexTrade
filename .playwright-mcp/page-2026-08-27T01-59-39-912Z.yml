@@ -1,0 +1,338 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e11]:
+        - generic [ref=e12]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e13]
+    - navigation [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Operations
+        - generic [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e21]: Command Center
+        - generic [ref=e22] [cursor=pointer]:
+          - img [ref=e23]
+          - generic [ref=e25]: Fund Dashboard
+        - generic [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+          - generic [ref=e29]: AI Copilot
+      - generic [ref=e30]:
+        - generic [ref=e31]: Analyst Division
+        - generic [ref=e32] [cursor=pointer]:
+          - img [ref=e33]
+          - generic [ref=e35]: Analyst Division
+      - generic [ref=e36]:
+        - generic [ref=e37]: Research Division
+        - generic [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+          - generic [ref=e43]: Research Division
+      - generic [ref=e44]:
+        - generic [ref=e45]: Risk Division
+        - generic [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: Risk Division
+      - generic [ref=e50]:
+        - generic [ref=e51]: Trading Division
+        - generic [ref=e52] [cursor=pointer]:
+          - img [ref=e53]
+          - generic [ref=e56]: Trading Workspace
+        - generic [ref=e57] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e60]: Trading Division
+        - generic [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: Options Desk
+      - generic [ref=e65]:
+        - generic [ref=e66]: Intelligence
+        - generic [ref=e67] [cursor=pointer]:
+          - img [ref=e68]
+          - generic [ref=e70]: Neural Market Map
+        - generic [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+          - generic [ref=e76]: War Room
+      - generic [ref=e77]:
+        - generic [ref=e78]: System
+        - generic [ref=e79] [cursor=pointer]:
+          - img [ref=e80]
+          - generic [ref=e82]: Alert Center
+        - generic [ref=e83] [cursor=pointer]:
+          - img [ref=e84]
+          - generic [ref=e87]: Settings
+    - generic [ref=e89]:
+      - generic [ref=e90] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e92]: m8verify3
+      - button "Settings" [ref=e93] [cursor=pointer]:
+        - img [ref=e94]
+  - banner [ref=e97]:
+    - generic [ref=e99]: Risk Division
+    - generic [ref=e100] [cursor=pointer]:
+      - img [ref=e101]
+      - textbox "⌘K" [ref=e103]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e104]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e105]:
+      - generic [ref=e106]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e108] [cursor=pointer]:
+        - generic [ref=e110]: AAPL
+        - generic [ref=e111]: Apple Inc.
+        - img [ref=e112]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e114]:
+      - generic [ref=e115]: Analyst Confidence
+      - generic [ref=e116]: —
+    - generic [ref=e117]:
+      - generic [ref=e118]: Regime
+      - generic [ref=e119]: Not detected
+    - generic [ref=e120]:
+      - generic [ref=e121]: NYSE
+      - generic [ref=e122]: 22:59:39 EST
+    - button "Alert Center" [ref=e124] [cursor=pointer]:
+      - img [ref=e125]
+  - generic [ref=e127]:
+    - generic [ref=e128]: NOT CONNECTED
+    - generic [ref=e130]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e1099]:
+    - generic [ref=e1100]:
+      - generic [ref=e1101]:
+        - generic [ref=e1102]:
+          - generic [ref=e1103]: Risk Division / Institutional Risk Management
+          - heading "Risk Division" [level=1] [ref=e1104]
+        - generic [ref=e1105]:
+          - generic [ref=e1106]: HALTED
+          - button "Risk Report" [ref=e1108] [cursor=pointer]:
+            - img [ref=e1109]
+            - text: Risk Report
+      - generic [ref=e1111]:
+        - generic [ref=e1112]:
+          - generic [ref=e1113]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e1115] [cursor=pointer]:
+            - generic [ref=e1117]: AAPL
+            - generic [ref=e1118]: Apple Inc.
+            - img [ref=e1119]
+          - generic [ref=e1121]: Risk Division
+        - generic [ref=e1122]:
+          - generic [ref=e1123]: Risk holds veto authority in the pipeline
+          - button "Run Committee" [ref=e1124] [cursor=pointer]:
+            - img [ref=e1125]
+            - text: Run Committee
+      - generic [ref=e1127]:
+        - button "⬢ Division Central" [ref=e1128] [cursor=pointer]:
+          - generic [ref=e1129]: ⬢
+          - text: Division Central
+        - button "▸ Position Risk" [ref=e1130] [cursor=pointer]:
+          - generic [ref=e1131]: ▸
+          - text: Position Risk
+        - button "▹ Portfolio Risk" [ref=e1132] [cursor=pointer]:
+          - generic [ref=e1133]: ▹
+          - text: Portfolio Risk
+        - button "◇ Event Risk" [ref=e1134] [cursor=pointer]:
+          - generic [ref=e1135]: ◇
+          - text: Event Risk
+        - button "⬦ Options Risk" [ref=e1136] [cursor=pointer]:
+          - generic [ref=e1137]: ⬦
+          - text: Options Risk
+        - button "▪ Compliance" [ref=e1138] [cursor=pointer]:
+          - generic [ref=e1139]: ▪
+          - text: Compliance
+        - button "◫ Correlation Shield" [ref=e1140] [cursor=pointer]:
+          - generic [ref=e1141]: ◫
+          - text: Correlation Shield
+      - generic [ref=e1142]:
+        - generic [ref=e1143]:
+          - generic [ref=e1144]:
+            - generic [ref=e1145]:
+              - img [ref=e1146]
+              - text: Value at Risk
+            - generic [ref=e1148]: —
+            - generic [ref=e1149]: No portfolio ledger (Phase 4)
+          - generic [ref=e1150]:
+            - generic [ref=e1151]:
+              - img [ref=e1152]
+              - text: Active Breaches
+            - generic [ref=e1154]: "1"
+            - generic [ref=e1155]: Circuit breaker HALTED
+          - generic [ref=e1156]:
+            - generic [ref=e1157]:
+              - img [ref=e1158]
+              - text: DIS Score
+            - generic [ref=e1160]: —
+            - generic [ref=e1161]: No portfolio ledger (Phase 4)
+          - generic [ref=e1162]:
+            - generic [ref=e1163]:
+              - img [ref=e1164]
+              - text: Portfolio Beta
+            - generic [ref=e1166]: —
+            - generic [ref=e1167]: Not connected
+          - generic [ref=e1168]:
+            - generic [ref=e1169]:
+              - img [ref=e1170]
+              - text: Rules Passing
+            - generic [ref=e1172]: 3/4
+            - generic [ref=e1173]: Compliance, current run
+          - generic [ref=e1174]:
+            - generic [ref=e1175]:
+              - img [ref=e1176]
+              - text: Risk Decision
+            - generic [ref=e1179]: VETO
+            - generic [ref=e1180]: Risk Director, current run
+        - generic [ref=e1181]:
+          - generic [ref=e1182]:
+            - generic [ref=e1183]: Circuit Breaker
+            - generic [ref=e1184]: Risk Division
+            - generic [ref=e1186]: HALTED
+          - generic [ref=e1189]:
+            - generic [ref=e1190]: "Compliance hard-rule failure: paper_trading_only"
+            - generic [ref=e1191]:
+              - textbox "Reason for clearing the halt (required)" [ref=e1192]: Verified genuine Compliance-triggered halt (paper_trading_only forced false for Phase 3 M7 exit-criterion testing). Restoring paper_trading_only=true and clearing per real-halt E2E verification.
+              - generic [ref=e1353]:
+                - generic [ref=e1354]: Confirm clearing the circuit breaker?
+                - button "Confirm" [ref=e1355] [cursor=pointer]
+                - button "Cancel" [ref=e1356] [cursor=pointer]
+        - generic [ref=e1194]:
+          - generic [ref=e1195]:
+            - generic [ref=e1196]: Configured Risk Policy
+            - generic [ref=e1197]: Set in Settings → Risk Policy — real limits, applied once positions are measured
+          - generic [ref=e1198]:
+            - generic [ref=e1199]:
+              - generic [ref=e1200]:
+                - generic [ref=e1201]: Max position size
+                - generic [ref=e1202]: 2.5% NAV
+              - generic [ref=e1203]:
+                - generic [ref=e1204]: Net gamma band
+                - generic [ref=e1205]: ±0.15
+              - generic [ref=e1206]:
+                - generic [ref=e1207]: Daily loss stop
+                - generic [ref=e1208]: 3%
+              - generic [ref=e1209]:
+                - generic [ref=e1210]: Max concurrent names
+                - generic [ref=e1211]: "8"
+            - generic [ref=e1212]:
+              - generic [ref=e1213]: "Auto-hedge on breach: On"
+              - generic [ref=e1214]: "Flatten before CPI/FOMC: On"
+        - generic [ref=e1215]:
+          - generic [ref=e1216]:
+            - generic [ref=e1217]:
+              - generic [ref=e1218]: ⬢
+              - generic [ref=e1219]:
+                - generic [ref=e1220]:
+                  - generic [ref=e1221]: Risk Director
+                  - generic [ref=e1222]: TEAM-03
+                  - generic [ref=e1223]: VETO
+                - generic [ref=e1225]: Risk Division Lead · 6 risk agents · veto authority
+            - generic [ref=e1226]:
+              - img [ref=e1227]
+              - generic [ref=e1231]:
+                - generic [ref=e1232]: —
+                - generic [ref=e1233]: Confidence
+          - generic [ref=e1234]:
+            - generic [ref=e1235]: compliance_failed:paper_trading_only
+            - generic [ref=e1236]: DIS/VaR unavailable — no portfolio ledger connected (Phase 4)
+        - generic [ref=e1237]:
+          - generic [ref=e1238] [cursor=pointer]:
+            - generic [ref=e1239]:
+              - generic [ref=e1240]:
+                - generic [ref=e1241]:
+                  - generic [ref=e1242]: ▸
+                  - generic [ref=e1243]:
+                    - generic [ref=e1244]:
+                      - generic [ref=e1245]: Position Risk Agent
+                      - generic [ref=e1246]: RISK-01
+                    - generic [ref=e1248]: Individual position exposure monitoring
+                - generic [ref=e1249]: —
+              - generic [ref=e1250]: Not connected to a backend or model yet.
+            - generic [ref=e1251]:
+              - generic [ref=e1252]: Online
+              - generic [ref=e1253]: view →
+          - generic [ref=e1254] [cursor=pointer]:
+            - generic [ref=e1255]:
+              - generic [ref=e1256]:
+                - generic [ref=e1257]:
+                  - generic [ref=e1258]: ▹
+                  - generic [ref=e1259]:
+                    - generic [ref=e1260]:
+                      - generic [ref=e1261]: Portfolio Risk Agent
+                      - generic [ref=e1262]: RISK-02
+                    - generic [ref=e1264]: Portfolio-level risk metrics & VaR
+                - generic [ref=e1265]: —
+              - generic [ref=e1266]: Not connected to a backend or model yet.
+            - generic [ref=e1267]:
+              - generic [ref=e1268]: Not Connected
+              - generic [ref=e1269]: view →
+          - generic [ref=e1270] [cursor=pointer]:
+            - generic [ref=e1271]:
+              - generic [ref=e1272]:
+                - generic [ref=e1273]:
+                  - generic [ref=e1274]: ◇
+                  - generic [ref=e1275]:
+                    - generic [ref=e1276]:
+                      - generic [ref=e1277]: Event Risk Agent
+                      - generic [ref=e1278]: RISK-03
+                    - generic [ref=e1280]: Upcoming event detection & risk flagging
+                - generic [ref=e1281]: —
+              - generic [ref=e1282]: Not connected to a backend or model yet.
+            - generic [ref=e1283]:
+              - generic [ref=e1284]: Online
+              - generic [ref=e1285]: view →
+          - generic [ref=e1286] [cursor=pointer]:
+            - generic [ref=e1287]:
+              - generic [ref=e1288]:
+                - generic [ref=e1289]:
+                  - generic [ref=e1290]: ⬦
+                  - generic [ref=e1291]:
+                    - generic [ref=e1292]:
+                      - generic [ref=e1293]: Options Risk Agent
+                      - generic [ref=e1294]: RISK-04
+                    - generic [ref=e1296]: Options Greeks & volatility risk monitoring
+                - generic [ref=e1297]: —
+              - generic [ref=e1298]: Not connected to a backend or model yet.
+            - generic [ref=e1299]:
+              - generic [ref=e1300]: Not Connected
+              - generic [ref=e1301]: view →
+          - generic [ref=e1302] [cursor=pointer]:
+            - generic [ref=e1303]:
+              - generic [ref=e1304]:
+                - generic [ref=e1305]:
+                  - generic [ref=e1306]: ▪
+                  - generic [ref=e1307]:
+                    - generic [ref=e1308]:
+                      - generic [ref=e1309]: Compliance & Guardrail
+                      - generic [ref=e1310]: RISK-05
+                    - generic [ref=e1312]: Rule enforcement · concentration limits · guardrails
+                - generic [ref=e1313]: —
+              - generic [ref=e1314]: Not connected to a backend or model yet.
+            - generic [ref=e1315]:
+              - generic [ref=e1316]: Online
+              - generic [ref=e1317]: view →
+          - generic [ref=e1318] [cursor=pointer]:
+            - generic [ref=e1319]:
+              - generic [ref=e1320]:
+                - generic [ref=e1321]:
+                  - generic [ref=e1322]: ◫
+                  - generic [ref=e1323]:
+                    - generic [ref=e1324]:
+                      - generic [ref=e1325]: Correlation Shield
+                      - generic [ref=e1326]: RISK-06
+                    - generic [ref=e1328]: Correlation matrix · cluster analysis · DIS scoring
+                - generic [ref=e1329]: —
+              - generic [ref=e1330]: Not connected to a backend or model yet.
+            - generic [ref=e1331]:
+              - generic [ref=e1332]: Not Connected
+              - generic [ref=e1333]: view →
+        - generic [ref=e1334]:
+          - generic [ref=e1335]:
+            - generic [ref=e1336]: Approval Conditions
+            - generic [ref=e1337]: Risk Director
+          - generic [ref=e1339]:
+            - generic [ref=e1340]:
+              - generic [ref=e1341]:
+                - generic [ref=e1342]: Max position
+                - generic [ref=e1343]: —
+              - generic [ref=e1344]:
+                - generic [ref=e1345]: Max loss
+                - generic [ref=e1346]: —
+              - generic [ref=e1347]:
+                - generic [ref=e1348]: Max contracts
+                - generic [ref=e1349]: —
+            - generic [ref=e1350]:
+              - text: PROHIBITED ACTIONS
+              - generic [ref=e1352]: • all exposure-increasing actions

@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config_.service import get_or_create_org_config
 from app.cost.models import LlmSpend
-from app.cost.pricing import estimate_cost_usd
+from app.cost.pricing import StalePricingError, UnknownModelError, estimate_cost_usd
 from app.cost.state_machine import LLM_SPEND_LIFECYCLE
 
 # Spend counts toward the monthly cap from the moment it's reserved, not only
@@ -172,7 +172,17 @@ async def record_actual(
     # SDK response. Estimating with an assumed split now would itself be a
     # fabricated number, not a fix.
     row.cache_tokens = cache_tokens
-    row.actual_cost_usd = estimate_cost_usd(row.model, tokens_in, tokens_out)
+    try:
+        row.actual_cost_usd = estimate_cost_usd(row.model, tokens_in, tokens_out)
+    except (StalePricingError, UnknownModelError):
+        # The real call already happened and was billed — actual_cost_usd is
+        # the ledger's authoritative, load-bearing value (get_monthly_spend_usd
+        # reads it directly for 'completed' rows), unlike
+        # LLMResult.estimated_cost_usd which is purely informational. Falling
+        # back to Decimal("0") would understate real spend, the wrong
+        # direction for a safety cap. The row's own already-computed,
+        # already-counted estimated_cost_usd is the honest fallback.
+        row.actual_cost_usd = row.estimated_cost_usd
     row.updated_at = datetime.now(UTC)
 
     await session.commit()

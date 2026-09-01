@@ -171,8 +171,11 @@ function EmptyState({ icon = "alert", text = "Not available — awaiting backend
 
 /* ---- System focus + pipeline control: shown on every division page ---- */
 function SystemFocusBar({ focusSymbol, setFocusSymbol, pipeline, runPipeline, scope, note }) {
-  const p = pipeline || { running: false, stage: -1, done: -1 };
-  const stageName = p.running && p.stage >= 0 && typeof FLOW_STAGES !== "undefined" ? FLOW_STAGES[p.stage]?.k : null;
+  const p = pipeline || { running: false, status: null, stages: [] };
+  // The currently-RUNNING real stage's label, when there is one — never a
+  // fabricated index, since three of the five stages never run this phase.
+  const activeStage = p.running ? (p.stages || []).find(s => s.status === "RUNNING") : null;
+  const stageName = activeStage ? pipelineStageLabel(activeStage.stage) : (p.running ? "Queued…" : null);
   return (
     <div className="panel solid row between" style={{ padding: "9px 14px", gap: 12, flexWrap: "wrap" }}>
       <div className="row gap10" style={{ alignItems: "center", minWidth: 0 }}>
@@ -187,8 +190,9 @@ function SystemFocusBar({ focusSymbol, setFocusSymbol, pipeline, runPipeline, sc
         {runPipeline && (
           <button className="btn primary sm" disabled={p.running || !focusSymbol}
             style={{ opacity: p.running || !focusSymbol ? 0.55 : 1 }}
+            title="Runs the real Analyst Division + a minimal CIO review — informational only, never a trade order (Research/Risk/Trade Construction aren't built yet this phase)."
             onClick={() => runPipeline(focusSymbol)}>
-            <Icon name="bolt" size={12} />{p.running ? (stageName || "Running…") : "Execute Trade"}
+            <Icon name="bolt" size={12} />{p.running ? (stageName || "Running…") : "Run Committee"}
           </button>
         )}
       </div>

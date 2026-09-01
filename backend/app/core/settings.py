@@ -37,8 +37,25 @@ class Settings(BaseSettings):
     fred_base_url: str = "https://api.stlouisfed.org/fred"
     sec_edgar_base_url: str = "https://data.sec.gov"
     alpha_vantage_base_url: str = "https://www.alphavantage.co"
+    # flow specialist stays PAUSED (specialists/registry.py) pending
+    # confirmation of Tradier account-fee terms — sandbox-only, never
+    # production, per locked decision (docs/IMPLEMENTATION_PLAN.md).
+    tradier_api_key: str | None = None
+    tradier_base_url: str = "https://sandbox.tradier.com/v1"
 
     ollama_base_url: str = "http://ollama:11434"
+    # FR-1110 benchmark winner (docs/IMPLEMENTATION_PLAN.md M1 log): pinned by
+    # tag, never "latest" (PRD §11.4) — a re-pull of the same tag stays fixed.
+    ollama_specialist_model: str = "qwen3:8b-q4_K_M"
+
+    # PRD §11.3: Directors/CIO/War Room = claude-sonnet-5. Pinned, never
+    # "latest" (§11.4), same posture as ollama_specialist_model above.
+    director_model: str = "claude-sonnet-5"
+
+    # PRD §11.3: "Formal CIO recommendation" is its own model-assignment row,
+    # separate from Directors — kept as its own setting rather than reused
+    # from director_model even though the pinned value is identical today.
+    cio_model: str = "claude-sonnet-5"
 
     dev_mode: bool = False
 

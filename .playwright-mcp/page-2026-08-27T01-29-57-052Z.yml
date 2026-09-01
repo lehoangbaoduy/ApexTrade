@@ -1,0 +1,737 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e11]:
+        - generic [ref=e12]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e13]
+    - navigation [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Operations
+        - generic [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e21]: Command Center
+        - generic [ref=e22] [cursor=pointer]:
+          - img [ref=e23]
+          - generic [ref=e25]: Fund Dashboard
+        - generic [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+          - generic [ref=e29]: AI Copilot
+      - generic [ref=e30]:
+        - generic [ref=e31]: Analyst Division
+        - generic [ref=e32] [cursor=pointer]:
+          - img [ref=e33]
+          - generic [ref=e35]: Analyst Division
+      - generic [ref=e36]:
+        - generic [ref=e37]: Research Division
+        - generic [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+          - generic [ref=e43]: Research Division
+      - generic [ref=e44]:
+        - generic [ref=e45]: Risk Division
+        - generic [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: Risk Division
+      - generic [ref=e50]:
+        - generic [ref=e51]: Trading Division
+        - generic [ref=e52] [cursor=pointer]:
+          - img [ref=e53]
+          - generic [ref=e56]: Trading Workspace
+        - generic [ref=e57] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e60]: Trading Division
+        - generic [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: Options Desk
+      - generic [ref=e65]:
+        - generic [ref=e66]: Intelligence
+        - generic [ref=e67] [cursor=pointer]:
+          - img [ref=e68]
+          - generic [ref=e70]: Neural Market Map
+        - generic [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+          - generic [ref=e76]: War Room
+      - generic [ref=e77]:
+        - generic [ref=e78]: System
+        - generic [ref=e79] [cursor=pointer]:
+          - img [ref=e80]
+          - generic [ref=e82]: Alert Center
+        - generic [ref=e83] [cursor=pointer]:
+          - img [ref=e84]
+          - generic [ref=e87]: Settings
+    - generic [ref=e89]:
+      - generic [ref=e90] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e92]: m8verify3
+      - button "Settings" [ref=e93] [cursor=pointer]:
+        - img [ref=e94]
+  - banner [ref=e97]:
+    - generic [ref=e99]: Command Center
+    - generic [ref=e100] [cursor=pointer]:
+      - img [ref=e101]
+      - textbox "⌘K" [ref=e103]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e104]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e105]:
+      - generic [ref=e106]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e108] [cursor=pointer]:
+        - generic [ref=e110]: AAPL
+        - generic [ref=e111]: Apple Inc.
+        - img [ref=e112]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e114]:
+      - generic [ref=e115]: Analyst Confidence
+      - generic [ref=e116]: —
+    - generic [ref=e117]:
+      - generic [ref=e118]: Regime
+      - generic [ref=e119]: Not detected
+    - generic [ref=e120]:
+      - generic [ref=e121]: NYSE
+      - generic [ref=e122]: 22:29:56 EST
+    - button "Alert Center" [ref=e124] [cursor=pointer]:
+      - img [ref=e125]
+  - generic [ref=e127]:
+    - generic [ref=e128]: NOT CONNECTED
+    - generic [ref=e130]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e131]:
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - generic [ref=e135]: Operations / Strategic Headquarters
+          - heading "Command Center" [level=1] [ref=e136]
+        - generic [ref=e137]:
+          - generic [ref=e138]: SIMULATED MARKET DATA
+          - button "CIO Workspace" [ref=e140] [cursor=pointer]:
+            - img [ref=e141]
+            - text: CIO Workspace
+      - generic [ref=e144]:
+        - generic [ref=e145]:
+          - generic [ref=e146]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e148] [cursor=pointer]:
+            - generic [ref=e150]: AAPL
+            - generic [ref=e151]: Apple Inc.
+            - img [ref=e152]
+          - generic [ref=e154]: All 23 agents
+        - button "Research Debate" [disabled] [ref=e1129] [cursor=pointer]:
+          - img [ref=e157]
+          - text: Research Debate
+      - generic [ref=e159]:
+        - generic [ref=e160]:
+          - generic [ref=e161]:
+            - img [ref=e162]
+            - text: Analyst Confidence
+          - generic [ref=e164]: —
+          - generic [ref=e165]: Awaiting agent connection
+        - generic [ref=e166]:
+          - generic [ref=e167]:
+            - img [ref=e168]
+            - text: Research Confidence
+          - generic [ref=e172]: —
+          - generic [ref=e173]: Not connected
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - img [ref=e176]
+            - text: Circuit Breaker
+          - generic [ref=e178]: ACTIVE
+          - generic [ref=e179]: No active halt
+        - generic [ref=e180]:
+          - generic [ref=e181]:
+            - img [ref=e182]
+            - text: Analyst Consensus
+          - generic [ref=e184]: — / 7
+          - generic [ref=e185]: No live signal yet
+        - generic [ref=e186]:
+          - generic [ref=e187]:
+            - img [ref=e188]
+            - text: Total Agents
+          - generic [ref=e190]: "23"
+          - generic [ref=e191]: across 4 divisions
+        - generic [ref=e192]:
+          - generic [ref=e193]:
+            - img [ref=e194]
+            - text: Signals Today
+          - generic [ref=e196]: —
+          - generic [ref=e197]: not connected
+        - generic [ref=e198]:
+          - generic [ref=e199]:
+            - img [ref=e200]
+            - text: System Focus
+          - generic [ref=e203]: AAPL
+          - generic [ref=e204]: system-wide analysis target
+        - generic [ref=e205]:
+          - generic [ref=e206]:
+            - img [ref=e207]
+            - text: Opportunities
+          - generic [ref=e210]: "0"
+          - generic [ref=e211]: none detected
+      - generic [ref=e212]:
+        - generic [ref=e213]:
+          - generic [ref=e214]:
+            - generic [ref=e215]: Intelligence Network
+            - generic [ref=e216]: All 23 agents · click any node to tune
+            - button [ref=e218] [cursor=pointer]:
+              - img [ref=e219]
+          - generic [ref=e222]:
+            - img [ref=e223]:
+              - generic [ref=e230]: ◈ ANALYST DIVISION
+              - generic [ref=e232]: ◈ RESEARCH
+              - generic [ref=e235]: ◈ RISK DIVISION
+              - generic [ref=e237]: ◈ TRADING
+              - generic [ref=e330]:
+                - generic [ref=e338]: APEX CIO
+                - generic [ref=e339]: "0"
+                - generic [ref=e340]: SYSTEM CONF
+              - generic [ref=e341] [cursor=pointer]:
+                - generic [ref=e346]: ⬡
+                - generic [ref=e347]: DIR
+                - generic [ref=e348]: Analyst Dir.
+                - generic [ref=e349]: —
+              - generic [ref=e351] [cursor=pointer]:
+                - generic [ref=e356]: ◢
+                - generic [ref=e357]: News Analyst
+                - generic [ref=e358]: —
+              - generic [ref=e360] [cursor=pointer]:
+                - generic [ref=e365]: ◣
+                - generic [ref=e366]: Tech Analyst
+                - generic [ref=e367]: —
+              - generic [ref=e369] [cursor=pointer]:
+                - generic [ref=e374]: ◤
+                - generic [ref=e375]: Flow Analyst
+                - generic [ref=e376]: —
+              - generic [ref=e378] [cursor=pointer]:
+                - generic [ref=e383]: ◥
+                - generic [ref=e384]: Macro Analyst
+                - generic [ref=e385]: —
+              - generic [ref=e387] [cursor=pointer]:
+                - generic [ref=e392]: ◑
+                - generic [ref=e393]: Fundamental Analyst
+                - generic [ref=e394]: —
+              - generic [ref=e396] [cursor=pointer]:
+                - generic [ref=e401]: ◐
+                - generic [ref=e402]: Sentiment Analyst
+                - generic [ref=e403]: —
+              - generic [ref=e405] [cursor=pointer]:
+                - generic [ref=e410]: ◓
+                - generic [ref=e411]: Technical Scanner
+                - generic [ref=e412]: —
+              - generic [ref=e414] [cursor=pointer]:
+                - generic [ref=e419]: ◉
+                - generic [ref=e420]: DIR
+                - generic [ref=e421]: Research Dir.
+                - generic [ref=e422]: —
+              - generic [ref=e424] [cursor=pointer]:
+                - generic [ref=e429]: ▲
+                - generic [ref=e430]: Bull Res.
+                - generic [ref=e431]: —
+              - generic [ref=e433] [cursor=pointer]:
+                - generic [ref=e438]: ▼
+                - generic [ref=e439]: Bear Res.
+                - generic [ref=e440]: —
+              - generic [ref=e442] [cursor=pointer]:
+                - generic [ref=e447]: ⬢
+                - generic [ref=e448]: DIR
+                - generic [ref=e449]: Risk Dir.
+                - generic [ref=e450]: —
+              - generic [ref=e452] [cursor=pointer]:
+                - generic [ref=e457]: ▸
+                - generic [ref=e458]: Position Risk Agent
+                - generic [ref=e459]: —
+              - generic [ref=e461] [cursor=pointer]:
+                - generic [ref=e466]: ▹
+                - generic [ref=e467]: Portfolio Risk Agent
+                - generic [ref=e468]: —
+              - generic [ref=e470] [cursor=pointer]:
+                - generic [ref=e475]: ◇
+                - generic [ref=e476]: Event Risk Agent
+                - generic [ref=e477]: —
+              - generic [ref=e479] [cursor=pointer]:
+                - generic [ref=e484]: ⬦
+                - generic [ref=e485]: Options Risk Agent
+                - generic [ref=e486]: —
+              - generic [ref=e488] [cursor=pointer]:
+                - generic [ref=e493]: ▪
+                - generic [ref=e494]: Compliance & Guardrail
+                - generic [ref=e495]: —
+              - generic [ref=e497] [cursor=pointer]:
+                - generic [ref=e502]: ◫
+                - generic [ref=e503]: Correlation Shield
+                - generic [ref=e504]: —
+              - generic [ref=e506] [cursor=pointer]:
+                - generic [ref=e511]: ◬
+                - generic [ref=e512]: DIR
+                - generic [ref=e513]: Trading Dir.
+                - generic [ref=e514]: —
+              - generic [ref=e516] [cursor=pointer]:
+                - generic [ref=e521]: ◆
+                - generic [ref=e522]: Strat. Arch.
+                - generic [ref=e523]: —
+              - generic [ref=e525] [cursor=pointer]:
+                - generic [ref=e530]: ◎
+                - generic [ref=e531]: Trader Agent
+                - generic [ref=e532]: —
+              - generic [ref=e534] [cursor=pointer]:
+                - generic [ref=e539]: ◧
+                - generic [ref=e540]: Trade Audit.
+                - generic [ref=e541]: —
+            - generic:
+              - generic: ◇ Intelligence Network
+              - generic: 23 agents · 4 divisions · N/W/S/E layout · click any node to tune
+            - generic:
+              - generic: Analyst → Dir
+              - generic: Risk → Dir
+              - generic: Research → Dir
+              - generic: Dir → CIO
+              - generic: CIO → Trading
+        - generic [ref=e543]:
+          - generic [ref=e544]:
+            - generic [ref=e545]: Agent Health
+            - generic [ref=e546]: All 4 divisions · click to tune
+            - generic [ref=e548]: 4/23 ONLINE
+          - generic [ref=e550]:
+            - generic [ref=e552]: ◦ ANALYST DIVISION
+            - generic [ref=e554] [cursor=pointer]:
+              - generic [ref=e555]:
+                - generic [ref=e556]:
+                  - generic [ref=e557]: ⬡
+                  - generic [ref=e558]: Analyst Director
+                  - generic [ref=e559]: TEAM-01
+                - generic [ref=e561]: ONLINE
+              - generic [ref=e563]:
+                - generic [ref=e564]: UP —
+                - generic [ref=e565]: —
+                - generic [ref=e566]: CAL —
+                - generic [ref=e567]: —
+              - generic [ref=e568]:
+                - generic [ref=e569]: LOAD
+                - generic [ref=e571]: —
+            - generic [ref=e573] [cursor=pointer]:
+              - generic [ref=e574]:
+                - generic [ref=e575]:
+                  - generic [ref=e576]: ◢
+                  - generic [ref=e577]: News Analyst
+                  - generic [ref=e578]: INTEL-01
+                - generic [ref=e580]: DEGRADED
+              - generic [ref=e582]:
+                - generic [ref=e583]: UP —
+                - generic [ref=e584]: —
+                - generic [ref=e585]: CAL —
+                - generic [ref=e586]: —
+              - generic [ref=e587]:
+                - generic [ref=e588]: LOAD
+                - generic [ref=e590]: —
+            - generic [ref=e592] [cursor=pointer]:
+              - generic [ref=e593]:
+                - generic [ref=e594]:
+                  - generic [ref=e595]: ◣
+                  - generic [ref=e596]: Tech Analyst
+                  - generic [ref=e597]: INTEL-02
+                - generic [ref=e599]: DEGRADED
+              - generic [ref=e601]:
+                - generic [ref=e602]: UP —
+                - generic [ref=e603]: —
+                - generic [ref=e604]: CAL —
+                - generic [ref=e605]: —
+              - generic [ref=e606]:
+                - generic [ref=e607]: LOAD
+                - generic [ref=e609]: —
+            - generic [ref=e611] [cursor=pointer]:
+              - generic [ref=e612]:
+                - generic [ref=e613]:
+                  - generic [ref=e614]: ◤
+                  - generic [ref=e615]: Flow Analyst
+                  - generic [ref=e616]: INTEL-03
+                - generic [ref=e618]: NOT CONNECTED
+              - generic [ref=e620]:
+                - generic [ref=e621]: UP —
+                - generic [ref=e622]: —
+                - generic [ref=e623]: CAL —
+                - generic [ref=e624]: —
+              - generic [ref=e625]:
+                - generic [ref=e626]: LOAD
+                - generic [ref=e628]: —
+            - generic [ref=e630] [cursor=pointer]:
+              - generic [ref=e631]:
+                - generic [ref=e632]:
+                  - generic [ref=e633]: ◥
+                  - generic [ref=e634]: Macro Analyst
+                  - generic [ref=e635]: INTEL-04
+                - generic [ref=e637]: DEGRADED
+              - generic [ref=e639]:
+                - generic [ref=e640]: UP —
+                - generic [ref=e641]: —
+                - generic [ref=e642]: CAL —
+                - generic [ref=e643]: —
+              - generic [ref=e644]:
+                - generic [ref=e645]: LOAD
+                - generic [ref=e647]: —
+            - generic [ref=e649] [cursor=pointer]:
+              - generic [ref=e650]:
+                - generic [ref=e651]:
+                  - generic [ref=e652]: ◑
+                  - generic [ref=e653]: Fundamental Analyst
+                  - generic [ref=e654]: INTEL-05
+                - generic [ref=e656]: NOT CONNECTED
+              - generic [ref=e658]:
+                - generic [ref=e659]: UP —
+                - generic [ref=e660]: —
+                - generic [ref=e661]: CAL —
+                - generic [ref=e662]: —
+              - generic [ref=e663]:
+                - generic [ref=e664]: LOAD
+                - generic [ref=e666]: —
+            - generic [ref=e668] [cursor=pointer]:
+              - generic [ref=e669]:
+                - generic [ref=e670]:
+                  - generic [ref=e671]: ◐
+                  - generic [ref=e672]: Sentiment Analyst
+                  - generic [ref=e673]: INTEL-06
+                - generic [ref=e675]: NOT CONNECTED
+              - generic [ref=e677]:
+                - generic [ref=e678]: UP —
+                - generic [ref=e679]: —
+                - generic [ref=e680]: CAL —
+                - generic [ref=e681]: —
+              - generic [ref=e682]:
+                - generic [ref=e683]: LOAD
+                - generic [ref=e685]: —
+            - generic [ref=e687] [cursor=pointer]:
+              - generic [ref=e688]:
+                - generic [ref=e689]:
+                  - generic [ref=e690]: ◓
+                  - generic [ref=e691]: Technical Scanner
+                  - generic [ref=e692]: INTEL-07
+                - generic [ref=e694]: NOT CONNECTED
+              - generic [ref=e696]:
+                - generic [ref=e697]: UP —
+                - generic [ref=e698]: —
+                - generic [ref=e699]: CAL —
+                - generic [ref=e700]: —
+              - generic [ref=e701]:
+                - generic [ref=e702]: LOAD
+                - generic [ref=e704]: —
+            - generic [ref=e706]: ◦ RESEARCH DIVISION
+            - generic [ref=e708] [cursor=pointer]:
+              - generic [ref=e709]:
+                - generic [ref=e710]:
+                  - generic [ref=e711]: ◉
+                  - generic [ref=e712]: Research Director
+                  - generic [ref=e713]: TEAM-02
+                - generic [ref=e715]: ONLINE
+              - generic [ref=e717]:
+                - generic [ref=e718]: UP —
+                - generic [ref=e719]: —
+                - generic [ref=e720]: CAL —
+                - generic [ref=e721]: —
+              - generic [ref=e722]:
+                - generic [ref=e723]: LOAD
+                - generic [ref=e725]: —
+            - generic [ref=e727] [cursor=pointer]:
+              - generic [ref=e728]:
+                - generic [ref=e729]:
+                  - generic [ref=e730]: ▲
+                  - generic [ref=e731]: Bull Researcher
+                  - generic [ref=e732]: INTEL-BULL
+                - generic [ref=e734]: ONLINE
+              - generic [ref=e736]:
+                - generic [ref=e737]: UP —
+                - generic [ref=e738]: —
+                - generic [ref=e739]: CAL —
+                - generic [ref=e740]: —
+              - generic [ref=e741]:
+                - generic [ref=e742]: LOAD
+                - generic [ref=e744]: —
+            - generic [ref=e746] [cursor=pointer]:
+              - generic [ref=e747]:
+                - generic [ref=e748]:
+                  - generic [ref=e749]: ▼
+                  - generic [ref=e750]: Bear Researcher
+                  - generic [ref=e751]: INTEL-BEAR
+                - generic [ref=e753]: ONLINE
+              - generic [ref=e755]:
+                - generic [ref=e756]: UP —
+                - generic [ref=e757]: —
+                - generic [ref=e758]: CAL —
+                - generic [ref=e759]: —
+              - generic [ref=e760]:
+                - generic [ref=e761]: LOAD
+                - generic [ref=e763]: —
+            - generic [ref=e765]: ◦ RISK DIVISION
+            - generic [ref=e767] [cursor=pointer]:
+              - generic [ref=e768]:
+                - generic [ref=e769]:
+                  - generic [ref=e770]: ⬢
+                  - generic [ref=e771]: Risk Director
+                  - generic [ref=e772]: TEAM-03
+                - generic [ref=e774]: NOT CONNECTED
+              - generic [ref=e776]:
+                - generic [ref=e777]: UP —
+                - generic [ref=e778]: —
+                - generic [ref=e779]: CAL —
+                - generic [ref=e780]: —
+              - generic [ref=e781]:
+                - generic [ref=e782]: LOAD
+                - generic [ref=e784]: —
+            - generic [ref=e786] [cursor=pointer]:
+              - generic [ref=e787]:
+                - generic [ref=e788]:
+                  - generic [ref=e789]: ▸
+                  - generic [ref=e790]: Position Risk Agent
+                  - generic [ref=e791]: RISK-01
+                - generic [ref=e793]: NOT CONNECTED
+              - generic [ref=e795]:
+                - generic [ref=e796]: UP —
+                - generic [ref=e797]: —
+                - generic [ref=e798]: CAL —
+                - generic [ref=e799]: —
+              - generic [ref=e800]:
+                - generic [ref=e801]: LOAD
+                - generic [ref=e803]: —
+            - generic [ref=e805] [cursor=pointer]:
+              - generic [ref=e806]:
+                - generic [ref=e807]:
+                  - generic [ref=e808]: ▹
+                  - generic [ref=e809]: Portfolio Risk Agent
+                  - generic [ref=e810]: RISK-02
+                - generic [ref=e812]: NOT CONNECTED
+              - generic [ref=e814]:
+                - generic [ref=e815]: UP —
+                - generic [ref=e816]: —
+                - generic [ref=e817]: CAL —
+                - generic [ref=e818]: —
+              - generic [ref=e819]:
+                - generic [ref=e820]: LOAD
+                - generic [ref=e822]: —
+            - generic [ref=e824] [cursor=pointer]:
+              - generic [ref=e825]:
+                - generic [ref=e826]:
+                  - generic [ref=e827]: ◇
+                  - generic [ref=e828]: Event Risk Agent
+                  - generic [ref=e829]: RISK-03
+                - generic [ref=e831]: NOT CONNECTED
+              - generic [ref=e833]:
+                - generic [ref=e834]: UP —
+                - generic [ref=e835]: —
+                - generic [ref=e836]: CAL —
+                - generic [ref=e837]: —
+              - generic [ref=e838]:
+                - generic [ref=e839]: LOAD
+                - generic [ref=e841]: —
+            - generic [ref=e843] [cursor=pointer]:
+              - generic [ref=e844]:
+                - generic [ref=e845]:
+                  - generic [ref=e846]: ⬦
+                  - generic [ref=e847]: Options Risk Agent
+                  - generic [ref=e848]: RISK-04
+                - generic [ref=e850]: NOT CONNECTED
+              - generic [ref=e852]:
+                - generic [ref=e853]: UP —
+                - generic [ref=e854]: —
+                - generic [ref=e855]: CAL —
+                - generic [ref=e856]: —
+              - generic [ref=e857]:
+                - generic [ref=e858]: LOAD
+                - generic [ref=e860]: —
+            - generic [ref=e862] [cursor=pointer]:
+              - generic [ref=e863]:
+                - generic [ref=e864]:
+                  - generic [ref=e865]: ▪
+                  - generic [ref=e866]: Compliance & Guardrail
+                  - generic [ref=e867]: RISK-05
+                - generic [ref=e869]: NOT CONNECTED
+              - generic [ref=e871]:
+                - generic [ref=e872]: UP —
+                - generic [ref=e873]: —
+                - generic [ref=e874]: CAL —
+                - generic [ref=e875]: —
+              - generic [ref=e876]:
+                - generic [ref=e877]: LOAD
+                - generic [ref=e879]: —
+            - generic [ref=e881] [cursor=pointer]:
+              - generic [ref=e882]:
+                - generic [ref=e883]:
+                  - generic [ref=e884]: ◫
+                  - generic [ref=e885]: Correlation Shield
+                  - generic [ref=e886]: RISK-06
+                - generic [ref=e888]: NOT CONNECTED
+              - generic [ref=e890]:
+                - generic [ref=e891]: UP —
+                - generic [ref=e892]: —
+                - generic [ref=e893]: CAL —
+                - generic [ref=e894]: —
+              - generic [ref=e895]:
+                - generic [ref=e896]: LOAD
+                - generic [ref=e898]: —
+            - generic [ref=e900]: ◦ TRADING DIVISION
+            - generic [ref=e902] [cursor=pointer]:
+              - generic [ref=e903]:
+                - generic [ref=e904]:
+                  - generic [ref=e905]: ◬
+                  - generic [ref=e906]: Trading Director
+                  - generic [ref=e907]: TEAM-04
+                - generic [ref=e909]: NOT CONNECTED
+              - generic [ref=e911]:
+                - generic [ref=e912]: UP —
+                - generic [ref=e913]: —
+                - generic [ref=e914]: CAL —
+                - generic [ref=e915]: —
+              - generic [ref=e916]:
+                - generic [ref=e917]: LOAD
+                - generic [ref=e919]: —
+            - generic [ref=e921] [cursor=pointer]:
+              - generic [ref=e922]:
+                - generic [ref=e923]:
+                  - generic [ref=e924]: ◆
+                  - generic [ref=e925]: Strategy Architect
+                  - generic [ref=e926]: TRADE-01
+                - generic [ref=e928]: NOT CONNECTED
+              - generic [ref=e930]:
+                - generic [ref=e931]: UP —
+                - generic [ref=e932]: —
+                - generic [ref=e933]: CAL —
+                - generic [ref=e934]: —
+              - generic [ref=e935]:
+                - generic [ref=e936]: LOAD
+                - generic [ref=e938]: —
+            - generic [ref=e940] [cursor=pointer]:
+              - generic [ref=e941]:
+                - generic [ref=e942]:
+                  - generic [ref=e943]: ◎
+                  - generic [ref=e944]: Trader Agent
+                  - generic [ref=e945]: TRADE-03
+                - generic [ref=e947]: NOT CONNECTED
+              - generic [ref=e949]:
+                - generic [ref=e950]: UP —
+                - generic [ref=e951]: —
+                - generic [ref=e952]: CAL —
+                - generic [ref=e953]: —
+              - generic [ref=e954]:
+                - generic [ref=e955]: LOAD
+                - generic [ref=e957]: —
+            - generic [ref=e959] [cursor=pointer]:
+              - generic [ref=e960]:
+                - generic [ref=e961]:
+                  - generic [ref=e962]: ◧
+                  - generic [ref=e963]: Trade Auditor
+                  - generic [ref=e964]: TRADE-02
+                - generic [ref=e966]: NOT CONNECTED
+              - generic [ref=e968]:
+                - generic [ref=e969]: UP —
+                - generic [ref=e970]: —
+                - generic [ref=e971]: CAL —
+                - generic [ref=e972]: —
+              - generic [ref=e973]:
+                - generic [ref=e974]: LOAD
+                - generic [ref=e976]: —
+            - generic [ref=e977]:
+              - generic [ref=e978]: ANALYST DIV · MEAN CAL
+              - generic [ref=e979]: —
+      - generic [ref=e980]:
+        - generic [ref=e981]:
+          - generic [ref=e982]:
+            - generic [ref=e983]: Market Opportunity Radar
+            - generic [ref=e984]: CIO Ranked
+            - button "Trade" [ref=e986] [cursor=pointer]:
+              - text: Trade
+              - img [ref=e987]
+          - generic [ref=e990]:
+            - img [ref=e991]
+            - generic [ref=e994]: No opportunities detected — Analyst Division is not connected to a backend or model yet.
+        - generic [ref=e995]:
+          - generic [ref=e996]:
+            - generic [ref=e997]: Threat Detection
+            - generic [ref=e998]: Risk Radar
+            - generic [ref=e1000]: 0 ACTIVE
+          - generic [ref=e1003]:
+            - img [ref=e1004]
+            - generic [ref=e1006]: No threats detected — Risk Division is not connected to a backend or model yet.
+      - generic [ref=e1007]:
+        - generic [ref=e1008]:
+          - generic [ref=e1009]:
+            - generic [ref=e1010]: Market Regime Monitor
+            - generic [ref=e1011]: Detected
+          - generic [ref=e1013]:
+            - img [ref=e1014]
+            - generic [ref=e1016]: Not detected — Macro Analyst is not connected to a backend or model yet.
+        - generic [ref=e1017]:
+          - generic [ref=e1018]:
+            - generic [ref=e1019]: Analyst Division Confidence
+            - generic [ref=e1020]: Analyst division · calibration
+          - generic [ref=e1021]:
+            - generic [ref=e1022]:
+              - generic [ref=e1023]:
+                - img [ref=e1024]
+                - generic [ref=e1028]:
+                  - generic [ref=e1029]: —
+                  - generic [ref=e1030]: Aggregate
+              - generic [ref=e1031]:
+                - generic [ref=e1032]: ANALYST DIVISION (CIO FEED)
+                - generic [ref=e1034]:
+                  - generic [ref=e1035]:
+                    - generic [ref=e1036]: ◢
+                    - text: News Analyst
+                  - generic [ref=e1037]: —
+                - generic [ref=e1040]:
+                  - generic [ref=e1041]:
+                    - generic [ref=e1042]: ◣
+                    - text: Tech Analyst
+                  - generic [ref=e1043]: —
+                - generic [ref=e1046]:
+                  - generic [ref=e1047]:
+                    - generic [ref=e1048]: ◤
+                    - text: Flow Analyst
+                  - generic [ref=e1049]: —
+                - generic [ref=e1052]:
+                  - generic [ref=e1053]:
+                    - generic [ref=e1054]: ◥
+                    - text: Macro Analyst
+                  - generic [ref=e1055]: —
+                - generic [ref=e1058]:
+                  - generic [ref=e1059]:
+                    - generic [ref=e1060]: ◑
+                    - text: Fundamental Analyst
+                  - generic [ref=e1061]: —
+                - generic [ref=e1064]:
+                  - generic [ref=e1065]:
+                    - generic [ref=e1066]: ◐
+                    - text: Sentiment Analyst
+                  - generic [ref=e1067]: —
+                - generic [ref=e1070]:
+                  - generic [ref=e1071]:
+                    - generic [ref=e1072]: ◓
+                    - text: Technical Scanner
+                  - generic [ref=e1073]: —
+            - generic [ref=e1075]:
+              - generic [ref=e1076]: TEAM LEADERS
+              - generic [ref=e1077]:
+                - generic [ref=e1078]:
+                  - generic [ref=e1079]: ◉
+                  - text: Research Director
+                - generic [ref=e1080]: —
+              - generic [ref=e1081]:
+                - generic [ref=e1082]:
+                  - generic [ref=e1083]: ⬢
+                  - text: Risk Director
+                - generic [ref=e1084]: —
+              - generic [ref=e1085]:
+                - generic [ref=e1086]:
+                  - generic [ref=e1087]: ◈
+                  - text: Apex CIO
+                - generic [ref=e1088]: —
+        - generic [ref=e1089]:
+          - generic [ref=e1090]:
+            - generic [ref=e1091]: Digital Twin
+            - generic [ref=e1092]: 48h Scenarios
+          - generic [ref=e1094]:
+            - img [ref=e1095]
+            - generic [ref=e1098]: No scenario projections — Digital Twin engine is not connected to a backend or model yet.
+  - generic [ref=e1100]:
+    - generic [ref=e1101]:
+      - img [ref=e1102]
+      - generic [ref=e1104]:
+        - generic [ref=e1105]: Decision pipeline running
+        - generic [ref=e1106]: AAPL
+    - generic [ref=e1107]:
+      - generic [ref=e1110]: Analysis
+      - generic [ref=e1114]: Research Debate
+      - generic [ref=e1118]: Risk Approval
+      - generic [ref=e1122]: Trade Construction · not built
+      - generic [ref=e1126]: CIO Review
+    - button "Cancel" [ref=e1127] [cursor=pointer]

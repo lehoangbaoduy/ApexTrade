@@ -179,7 +179,7 @@ function Settings({ agents, onTune, toast, user, onSignOut,
                 </div>
               ))}
               <div className="row gap8" style={{ marginTop: 12 }}>
-                <button className="btn ghost sm" onClick={() => { const e = { news: 22, tech: 31, flow: 29, macro: 18 }; setWeights(e); agents.forEach(a => onTune && onTune(a.id, { contribution: e[a.id] || 0 })); toast && toast("Reset to CIO defaults"); }}>Reset defaults</button>
+                <button className="btn ghost sm" onClick={() => { const e = { news: 15, tech: 22, flow: 20, macro: 13, fundamental: 10, sentiment: 8, tech_scanner: 12 }; setWeights(e); agents.forEach(a => onTune && onTune(a.id, { contribution: e[a.id] || 0 })); toast && toast("Reset to CIO defaults"); }}>Reset defaults</button>
               </div>
             </Panel>
           )}
@@ -266,18 +266,25 @@ function Settings({ agents, onTune, toast, user, onSignOut,
           {sec === "backend" && (
             <div className="col" style={{ gap: 14 }}>
               <Panel className="solid" title="Backend Wiring" sub="What's real vs. what's still local-only">
-                <div className="row gap8" style={{ marginBottom: 12 }}>
+                <div className="row gap8" style={{ marginBottom: 12, flexWrap: "wrap" }}>
                   <Pill tone="up">ORG POLICY WIRED · GET/PUT /api/config</Pill>
                   <Pill tone="up">USER PREFS WIRED · GET/PUT /api/me/preferences</Pill>
-                  <Pill tone={ApexPipeline.backend ? "up" : ""}>{ApexPipeline.backend ? "PIPELINE BACKEND WIRED" : "PIPELINE BACKEND NOT WIRED"}</Pill>
+                  <Pill tone="up">PIPELINE WIRED · POST/GET /api/pipeline/runs</Pill>
                 </div>
                 <p className="muted" style={{ fontSize: 11.5, margin: "0 0 12px", lineHeight: 1.6 }}>
-                  Risk Policy and Execution (this screen) are real, shared, server-owned state as of Phase 0. Fund profile, notifications, appearance, and agent-weight tuning below are still a local-only prototype document (<span className="mono">ApexConfig.get()</span>, per-browser via localStorage) — there is no Phase 0 backend for them yet. The decision pipeline itself doesn't exist until Phase 1:
+                  Risk Policy and Execution (this screen) are real, shared, server-owned state as of Phase 0. Fund profile, notifications, appearance, and agent-weight tuning below are still a local-only prototype document (<span className="mono">ApexConfig.get()</span>, per-browser via localStorage) — there is no backend for them yet. The decision pipeline (Phase 1) is real as of M3/M7:
                 </p>
                 <div style={{ padding: "11px 13px", borderRadius: 8, background: "var(--bg-2)", border: "1px solid var(--line)" }}>
                   <div style={{ fontSize: 12, fontWeight: 600, color: "var(--cyan-2)", marginBottom: 6 }}>Pipeline execution</div>
-                  <pre className="mono" style={{ margin: "0 0 7px", fontSize: 10, color: "var(--tx-0)", whiteSpace: "pre-wrap", lineHeight: 1.5 }}>ApexPipeline.backend = {"{"} runStage: async (stageKey, ctx) =&gt; ({"{"} ok, detail, payload {"}"}) {"}"}</pre>
-                  <div className="faint" style={{ fontSize: 10.5, lineHeight: 1.5 }}>Called once per stage in order. ctx = {"{"} symbol, config, agentConfigs, results, stageIndex {"}"}. Return ok:false to halt — the UI shows the veto at that stage. Until Phase 1 wires this, Execute Trade stays disabled.</div>
+                  <div className="faint" style={{ fontSize: 10.5, lineHeight: 1.6 }}>
+                    "Run Committee" calls <span className="mono">POST /api/pipeline/runs</span>, which creates or joins a run
+                    (§15.4 coalescing) after checking the on-demand rate limit, budget cap, and market-data freshness
+                    (§15.3/§15.5/§15.7). The frontend then polls <span className="mono">GET /api/pipeline/runs/{"{"}id{"}"}</span> until
+                    the run finishes — there is no live push (the run driver executes in a separate worker process with no
+                    event bus wired between it and the API yet), so status updates every few seconds rather than instantly.
+                    Only the Analysis and CIO Review stages do real work this phase; Research Debate, Risk Approval, and
+                    Trade Construction report <span className="mono">NOT_IMPLEMENTED</span> honestly until Phases 2–4.
+                  </div>
                 </div>
               </Panel>
               <Panel className="solid" title="Live Local Config Document" sub="The prototype-only store — fund/notify/appearance/agents, NOT risk policy or execution (those are real, see the Risk Policy and Execution tabs)"

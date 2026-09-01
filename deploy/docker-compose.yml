@@ -1,9 +1,7 @@
 name: apextrade
 
 # Architecture per PRD §27.1: only caddy is host/LAN-exposed. Postgres, Redis,
-# and Ollama stay on the internal Docker network only (§25.2). The
-# worker/scheduler container joins in Phase 1 once the scheduler it exists to
-# run is implemented — see docs/IMPLEMENTATION_PLAN.md design-decision log.
+# Ollama, and worker all stay on the internal Docker network only (§25.2).
 
 services:
   caddy:
@@ -39,6 +37,24 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+
+  worker:
+    # Phase 1 M4's local lightweight monitor (PRD §15.1) runs here.
+    build:
+      context: ../backend
+    command: ["python", "-m", "app.scheduler.worker_main"]
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://apextrade:apextrade@postgres:5432/apextrade
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   postgres:
     image: timescale/timescaledb-ha:pg16-all-oss

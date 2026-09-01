@@ -118,6 +118,7 @@ function AgentNode({ agent, selected, onSelect, dim }) {
   const hasConf = typeof agent.confidence === "number";
   const conf = hasConf ? agent.confidence : 0;
   const ok = agent.health?.status === "Online";
+  const degraded = agent.health?.status === "Degraded";
   const label = nodeLabelShort(agent.name);
   return (
     <g transform={`translate(${p.x},${p.y})`}
@@ -151,8 +152,9 @@ function AgentNode({ agent, selected, onSelect, dim }) {
         style={{ fontFamily: "monospace" }}>{hasConf ? conf.toFixed(0) + "%" : "—"}</text>
       {/* status dot */}
       <circle cx={R - 3} cy={-(R - 3)} r={isDir ? 4.5 : 3.5}
-        fill={ok ? "#2bd98e" : "#5a6478"}>
+        fill={ok ? "#2bd98e" : degraded ? "#f5b023" : "#5a6478"}>
         {ok && <animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite" />}
+        {degraded && <animate attributeName="opacity" values="1;0.3;1" dur="0.9s" repeatCount="indefinite" />}
       </circle>
     </g>
   );
@@ -273,6 +275,7 @@ function KpiTile({ label, value, accent, foot, footDir, ico }) {
 function HealthCard({ agent }) {
   const health = agent.health || {};
   const ok = health.status === "Online";
+  const degraded = health.status === "Degraded";
   const mode = agent.tune?.status;
   return (
     <div style={{ padding: "9px 12px", borderBottom: "1px solid var(--line)" }}>
@@ -284,7 +287,7 @@ function HealthCard({ agent }) {
         </span>
         <div className="row gap6">
           {mode && mode !== "Active" && <span className="tag" style={{ fontSize: 8, color: "var(--warn)", borderColor: "rgba(245,176,35,0.35)" }}>{mode.toUpperCase()}</span>}
-          <Pill tone={ok ? "up" : ""} live={ok}>{(health.status || "Not Connected").toUpperCase()}</Pill>
+          <Pill tone={ok ? "up" : degraded ? "warn" : ""} live={ok}>{(health.status || "Not Connected").toUpperCase()}</Pill>
         </div>
       </div>
       <div className="row" style={{ gap: 12, marginBottom: 6 }}>
@@ -494,12 +497,22 @@ function AgentConsole({ agent, onClose, onTune, toast }) {
 function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toast, focusSymbol, setFocusSymbol, pipeline, runPipeline }) {
   const [sel, setSel]             = useState(null);
   const [consoleId, setConsoleId] = useState(null);
+  // Real global Circuit Breaker state (APEXTR-INFRA-043/046) — meaningful even
+  // with zero portfolio data, unlike a confidence/DIS/VaR-shaped tile would be.
+  const { breaker: cbStatus } = useCircuitBreakerStatus();
 
-  // Merge live AGENTS (ticking confidence) with static ALL_AGENTS for the network
+  // Merge live AGENTS (ticking confidence) with static ALL_AGENTS for the network.
+  // Directors/CIO/Risk/Trading agents aren't in the `agents` roster state (that
+  // array is Analyst-specialist-shaped: confidence/contribution/tune), but
+  // ApexAgentHealth (APEXTR-API-001) is keyed by plain agent_id/director_id and
+  // covers them too — real status for a Director flows in the same way, without
+  // needing them folded into `agents`.
   const allNetworkAgents = useMemo(() =>
     ALL_AGENTS.filter(a => a.id !== "cio_leader").map(a => {
       const live = agents.find(x => x.id === a.id);
-      return live ? { ...a, confidence: live.confidence, health: live.health, tune: live.tune } : a;
+      if (live) return { ...a, confidence: live.confidence, health: live.health, tune: live.tune };
+      const realStatus = ApexAgentHealth.displayStatus(a.id);
+      return realStatus === "Not Connected" ? a : { ...a, health: { ...a.health, status: realStatus } };
     }),
   [agents]);
 
@@ -507,6 +520,18 @@ function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toa
   const haveConf = agents.some(a => typeof a.confidence === "number");
   const sysConf  = haveConf ? Math.round(agents.reduce((s, a) => s + (a.confidence || 0) * a.contribution, 0) / wsum) : null;
   const aligned  = agents.filter(a => a.confidence >= 60).length;
+
+  // Research Confidence (Phase 2 M5, per Phase 1 M8's standing commitment):
+  // mirrors Analyst Confidence's shape, but averaged across Bull/Bear's own
+  // real AgentRun.output.confidence for the currently focused run — equal
+  // weight, since the two are co-equal division members by design (the same
+  // 50/50 normalize_weights split the backend itself uses absent any other
+  // signal). Null (never 0/fabricated) until at least one has completed.
+  const researchRuns = (pipeline.agentRuns || []).filter(a =>
+    (a.agent_id === "bull_researcher" || a.agent_id === "bear_researcher") && typeof a.output?.confidence === "number");
+  const researchConf = researchRuns.length
+    ? Math.round(researchRuns.reduce((s, a) => s + a.output.confidence, 0) / researchRuns.length)
+    : null;
 
   const consoleAgent = allNetworkAgents.find(a => a.id === consoleId);
   const handleSelect = id => { setSel(id); setConsoleId(id); };
@@ -527,8 +552,12 @@ function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toa
       <SystemFocusBar focusSymbol={focusSymbol} setFocusSymbol={setFocusSymbol} pipeline={pipeline} runPipeline={runPipeline} scope={`All ${ALL_AGENTS.length} agents`} />
 
       {/* KPI strip */}
-      <div className="grid" style={{ gridTemplateColumns: "repeat(6,1fr)" }}>
-        <KpiTile label="System Confidence" value={sysConf == null ? "—" : sysConf + "%"} accent="var(--cyan-2)" foot="Awaiting agent connection" ico="brain" />
+      <div className="grid" style={{ gridTemplateColumns: "repeat(8,1fr)" }}>
+        <KpiTile label="Analyst Confidence" value={sysConf == null ? "—" : sysConf + "%"} accent="var(--cyan-2)" foot="Awaiting agent connection" ico="brain" />
+        <KpiTile label="Research Confidence" value={researchConf == null ? "—" : researchConf + "%"} accent="var(--cyan-2)" foot={researchRuns.length ? "Bull/Bear, current run" : "Not connected"} ico="war" />
+        <KpiTile label="Circuit Breaker" value={cbStatus ? cbStatus.status : "—"}
+          accent={cbStatus?.status === "HALTED" ? "var(--down)" : cbStatus?.status === "ACTIVE" ? "var(--up)" : undefined}
+          foot={cbStatus ? (cbStatus.status === "HALTED" ? "Trading halted" : "No active halt") : "Not connected"} ico="shield" />
         <KpiTile label="Analyst Consensus" value={"— / " + agents.length} foot="No live signal yet" ico="agents" />
         <KpiTile label="Total Agents" value={ALL_AGENTS.length} foot="across 4 divisions" ico="flow" />
         <KpiTile label="Signals Today" value="—" foot="not connected" ico="bolt" />
@@ -564,7 +593,7 @@ function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toa
         </Panel>
 
         <Panel className="solid" title="Agent Health" sub="All 4 divisions · click to tune"
-          right={<Pill>{ALL_AGENTS.filter(a => a.health?.status === "Online").length + "/" + ALL_AGENTS.length + " ONLINE"}</Pill>}
+          right={<Pill>{allNetworkAgents.filter(a => a.health?.status === "Online").length + "/" + ALL_AGENTS.length + " ONLINE"}</Pill>}
           bodyStyle={{ padding: 0, maxHeight: 530, overflowY: "auto" }}>
           {TEAMS.map((team, ti) => (
             <React.Fragment key={team.id}>
@@ -576,13 +605,11 @@ function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toa
                 </span>
               </div>
               <div onClick={() => handleSelect(team.leader.id)} style={{ cursor: "pointer" }}>
-                <HealthCard agent={{ ...team.leader,
-                  confidence: allNetworkAgents.find(x => x.id === team.leader.id)?.confidence || team.leader.confidence }} />
+                <HealthCard agent={{ ...team.leader, ...allNetworkAgents.find(x => x.id === team.leader.id) }} />
               </div>
               {team.members.map(m => (
                 <div key={m.id} onClick={() => handleSelect(m.id)} style={{ cursor: "pointer", paddingLeft: 8 }}>
-                  <HealthCard agent={{ ...m,
-                    confidence: allNetworkAgents.find(x => x.id === m.id)?.confidence || m.confidence }} />
+                  <HealthCard agent={{ ...m, ...allNetworkAgents.find(x => x.id === m.id) }} />
                 </div>
               ))}
             </React.Fragment>
@@ -642,7 +669,7 @@ function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toa
           <EmptyState icon="trend" text="Not detected — Macro Analyst is not connected to a backend or model yet." />
         </Panel>
 
-        <Panel className="solid" title="System Confidence" sub="All teams · calibration">
+        <Panel className="solid" title="Analyst Division Confidence" sub="Analyst division · calibration">
           <div className="row gap12" style={{ alignItems: "center", marginBottom: 12 }}>
             <RadialGauge value={sysConf} size={68} label="Aggregate" color="var(--cyan)" thick={6} />
             <div className="flx">
@@ -662,15 +689,21 @@ function CommandCenter({ agents, onRename, onOpenAgent, goWorkspace, onTune, toa
           </div>
           <div style={{ paddingTop: 10, borderTop: "1px solid var(--line)" }}>
             <div className="lbl mono" style={{ fontSize: 8, color: "var(--tx-2)", marginBottom: 8 }}>TEAM LEADERS</div>
-            {[RESEARCH_DIRECTOR_AGENT, RISK_DIRECTOR_AGENT, CIO_LEADER].map(leader => (
-              <div key={leader.id} className="row between" style={{ marginBottom: 6 }}>
-                <span className="row gap6" style={{ fontSize: 10.5 }}>
-                  <span style={{ color: leader.hex, fontFamily: "monospace", fontSize: 10 }}>{leader.glyph}</span>
-                  {leader.name}
-                </span>
-                <span className="mono faint" style={{ fontSize: 10.5 }}>—</span>
-              </div>
-            ))}
+            {[RESEARCH_DIRECTOR_AGENT, RISK_DIRECTOR_AGENT, CIO_LEADER].map(leader => {
+              // Real per-Director confidence (Phase 2/3) — a Director with no
+              // DirectorSynthesis row for the current run (CIO never writes one;
+              // it persists CioRecommendation instead) correctly stays "—".
+              const synthesis = (pipeline.directorSyntheses || []).find(s => s.director_id === leader.id);
+              return (
+                <div key={leader.id} className="row between" style={{ marginBottom: 6 }}>
+                  <span className="row gap6" style={{ fontSize: 10.5 }}>
+                    <span style={{ color: leader.hex, fontFamily: "monospace", fontSize: 10 }}>{leader.glyph}</span>
+                    {leader.name}
+                  </span>
+                  <span className="mono faint" style={{ fontSize: 10.5 }}>{synthesis ? synthesis.confidence + "%" : "—"}</span>
+                </div>
+              );
+            })}
           </div>
         </Panel>
 

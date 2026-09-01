@@ -106,31 +106,36 @@ function stochastic(data, period = 14, smooth = 3) {
 const NO_HEALTH = { status: "Not Connected", uptime: null, latency: null, signalsToday: null, calib: null, load: null };
 
 // ---- SPECIALIST INTELLIGENCE AGENTS (identity only — no live output yet) ----
+// Contribution weights below are rescaled (largest-remainder rounding) so
+// the full 7-member ANALYST_AGENTS roster sums to exactly 100 — see Phase 1
+// M8 in docs/IMPLEMENTATION_PLAN.md. The original 4-member AGENTS-only
+// weights (22/31/29/18) summed to 100 by construction; EXTRA_ANALYSTS'
+// weights (14/11/18) were never rescaled to fit alongside them.
 const AGENTS = [
   { id: "news", name: "News Analyst", codename: "INTEL-01", glyph: "◢", role: "News Momentum Intelligence", color: "var(--news)", hex: "#56c2f8",
     blurb: "Breaking news, catalysts, analyst actions, SEC filings & social sentiment acceleration.",
-    confidence: null, contribution: 22, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
+    confidence: null, contribution: 15, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
   { id: "tech", name: "Tech Analyst", codename: "INTEL-02", glyph: "◣", role: "Technical Analysis Intelligence", color: "var(--tech)", hex: "#4d7ee8",
     blurb: "Trend, momentum, structure, multi-timeframe patterns, support/resistance & entry zones.",
-    confidence: null, contribution: 31, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
+    confidence: null, contribution: 22, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
   { id: "flow", name: "Flow Analyst", codename: "INTEL-03", glyph: "◤", role: "Options Flow Intelligence", color: "var(--flow)", hex: "#7b8fe8",
     blurb: "Unusual activity, dark pools, gamma exposure, OI, dealer positioning & volatility.",
-    confidence: null, contribution: 29, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
+    confidence: null, contribution: 20, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
   { id: "macro", name: "Macro Analyst", codename: "INTEL-04", glyph: "◥", role: "Macro & Earnings Intelligence", color: "var(--macro)", hex: "#29b6f6",
     blurb: "Economic events, Fed, CPI/GDP, earnings strength, sector rotation & market regime.",
-    confidence: null, contribution: 18, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
+    confidence: null, contribution: 13, health: { ...NO_HEALTH }, outputs: [], indicators: [], synthesis: null },
 ];
 
 const EXTRA_ANALYSTS = [
   { id: "fundamental", name: "Fundamental Analyst", codename: "INTEL-05", glyph: "◑", role: "Fundamental Analysis Intelligence", color: "var(--news)", hex: "#3388ff",
     blurb: "Earnings quality, valuation multiples, balance sheet strength, insider activity & institutional ownership.",
-    confidence: null, contribution: 14, health: { ...NO_HEALTH }, synthesis: null, outputs: [], indicators: [] },
+    confidence: null, contribution: 10, health: { ...NO_HEALTH }, synthesis: null, outputs: [], indicators: [] },
   { id: "sentiment", name: "Sentiment Analyst", codename: "INTEL-06", glyph: "◐", role: "Market Sentiment Intelligence", color: "var(--news)", hex: "#5bc0eb",
     blurb: "Social sentiment, analyst consensus, retail flow, short interest & market psychology.",
-    confidence: null, contribution: 11, health: { ...NO_HEALTH }, synthesis: null, outputs: [], indicators: [] },
+    confidence: null, contribution: 8, health: { ...NO_HEALTH }, synthesis: null, outputs: [], indicators: [] },
   { id: "tech_scanner", name: "Technical Scanner", codename: "INTEL-07", glyph: "◓", role: "Multi-Symbol Technical Scan", color: "var(--tech)", hex: "#6699ff",
     blurb: "Cross-market screening for breakouts, momentum divergence, relative strength & high-quality setups.",
-    confidence: null, contribution: 18, health: { ...NO_HEALTH }, synthesis: null, outputs: [], indicators: [] },
+    confidence: null, contribution: 12, health: { ...NO_HEALTH }, synthesis: null, outputs: [], indicators: [] },
 ];
 
 const CIO = { id: "cio", name: "Apex CIO", codename: "CORE", role: "Chief Investment Officer AI", color: "var(--cio)", hex: "#2fe6e6" };
@@ -255,13 +260,20 @@ const RECO = null;
 // ---- Intelligence timeline — empty until agents are wired to a backend ----
 const INTEL = [];
 
-// ---- 5-STAGE DECISION PIPELINE (structural, not live data) ----
+// ---- 5-STAGE DECISION PIPELINE ----
+// `backendKey` matches app/pipeline/service.py's ALL_STAGES exactly, in the
+// same order — the real per-stage status a run reports (QUEUED/RUNNING/
+// COMPLETED/FAILED/SKIPPED/NOT_IMPLEMENTED) is looked up by this key, never
+// inferred from array position (see ApexPipeline.run in config.jsx: three
+// of these five stages are permanently NOT_IMPLEMENTED this phase, so a
+// plain progress index would misrepresent them as "pending" rather than
+// "not built yet").
 const FLOW_STAGES = [
-  { k: "Analysis", sub: "Analyst Division · 7 specialists", ico: "agents" },
-  { k: "Research Debate", sub: "Bull vs Bear Researchers", ico: "war" },
-  { k: "Risk Approval", sub: "6 risk agents · veto authority", ico: "risk" },
-  { k: "Trade Construction", sub: "Strategy Architect · sizing", ico: "flow" },
-  { k: "CIO Review", sub: "Final decision + execution", ico: "command" },
+  { k: "Analysis", backendKey: "ANALYSIS", sub: "Analyst Division · 3 active specialists", ico: "agents" },
+  { k: "Research Debate", backendKey: "RESEARCH_DEBATE", sub: "Bull vs Bear Researchers", ico: "war" },
+  { k: "Risk Approval", backendKey: "RISK_APPROVAL", sub: "6 risk agents · veto authority", ico: "risk" },
+  { k: "Trade Construction", backendKey: "TRADE_CONSTRUCTION", sub: "Strategy Architect · sizing", ico: "flow" },
+  { k: "CIO Review", backendKey: "CIO_REVIEW", sub: "Final review — informational only this phase", ico: "command" },
 ];
 
 // ---- No AI-generated opportunities / threats / regime detection yet ----

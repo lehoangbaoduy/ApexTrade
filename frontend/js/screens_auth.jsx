@@ -88,7 +88,7 @@ function AuthScreen({ onAuth }) {
         </div>
 
         <div style={{ maxWidth: 440 }}>
-          <div className="mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "var(--cyan-2)", marginBottom: 16 }}>FOUR AGENTS · ONE CIO · ZERO HESITATION</div>
+          <div className="mono" style={{ fontSize: 10, letterSpacing: "0.2em", color: "var(--cyan-2)", marginBottom: 16 }}>SEVEN ANALYSTS · ONE CIO · ZERO HESITATION</div>
           <h1 style={{ fontSize: 34, lineHeight: 1.15, margin: "0 0 16px", fontWeight: 600, letterSpacing: "-0.02em" }}>
             Institutional options intelligence,<br /><span style={{ color: "var(--cyan-2)" }}>synthesized in real time.</span>
           </h1>

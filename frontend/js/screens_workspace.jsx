@@ -92,28 +92,40 @@ function HarmonicScanner({ harm, stats, sym }) {
 function lsGet(k, d) { try { const v = localStorage.getItem("apex_" + k); return v ? JSON.parse(v) : d; } catch { return d; } }
 function lsSet(k, v) { try { localStorage.setItem("apex_" + k, JSON.stringify(v)); } catch {} }
 
-function DecisionFlow({ activeStage = -1, done = -1, halted = null }) {
+function DecisionFlow({ stages = [] }) {
+  // Real per-stage status from the backend (QUEUED/RUNNING/COMPLETED/
+  // FAILED/NOT_IMPLEMENTED), keyed by FLOW_STAGES.backendKey — never a
+  // fabricated progress index. Three of five stages are permanently
+  // NOT_IMPLEMENTED this phase and must read as "not built yet", not as
+  // "pending" (which would wrongly imply they're coming up next).
+  const byBackendKey = Object.fromEntries(stages.map(s => [s.stage, s]));
   return (
     <div className="panel solid" style={{ padding: "10px 16px" }}>
       <div className="row" style={{ gap: 0, alignItems: "stretch", overflowX: "auto" }}>
         {FLOW_STAGES.map((s, i) => {
           const isLast = i === FLOW_STAGES.length - 1;
-          const active = i === activeStage;
-          const failed = halted && halted.at === s.k;
-          const isDone = i <= done && !active && !failed;
+          const real = byBackendKey[s.backendKey];
+          const st = real ? real.status : "QUEUED";
+          const active = st === "RUNNING";
+          const failed = st === "FAILED";
+          const isDone = st === "COMPLETED";
+          const notBuilt = st === "NOT_IMPLEMENTED";
           return (
             <React.Fragment key={i}>
-              <div className="row gap10" style={{ alignItems: "center", flex: "none" }}>
+              <div className="row gap10" style={{ alignItems: "center", flex: "none", opacity: notBuilt ? 0.55 : 1 }}>
                 <div style={{ width: 30, height: 30, borderRadius: 8, display: "grid", placeItems: "center", flex: "none",
                   background: failed ? "rgba(255,90,82,0.14)" : active ? "var(--cyan-soft)" : isDone ? "rgba(43,217,142,0.14)" : "var(--bg-3)",
-                  border: "1px solid " + (failed ? "rgba(255,90,82,0.4)" : active ? "var(--line-cyan)" : isDone ? "rgba(43,217,142,0.35)" : "var(--line)"),
+                  border: (notBuilt ? "1px dashed " : "1px solid ") + (failed ? "rgba(255,90,82,0.4)" : active ? "var(--line-cyan)" : isDone ? "rgba(43,217,142,0.35)" : "var(--line)"),
                   color: failed ? "var(--down)" : active ? "var(--cyan-2)" : isDone ? "var(--up)" : "var(--tx-1)", transition: "all .25s" }}>
                   {failed ? <Icon name="alert" size={14} /> : isDone ? <Icon name="check" size={14} /> : <Icon name={s.ico} size={15} />}
                 </div>
-                <div><div style={{ fontSize: 12, fontWeight: 600, color: failed ? "var(--down)" : active ? "var(--cyan-2)" : "var(--tx-0)" }}>{s.k}</div><div className="faint mono" style={{ fontSize: 9 }}>{s.sub}</div></div>
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: failed ? "var(--down)" : active ? "var(--cyan-2)" : "var(--tx-0)" }}>{s.k}</div>
+                  <div className="faint mono" style={{ fontSize: 9 }}>{notBuilt ? "Not built yet" : s.sub}</div>
+                </div>
               </div>
               {!isLast && (
-                <div style={{ flex: 1, minWidth: 28, position: "relative", margin: "0 6px", alignSelf: "center", height: 2, background: i < done ? "rgba(43,217,142,0.4)" : "var(--line)" }} />
+                <div style={{ flex: 1, minWidth: 28, position: "relative", margin: "0 6px", alignSelf: "center", height: 2, background: isDone ? "rgba(43,217,142,0.4)" : "var(--line)" }} />
               )}
             </React.Fragment>
           );
@@ -138,7 +150,7 @@ function Workspace({ agents, onOpenAgent, toast, focus, goOptions, goDiv, focusS
   const [addInput, setAddInput] = useState("");
   const [srchOpen, setSrchOpen] = useState(false);
   const geomRef = useRef({});
-  const p = pipeline || { running: false, stage: -1, done: -1, halted: null };
+  const p = pipeline || { running: false, status: null, stages: [], recommendation: null, halted: null };
 
   useEffect(() => { lsSet("wl", wl); }, [wl]);
   useEffect(() => { lsSet("inds_v2", active); }, [active]);
@@ -224,7 +236,7 @@ function Workspace({ agents, onOpenAgent, toast, focus, goOptions, goDiv, focusS
       <SystemFocusBar focusSymbol={focusSymbol} setFocusSymbol={setFocusSymbol} pipeline={pipeline} runPipeline={runPipeline}
         scope="Apex CIO" note="Charts browse freely; the CIO scores the focused symbol" />
 
-      <DecisionFlow activeStage={p.stage} done={p.done} halted={p.halted} />
+      <DecisionFlow stages={p.symbol === focusSymbol ? p.stages : []} />
 
       <div style={{ flex: 1, display: "grid", gridTemplateColumns: "196px minmax(0,1fr) 352px", gap: 12, minHeight: 0 }}>
         {/* LEFT rail */}
@@ -359,25 +371,56 @@ function Workspace({ agents, onOpenAgent, toast, focus, goOptions, goDiv, focusS
         {/* RIGHT rail */}
         <div className="col" style={{ gap: 12, minHeight: 0, overflowY: "auto" }}>
           {harmonicOn && <HarmonicScanner harm={harm} stats={hstats} sym={sym} />}
-          <Panel className="solid" title="Apex CIO Recommendation" sub={focusSymbol ? "Focused on " + focusSymbol : "No system focus set"} right={<Pill>NOT CONNECTED</Pill>}>
-            {!focusSymbol ? (
-              <EmptyState icon="scope" text="No symbol focused yet — set a System Focus symbol in the top bar or click Focus on a chart." />
-            ) : (
-              <EmptyState icon="command" text={`No recommendation for ${focusSymbol} — the Apex CIO is not connected to a backend or model yet.`} />
-            )}
-            <div className="row gap8" style={{ marginTop: 12 }}>
-              <button className="btn primary flx" style={{ justifyContent: "center", opacity: p.running || !focusSymbol ? 0.55 : 1 }} disabled={p.running || !focusSymbol} onClick={() => runPipeline && runPipeline(focusSymbol)}>
-                <Icon name="bolt" size={13} />{p.running ? (FLOW_STAGES[p.stage]?.k || "Running…") : "Execute Trade"}
-              </button>
-            </div>
-            {p.halted && <div style={{ marginTop: 8, padding: "7px 10px", borderRadius: 6, background: "rgba(255,90,82,0.08)", border: "1px solid rgba(255,90,82,0.3)" }}>
-              <span className="down-c" style={{ fontSize: 10.5 }}>Halted at {p.halted.at}: {p.halted.reason}</span>
-            </div>}
-            {p.done >= 0 && !p.running && !p.halted && <div style={{ marginTop: 8, padding: "7px 10px", borderRadius: 6, background: "rgba(43,217,142,0.07)", border: "1px solid rgba(43,217,142,0.28)" }}>
-              <span className="up-c" style={{ fontSize: 10.5 }}>All 5 stages completed. No backend connected, so no order was placed.</span>
-            </div>}
-            <div className="faint" style={{ fontSize: 10, marginTop: 8, lineHeight: 1.5 }}>Runs Analyst → Research → Risk Approval → Trade → CIO Review through <span className="mono">ApexPipeline.backend.runStage()</span>. Wire that seam and this button drives the real pipeline.</div>
-          </Panel>
+          {(() => {
+            const forThisSymbol = focusSymbol && p.symbol === focusSymbol;
+            const rec = forThisSymbol ? p.recommendation : null;
+            const activeStage = p.running ? (p.stages || []).find(s => s.status === "RUNNING") : null;
+            const stageLabel = activeStage ? pipelineStageLabel(activeStage.stage) : "Queued…";
+            const pillLabel = !focusSymbol ? "NO FOCUS SET"
+              : forThisSymbol && p.running ? "RUNNING"
+              : forThisSymbol && p.halted ? "HALTED"
+              : rec ? "NO_TRADE · PREVIEW"
+              : "NOT RUN YET";
+            return (
+              <Panel className="solid" title="Apex CIO Recommendation" sub={focusSymbol ? "Focused on " + focusSymbol : "No system focus set"}
+                right={<Pill tone={forThisSymbol && p.halted ? "down" : rec ? "up" : ""}>{pillLabel}</Pill>}>
+                {!focusSymbol ? (
+                  <EmptyState icon="scope" text="No symbol focused yet — set a System Focus symbol in the top bar or click Focus on a chart." />
+                ) : rec ? (
+                  <div>
+                    <div className="row between" style={{ marginBottom: 6 }}>
+                      <span className="mono" style={{ fontSize: 12, fontWeight: 600 }}>{rec.decision}</span>
+                      <span className="faint" style={{ fontSize: 10.5 }}>Confidence {rec.confidence}%</span>
+                    </div>
+                    <p className="muted" style={{ fontSize: 11.5, lineHeight: 1.6, margin: "0 0 8px" }}>{rec.thesis}</p>
+                    <div style={{ padding: "7px 10px", borderRadius: 6, background: "rgba(245,176,35,0.08)", border: "1px solid rgba(245,176,35,0.3)", marginBottom: 8 }}>
+                      <span style={{ fontSize: 10.5, color: "var(--warn)" }}>
+                        Analysis-only preview — not actionable. Only Analysis + CIO Review have run this phase;
+                        Research Debate, Risk Approval, and Trade Construction aren't built yet.
+                      </span>
+                    </div>
+                    <div className="faint" style={{ fontSize: 9.5, lineHeight: 1.6 }}>
+                      Stage coverage: {Object.entries(rec.stage_coverage).map(([k, v]) => `${pipelineStageLabel(k)}: ${v}`).join(" · ")}
+                    </div>
+                  </div>
+                ) : (
+                  <EmptyState icon="command" text={`No recommendation for ${focusSymbol} yet — run the Committee below.`} />
+                )}
+                <div className="row gap8" style={{ marginTop: 12 }}>
+                  <button className="btn primary flx" style={{ justifyContent: "center", opacity: p.running || !focusSymbol ? 0.55 : 1 }} disabled={p.running || !focusSymbol} onClick={() => runPipeline && runPipeline(focusSymbol)}>
+                    <Icon name="bolt" size={13} />{forThisSymbol && p.running ? stageLabel : "Run Committee"}
+                  </button>
+                </div>
+                {forThisSymbol && p.halted && <div style={{ marginTop: 8, padding: "7px 10px", borderRadius: 6, background: "rgba(255,90,82,0.08)", border: "1px solid rgba(255,90,82,0.3)" }}>
+                  <span className="down-c" style={{ fontSize: 10.5 }}>Halted at {p.halted.at}: {p.halted.reason}</span>
+                </div>}
+                <div className="faint" style={{ fontSize: 10, marginTop: 8, lineHeight: 1.5 }}>
+                  Runs the real Analyst Division (3 active specialists — news, tech, macro; flow is paused) and a minimal CIO review via <span className="mono">POST /api/pipeline/runs</span>.
+                  Research Debate, Risk Approval, and Trade Construction arrive in later phases — no order is ever placed this phase.
+                </div>
+              </Panel>
+            );
+          })()}
 
           {/* CIO INDICATOR APPLICATION — the blend */}
           <Panel className="solid" title="CIO Indicator Application" sub="Agents + Indicators" right={<span className="tag">BLEND</span>}>

@@ -7,7 +7,7 @@ from decimal import Decimal
 # pricing change is an edit here, not a change to CostService's logic.
 #
 # Verified against the current published Anthropic pricing (checked
-# 2026-08-23) and this environment's own model listing — claude-sonnet-5,
+# 2026-08-24) and this environment's own model listing — claude-sonnet-5,
 # claude-opus-5, claude-haiku-4-5, and claude-fable-5 are all real, current
 # Claude API model IDs.
 
@@ -24,10 +24,9 @@ class ModelPrice:
 
 
 PRICE_TABLE: dict[str, ModelPrice] = {
-    # Introductory price; expires 2026-08-31, after which the sticker price
-    # is $3.00/$15.00 per MTok. estimate_cost_usd() below refuses to price
-    # this model past its expiry rather than silently under-billing.
-    "claude-sonnet-5": ModelPrice(Decimal("2.00"), Decimal("10.00"), effective_until=date(2026, 8, 31)),
+    # Sticker rate, effective after the introductory $2.00/$10.00 period
+    # ended 2026-08-31. User-confirmed spec APEXTR-INFRA-018.
+    "claude-sonnet-5": ModelPrice(Decimal("3.00"), Decimal("15.00")),
     "claude-opus-5": ModelPrice(Decimal("5.00"), Decimal("25.00")),
     "claude-haiku-4-5": ModelPrice(Decimal("1.00"), Decimal("5.00")),
     "claude-fable-5": ModelPrice(Decimal("10.00"), Decimal("50.00")),

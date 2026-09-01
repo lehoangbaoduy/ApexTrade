@@ -1,0 +1,223 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e11]:
+        - generic [ref=e12]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e13]
+    - navigation [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Operations
+        - generic [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e21]: Command Center
+        - generic [ref=e22] [cursor=pointer]:
+          - img [ref=e23]
+          - generic [ref=e25]: Fund Dashboard
+        - generic [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+          - generic [ref=e29]: AI Copilot
+      - generic [ref=e30]:
+        - generic [ref=e31]: Analyst Division
+        - generic [ref=e32] [cursor=pointer]:
+          - img [ref=e33]
+          - generic [ref=e35]: Analyst Division
+      - generic [ref=e36]:
+        - generic [ref=e37]: Research Division
+        - generic [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+          - generic [ref=e43]: Research Division
+      - generic [ref=e44]:
+        - generic [ref=e45]: Risk Division
+        - generic [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: Risk Division
+      - generic [ref=e50]:
+        - generic [ref=e51]: Trading Division
+        - generic [ref=e52] [cursor=pointer]:
+          - img [ref=e53]
+          - generic [ref=e56]: Trading Workspace
+        - generic [ref=e57] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e60]: Trading Division
+        - generic [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: Options Desk
+      - generic [ref=e65]:
+        - generic [ref=e66]: Intelligence
+        - generic [ref=e67] [cursor=pointer]:
+          - img [ref=e68]
+          - generic [ref=e70]: Neural Market Map
+        - generic [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+          - generic [ref=e76]: War Room
+      - generic [ref=e77]:
+        - generic [ref=e78]: System
+        - generic [ref=e79] [cursor=pointer]:
+          - img [ref=e80]
+          - generic [ref=e82]: Alert Center
+        - generic [ref=e83] [cursor=pointer]:
+          - img [ref=e84]
+          - generic [ref=e87]: Settings
+    - generic [ref=e89]:
+      - generic [ref=e90] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e92]: m8verify3
+      - button "Settings" [ref=e93] [cursor=pointer]:
+        - img [ref=e94]
+  - banner [ref=e97]:
+    - generic [ref=e99]: Research Division
+    - generic [ref=e100] [cursor=pointer]:
+      - img [ref=e101]
+      - textbox "⌘K" [ref=e103]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e104]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e105]:
+      - generic [ref=e106]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e108] [cursor=pointer]:
+        - generic [ref=e110]: AAPL
+        - generic [ref=e111]: Apple Inc.
+        - img [ref=e112]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e114]:
+      - generic [ref=e115]: Analyst Confidence
+      - generic [ref=e116]: —
+    - generic [ref=e117]:
+      - generic [ref=e118]: Regime
+      - generic [ref=e119]: Not detected
+    - generic [ref=e120]:
+      - generic [ref=e121]: NYSE
+      - generic [ref=e122]: 12:52:21 EST
+    - button "Alert Center" [ref=e124] [cursor=pointer]:
+      - img [ref=e125]
+  - generic [ref=e127]:
+    - generic [ref=e128]: NOT CONNECTED
+    - generic [ref=e130]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e1093]:
+    - generic [ref=e1094]:
+      - generic [ref=e1096]:
+        - generic [ref=e1097]: Research Division / Adversarial Debate Framework
+        - heading "Research Division" [level=1] [ref=e1098]
+      - generic [ref=e1099]:
+        - generic [ref=e1100]:
+          - generic [ref=e1101]: SYSTEM FOCUS
+          - button "AAPL Apple Inc." [ref=e1103] [cursor=pointer]:
+            - generic [ref=e1105]: AAPL
+            - generic [ref=e1106]: Apple Inc.
+            - img [ref=e1107]
+          - generic [ref=e1109]: Research Division
+        - button "Research Debate" [disabled] [ref=e1257] [cursor=pointer]:
+          - img [ref=e1112]
+          - text: Research Debate
+      - generic [ref=e1114]:
+        - button "◈ Division Central" [ref=e1115] [cursor=pointer]:
+          - generic [ref=e1116]: ◈
+          - text: Division Central
+        - button "◉ Research Director" [ref=e1117] [cursor=pointer]:
+          - generic [ref=e1118]: ◉
+          - text: Research Director
+        - button "▲ Bull Researcher" [ref=e1119] [cursor=pointer]:
+          - generic [ref=e1120]: ▲
+          - text: Bull Researcher
+        - button "▼ Bear Researcher" [ref=e1121] [cursor=pointer]:
+          - generic [ref=e1122]: ▼
+          - text: Bear Researcher
+      - generic [ref=e1123]:
+        - generic [ref=e1124]:
+          - generic [ref=e1125]:
+            - generic [ref=e1126]:
+              - img [ref=e1127]
+              - text: Agreement
+            - generic [ref=e1129]: —
+            - generic [ref=e1130]: Not connected
+          - generic [ref=e1131]:
+            - generic [ref=e1132]:
+              - img [ref=e1133]
+              - text: Confidence
+            - generic [ref=e1135]: —
+            - generic [ref=e1136]: Not connected
+          - generic [ref=e1137]:
+            - generic [ref=e1138]:
+              - img [ref=e1139]
+              - text: Bull Weight
+            - generic [ref=e1141]: —
+            - generic [ref=e1142]: Not available
+          - generic [ref=e1143]:
+            - generic [ref=e1144]:
+              - img [ref=e1145]
+              - text: Bear Weight
+            - generic [ref=e1147]: —
+            - generic [ref=e1148]: Not available
+        - generic [ref=e1149]:
+          - generic [ref=e1150]:
+            - generic [ref=e1151]:
+              - generic [ref=e1152]: ◉
+              - generic [ref=e1153]:
+                - generic [ref=e1154]:
+                  - generic [ref=e1155]: Research Director
+                  - generic [ref=e1156]: TEAM-02
+                  - generic [ref=e1157]: ONLINE
+                - generic [ref=e1159]: Research Division Lead · arbitrates Bull vs Bear thesis
+            - generic [ref=e1160]:
+              - img [ref=e1161]
+              - generic [ref=e1165]:
+                - generic [ref=e1166]: —
+                - generic [ref=e1167]: Confidence
+          - generic [ref=e1168]:
+            - img [ref=e1169]
+            - generic [ref=e1171]: No synthesis available — Research Director has not completed a debate for the current run yet.
+        - generic [ref=e1172]:
+          - generic [ref=e1173]:
+            - generic [ref=e1174]:
+              - generic [ref=e1175]:
+                - generic [ref=e1176]: ▲
+                - generic [ref=e1177]:
+                  - generic [ref=e1178]:
+                    - generic [ref=e1179]: Bull Researcher
+                    - generic [ref=e1180]: INTEL-BULL
+                    - generic [ref=e1181]: ONLINE
+                  - generic [ref=e1183]: Bullish thesis construction · adversarial balance
+              - generic [ref=e1184]:
+                - img [ref=e1185]
+                - generic [ref=e1189]:
+                  - generic [ref=e1190]: —
+                  - generic [ref=e1191]: Confidence
+            - generic [ref=e1192]:
+              - img [ref=e1193]
+              - generic [ref=e1195]: Not available — no completed analysis for the current run yet.
+          - generic [ref=e1196]:
+            - generic [ref=e1197]:
+              - generic [ref=e1198]:
+                - generic [ref=e1199]: ▼
+                - generic [ref=e1200]:
+                  - generic [ref=e1201]:
+                    - generic [ref=e1202]: Bear Researcher
+                    - generic [ref=e1203]: INTEL-BEAR
+                    - generic [ref=e1204]: ONLINE
+                  - generic [ref=e1206]: Bearish thesis construction · adversarial balance
+              - generic [ref=e1207]:
+                - img [ref=e1208]
+                - generic [ref=e1212]:
+                  - generic [ref=e1213]: —
+                  - generic [ref=e1214]: Confidence
+            - generic [ref=e1215]:
+              - img [ref=e1216]
+              - generic [ref=e1218]: Not available — no completed analysis for the current run yet.
+        - generic [ref=e1219]:
+          - generic [ref=e1220]:
+            - generic [ref=e1221]: Adversarial Debate Status
+            - generic [ref=e1222]: Bull vs Bear
+          - generic [ref=e1224]:
+            - img [ref=e1225]
+            - generic [ref=e1227]: No debate result — Research Division has not produced output for the current run yet.
+  - generic [ref=e1229]:
+    - generic [ref=e1230]:
+      - img [ref=e1231]
+      - generic [ref=e1233]:
+        - generic [ref=e1234]: Decision pipeline running
+        - generic [ref=e1235]: AAPL
+    - generic [ref=e1236]:
+      - generic [ref=e1239]: Analysis
+      - generic [ref=e1243]: Research Debate
+      - generic [ref=e1247]: Risk Approval · not built
+      - generic [ref=e1251]: Trade Construction · not built
+      - generic [ref=e1255]: CIO Review
+    - button "Cancel" [ref=e1256] [cursor=pointer]

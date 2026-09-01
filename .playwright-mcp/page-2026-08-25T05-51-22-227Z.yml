@@ -1,0 +1,193 @@
+- generic [ref=e46]:
+  - complementary [ref=e47]:
+    - generic [ref=e48]:
+      - img [ref=e50]
+      - generic [ref=e54]:
+        - generic [ref=e55]: ApexTrade
+        - generic "Apex Capital — Fund I" [ref=e56]
+    - navigation [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]: Operations
+        - generic [ref=e60] [cursor=pointer]:
+          - img [ref=e61]
+          - generic [ref=e64]: Command Center
+        - generic [ref=e65] [cursor=pointer]:
+          - img [ref=e66]
+          - generic [ref=e68]: Fund Dashboard
+        - generic [ref=e69] [cursor=pointer]:
+          - img [ref=e70]
+          - generic [ref=e72]: AI Copilot
+      - generic [ref=e73]:
+        - generic [ref=e74]: Analyst Division
+        - generic [ref=e75] [cursor=pointer]:
+          - img [ref=e76]
+          - generic [ref=e78]: Analyst Division
+      - generic [ref=e79]:
+        - generic [ref=e80]: Research Division
+        - generic [ref=e81] [cursor=pointer]:
+          - img [ref=e82]
+          - generic [ref=e86]: Research Division
+      - generic [ref=e87]:
+        - generic [ref=e88]: Risk Division
+        - generic [ref=e89] [cursor=pointer]:
+          - img [ref=e90]
+          - generic [ref=e92]: Risk Division
+      - generic [ref=e93]:
+        - generic [ref=e94]: Trading Division
+        - generic [ref=e95] [cursor=pointer]:
+          - img [ref=e96]
+          - generic [ref=e99]: Trading Workspace
+        - generic [ref=e100] [cursor=pointer]:
+          - img [ref=e101]
+          - generic [ref=e103]: Trading Division
+        - generic [ref=e104] [cursor=pointer]:
+          - img [ref=e105]
+          - generic [ref=e107]: Options Desk
+      - generic [ref=e108]:
+        - generic [ref=e109]: Intelligence
+        - generic [ref=e110] [cursor=pointer]:
+          - img [ref=e111]
+          - generic [ref=e113]: Neural Market Map
+        - generic [ref=e114] [cursor=pointer]:
+          - img [ref=e115]
+          - generic [ref=e119]: War Room
+      - generic [ref=e120]:
+        - generic [ref=e121]: System
+        - generic [ref=e122] [cursor=pointer]:
+          - img [ref=e123]
+          - generic [ref=e125]: Alert Center
+        - generic [ref=e126] [cursor=pointer]:
+          - img [ref=e127]
+          - generic [ref=e130]: Settings
+    - generic [ref=e132]:
+      - generic [ref=e133] [cursor=pointer]: M8
+      - generic "m8verify3@example.com" [ref=e135]: m8verify3
+      - button "Settings" [ref=e136] [cursor=pointer]:
+        - img [ref=e137]
+  - banner [ref=e140]:
+    - generic [ref=e142]: Settings
+    - generic [ref=e143] [cursor=pointer]:
+      - img [ref=e144]
+      - textbox "⌘K" [ref=e146]:
+        - /placeholder: Jump to a page, symbol or agent…
+      - generic [ref=e147]: ⌘K
+    - generic "Sets the symbol the whole system (agents, CIO, divisions) focuses on" [ref=e148]:
+      - generic [ref=e149]: SYSTEM FOCUS
+      - button "AAPL Apple Inc." [ref=e1192] [cursor=pointer]:
+        - generic [ref=e1193]: AAPL
+        - generic [ref=e1194]: Apple Inc.
+        - img [ref=e154]
+    - generic "Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)." [ref=e156]:
+      - generic [ref=e157]: Analyst Confidence
+      - generic [ref=e158]: —
+    - generic [ref=e159]:
+      - generic [ref=e160]: Regime
+      - generic [ref=e161]: Not detected
+    - generic [ref=e162]:
+      - generic [ref=e163]: NYSE
+      - generic [ref=e164]: 02:51:21 EST
+    - button "Alert Center" [ref=e166] [cursor=pointer]:
+      - img [ref=e167]
+  - generic [ref=e169]:
+    - generic [ref=e170]: NOT CONNECTED
+    - generic [ref=e172]: Live equity tape is not wired up yet — real-time streaming quotes arrive in a later phase.
+  - main [ref=e1210]:
+    - generic [ref=e1211]:
+      - generic [ref=e1212]:
+        - generic [ref=e1213]:
+          - generic [ref=e1214]: System / Configuration
+          - heading "Settings" [level=1] [ref=e1215]
+        - generic [ref=e1216]: Every control here saves as you change it — nothing to submit
+      - generic [ref=e1217]:
+        - generic [ref=e1218]:
+          - generic [ref=e1219] [cursor=pointer]:
+            - img [ref=e1220]
+            - generic [ref=e1223]: Fund Profile
+          - generic [ref=e1224] [cursor=pointer]:
+            - img [ref=e1225]
+            - generic [ref=e1227]: Intelligence Agents
+          - generic [ref=e1228] [cursor=pointer]:
+            - img [ref=e1229]
+            - generic [ref=e1231]: Risk Policy
+          - generic [ref=e1232] [cursor=pointer]:
+            - img [ref=e1233]
+            - generic [ref=e1235]: Execution
+          - generic [ref=e1236] [cursor=pointer]:
+            - img [ref=e1237]
+            - generic [ref=e1240]: Market Data
+          - generic [ref=e1241] [cursor=pointer]:
+            - img [ref=e1242]
+            - generic [ref=e1244]: Notifications
+          - generic [ref=e1245] [cursor=pointer]:
+            - img [ref=e1246]
+            - generic [ref=e1248]: Appearance
+          - generic [ref=e1249] [cursor=pointer]:
+            - img [ref=e1250]
+            - generic [ref=e1252]: Security & API
+          - generic [ref=e1253] [cursor=pointer]:
+            - img [ref=e1254]
+            - generic [ref=e1256]: Backend Wiring
+        - generic [ref=e1289]:
+          - generic [ref=e1290]:
+            - generic [ref=e1291]: Intelligence Agents
+            - generic [ref=e1292]: CIO blend weights
+            - generic [ref=e1294]: 100% allocated
+          - generic [ref=e1295]:
+            - paragraph [ref=e1296]: Sets how much each specialist is configured to contribute to the Apex CIO's blend once agents are connected. Changing a weight here — or in an agent's Command Center console — updates the same value everywhere it's shown (agent header, this panel).
+            - generic [ref=e1297]:
+              - generic [ref=e1298]:
+                - generic [ref=e1299]:
+                  - generic [ref=e1300]: ◢
+                  - generic [ref=e1301]: News Analyst
+                  - generic [ref=e1302]: News Momentum Intelligence
+                - generic [ref=e1303]: 15%
+              - slider [ref=e1304] [cursor=pointer]: "15"
+            - generic [ref=e1305]:
+              - generic [ref=e1306]:
+                - generic [ref=e1307]:
+                  - generic [ref=e1308]: ◣
+                  - generic [ref=e1309]: Tech Analyst
+                  - generic [ref=e1310]: Technical Analysis Intelligence
+                - generic [ref=e1311]: 22%
+              - slider [ref=e1312] [cursor=pointer]: "22"
+            - generic [ref=e1313]:
+              - generic [ref=e1314]:
+                - generic [ref=e1315]:
+                  - generic [ref=e1316]: ◤
+                  - generic [ref=e1317]: Flow Analyst
+                  - generic [ref=e1318]: Options Flow Intelligence
+                - generic [ref=e1319]: 20%
+              - slider [ref=e1320] [cursor=pointer]: "20"
+            - generic [ref=e1321]:
+              - generic [ref=e1322]:
+                - generic [ref=e1323]:
+                  - generic [ref=e1324]: ◥
+                  - generic [ref=e1325]: Macro Analyst
+                  - generic [ref=e1326]: Macro & Earnings Intelligence
+                - generic [ref=e1327]: 13%
+              - slider [ref=e1328] [cursor=pointer]: "13"
+            - generic [ref=e1329]:
+              - generic [ref=e1330]:
+                - generic [ref=e1331]:
+                  - generic [ref=e1332]: ◑
+                  - generic [ref=e1333]: Fundamental Analyst
+                  - generic [ref=e1334]: Fundamental Analysis Intelligence
+                - generic [ref=e1335]: 10%
+              - slider [ref=e1336] [cursor=pointer]: "10"
+            - generic [ref=e1337]:
+              - generic [ref=e1338]:
+                - generic [ref=e1339]:
+                  - generic [ref=e1340]: ◐
+                  - generic [ref=e1341]: Sentiment Analyst
+                  - generic [ref=e1342]: Market Sentiment Intelligence
+                - generic [ref=e1343]: 8%
+              - slider [ref=e1344] [cursor=pointer]: "8"
+            - generic [ref=e1345]:
+              - generic [ref=e1346]:
+                - generic [ref=e1347]:
+                  - generic [ref=e1348]: ◓
+                  - generic [ref=e1349]: Technical Scanner
+                  - generic [ref=e1350]: Multi-Symbol Technical Scan
+                - generic [ref=e1351]: 12%
+              - slider [ref=e1352] [cursor=pointer]: "12"
+            - button "Reset defaults" [ref=e1354] [cursor=pointer]

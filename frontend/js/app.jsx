@@ -115,7 +115,7 @@ function Topbar({ clock, consensus, nav, onOpen, setRoute, focusSymbol, setFocus
           : <SymbolPicker sym="" setSym={setFocusSymbol} placeholder="Set focus symbol" />}
       </div>
       <div className="tb-spacer" />
-      <div className="tb-stat"><span className="l">Consensus</span><span className="v cyan-c">{consensus == null ? "—" : consensus + "%"}</span></div>
+      <div className="tb-stat" title="Blended confidence across the 7 Analyst-division specialists only — Research/Risk/Trading confidence arrive in later phases (see docs/IMPLEMENTATION_PLAN.md Phase 1 M8)."><span className="l">Analyst Confidence</span><span className="v cyan-c">{consensus == null ? "—" : consensus + "%"}</span></div>
       <div className="tb-stat"><span className="l">Regime</span><span className="v faint">Not detected</span></div>
       <div className="tb-stat" style={{ alignItems: "flex-start" }}><span className="l">NYSE</span><span className="clock">{clock}</span></div>
       <div className="row gap6" style={{ paddingLeft: 6 }}>
@@ -201,8 +201,8 @@ function CommandPalette({ open, onClose, setRoute, goAgent, onSymbol, agents }) 
 
 /* ---- Global pipeline strip: visible on every page while a run is active ---- */
 function PipelineBar({ pipeline, onDismiss }) {
-  const list = FLOW_STAGES;
   const halted = pipeline.halted;
+  const byBackendKey = Object.fromEntries((pipeline.stages || []).map(s => [s.stage, s]));
   return (
     <div className="pipeline-bar">
       <div className="row gap10" style={{ alignItems: "center", flex: "none" }}>
@@ -215,19 +215,27 @@ function PipelineBar({ pipeline, onDismiss }) {
         </div>
       </div>
       <div className="row" style={{ gap: 0, flex: 1, alignItems: "center", minWidth: 0, overflowX: "auto" }}>
-        {list.map((s, i) => {
-          const active = i === pipeline.stage;
-          const done = i <= pipeline.done;
-          const failed = halted && s.k === halted.at;
-          const col = failed ? "var(--down)" : done ? "var(--up)" : active ? "var(--cyan-2)" : "var(--tx-3)";
+        {FLOW_STAGES.map((s, i) => {
+          // Real per-stage status from the backend, never a fabricated
+          // progress index — three of these five stages are permanently
+          // NOT_IMPLEMENTED this phase and must read as "not built yet",
+          // not as "pending" (which would imply they're coming up next).
+          const real = byBackendKey[s.backendKey];
+          const st = real ? real.status : "QUEUED";
+          const notBuilt = st === "NOT_IMPLEMENTED";
+          const col = st === "FAILED" ? "var(--down)" : st === "COMPLETED" ? "var(--up)"
+            : st === "RUNNING" ? "var(--cyan-2)" : "var(--tx-3)";
           return (
             <React.Fragment key={s.k}>
-              <div className="row gap6" style={{ flex: "none", alignItems: "center" }}>
+              <div className="row gap6" style={{ flex: "none", alignItems: "center", opacity: notBuilt ? 0.5 : 1 }}>
                 <i style={{ width: 8, height: 8, borderRadius: 8, background: col, flex: "none",
-                  boxShadow: active ? "0 0 8px var(--cyan)" : "none", transition: "background .2s" }} />
-                <span className="mono" style={{ fontSize: 9.5, color: col, whiteSpace: "nowrap" }}>{s.k}</span>
+                  border: notBuilt ? "1px dashed var(--tx-3)" : "none",
+                  boxShadow: st === "RUNNING" ? "0 0 8px var(--cyan)" : "none", transition: "background .2s" }} />
+                <span className="mono" style={{ fontSize: 9.5, color: col, whiteSpace: "nowrap" }}>
+                  {s.k}{notBuilt ? " · not built" : ""}
+                </span>
               </div>
-              {i < list.length - 1 && <div style={{ flex: 1, minWidth: 14, height: 1, margin: "0 7px", background: i < pipeline.done ? "rgba(43,217,142,0.4)" : "var(--line)" }} />}
+              {i < FLOW_STAGES.length - 1 && <div style={{ flex: 1, minWidth: 14, height: 1, margin: "0 7px", background: st === "COMPLETED" ? "rgba(43,217,142,0.4)" : "var(--line)" }} />}
             </React.Fragment>
           );
         })}
@@ -251,7 +259,7 @@ function App() {
   const [sessionState, setSessionState] = useState("checking");
   const [user, setUser] = useState(null);
   const [route, setRoute] = useState("command");
-  const [agents, setAgents] = useState(() => AGENTS.map(a => ({ ...a, tune: ApexConfig.agent(a.id), contribution: ApexConfig.agent(a.id).contribution ?? a.contribution })));
+  const [agents, setAgents] = useState(() => ANALYST_AGENTS.map(a => ({ ...a, tune: ApexConfig.agent(a.id), contribution: ApexConfig.agent(a.id).contribution ?? a.contribution })));
   const [openAgent, setOpenAgent] = useState("flow");
   const [clock, setClock] = useState("");
   const [toasts, setToasts] = useState([]);
@@ -281,7 +289,17 @@ function App() {
   // for the restoreSession() check above to resolve one way or the other
   // before calling them, otherwise a cold load fires doomed pre-auth requests.
   useEffect(() => {
-    if (sessionState === "authenticated") { ApexConfig.init(); ApexUserPrefs.init(); }
+    if (sessionState !== "authenticated") return;
+    ApexConfig.init();
+    ApexUserPrefs.init();
+    ApexPipeline.reconnect();
+    // Real per-agent status (APEXTR-API-001) — an agent with no real run
+    // history yet correctly keeps its "Not Connected" default below.
+    ApexAgentHealth.init().then((byAgentId) => {
+      setAgents(prev => prev.map(a => (
+        byAgentId[a.id] ? { ...a, health: { ...a.health, status: ApexAgentHealth.displayStatus(a.id) } } : a
+      )));
+    });
   }, [sessionState]);
 
   const toast = (msg) => {
@@ -296,10 +314,14 @@ function App() {
     else if (typeof patch.contribution === "number") ApexConfig.setAgent(id, { contribution: patch.contribution });
     setAgents(prev => prev.map(a => a.id === id ? { ...a, ...patch, health: patch.health ? { ...a.health, ...patch.health } : a.health } : a));
   };
-  const runPipeline = (sym) => {
+  const runPipeline = async (sym) => {
     const s = sym || ApexConfig.get().focusSymbol;
     if (!s) { toast("Set a System Focus symbol first"); return; }
-    ApexPipeline.run(s);
+    const result = await ApexPipeline.run(s);
+    // A gate rejection (rate limit, budget, data freshness — §15.3/§15.5/§15.7)
+    // or a network failure never got a run to show progress for — surface
+    // the real reason instead of silently doing nothing.
+    if (result.error) toast(result.error);
   };
 
   useEffect(() => {
@@ -339,7 +361,7 @@ function App() {
 
   const goAgent = id => { setOpenAgent(id); setRoute("analyst"); };
   const goSymbol = (s, dest) => { setFocus({ sym: s, t: Date.now() }); setRoute(dest || "workspace"); };
-  const signOut = () => { ApexAuth.logout().finally(() => { setUser(null); setSessionState("unauthenticated"); setRoute("command"); }); };
+  const signOut = () => { ApexAuth.logout().finally(() => { ApexPipeline.clearPersistedRun(); setUser(null); setSessionState("unauthenticated"); setRoute("command"); }); };
 
   if (sessionState === "checking") return null;
   if (sessionState === "unauthenticated") {
